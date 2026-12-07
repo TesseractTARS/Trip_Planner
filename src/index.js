@@ -4,9 +4,9 @@
  * and serves static site assets via env.ASSETS.
  */
 
-const PRIMARY_MODEL = "gemini-2.5-flash";
-const FALLBACK_MODEL = "gemini-2.5-flash-lite";
-const SECONDARY_FALLBACK_MODEL = "gemini-3.5-flash-lite";
+const PRIMARY_MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_MODEL = "gemini-3.8-flash";
+const SECONDARY_FALLBACK_MODEL = "gemini-4-hydrogen";
 
 const CURATED_IMAGES = {
   Americas: [
@@ -409,19 +409,13 @@ async function callGemini(apiKey, model, promptText, useGoogleSearch) {
     contents: [{ role: "user", parts: [{ text: promptText }] }],
     generationConfig: {
       temperature: 0.7,
-      maxOutputTokens: 16384
+      maxOutputTokens: 16384,
+      responseMimeType: "application/json"
     }
   };
 
-  // Disable thinking tokens on 2.5 models so responses stay fast and never truncate JSON
-  if (model.startsWith("gemini-2.5")) {
-    bodyObj.generationConfig.thinkingConfig = { thinkingBudget: 0 };
-  }
-
   if (useGoogleSearch) {
     bodyObj.tools = [{ google_search: {} }];
-  } else {
-    bodyObj.generationConfig.responseMimeType = "application/json";
   }
 
   return fetch(endpoint, {
@@ -475,10 +469,10 @@ async function handleDiscover(request, env) {
 
   const promptText = buildPrompt(payload);
 
-  // Strategy: 1) gemini-2.5-flash WITH Google Search Grounding
-  //           2) gemini-2.5-flash JSON mode
-  //           3) gemini-2.5-flash-lite JSON mode
-  //           4) gemini-3.5-flash-lite JSON mode
+  // Strategy: 1) gemini-3.5-flash-lite WITH Google Search Grounding (works on Paid Tier: 5,000 free searches/mo)
+  //           2) gemini-3.5-flash-lite standard JSON mode (works on Free Tier immediately)
+  //           3) gemini-3.8-flash standard JSON mode
+  //           4) gemini-4-hydrogen standard JSON mode
   const attempts = [
     { model: PRIMARY_MODEL, search: true },
     { model: PRIMARY_MODEL, search: false },
