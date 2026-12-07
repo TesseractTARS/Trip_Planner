@@ -581,8 +581,43 @@ async function handleDiscover(request, env) {
     excludeCities: Array.isArray(body.excludeCities) ? body.excludeCities.slice(0, 40) : []
   };
 
-  // Run 4 parallel regional batches (4 cities each = up to 16 distinct cities with 6-8 attractions each)
   const batchConfigs = getBatchConfigs(payload.region);
+  const rooms = Math.max(1, Math.ceil(payload.travelers / 2));
+
+  // If the client requests a single batchIdx (0-3), run just that batch for real-time progressive loading
+  const hasBatchIdx = body.batchIdx !== undefined && body.batchIdx !== null && body.batchIdx !== "";
+  if (hasBatchIdx) {
+    const idx = Math.max(0, Math.min(batchConfigs.length - 1, Number(body.batchIdx) || 0));
+    const single = await runBatchDiscovery(env, payload, batchConfigs[idx], idx);
+    if (single.destinations.length === 0) {
+      return new Response(
+        JSON.stringify({
+          error: `Batch ${idx + 1} search failed`,
+          details: single.errors.slice(0, 2).join(" | ")
+        }),
+        { status: 502, headers }
+      );
+    }
+    return new Response(
+      JSON.stringify({
+        meta: {
+          lastUpdated: new Date().toISOString().slice(0, 10),
+          source: single.sources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI",
+          budgetTier: getBudgetTier(payload.groundCap, payload.nights, rooms).name,
+          startDate: payload.startDate,
+          endDate: payload.endDate,
+          nights: payload.nights,
+          grounded: single.sources.length > 0,
+          sources: single.sources.slice(0, 4),
+          batchIdx: idx
+        },
+        destinations: single.destinations
+      }),
+      { status: 200, headers }
+    );
+  }
+
+  // Fallback: run all 4 parallel regional batches at once if no batchIdx is provided
   const batchResults = await Promise.all(
     batchConfigs.map((focus, idx) => runBatchDiscovery(env, payload, focus, idx))
   );
@@ -620,7 +655,6 @@ async function handleDiscover(request, env) {
     );
   }
 
-  const rooms = Math.max(1, Math.ceil(payload.travelers / 2));
   return new Response(
     JSON.stringify({
       meta: {
