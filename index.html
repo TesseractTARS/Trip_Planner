@@ -729,13 +729,19 @@ function buildFlightsUrl(d) {
 }
 
 function buildStayUrl(d, s) {
-  if (s.type === "airbnb") {
-    if (s.verifiedDirect && s.url && /^https:\/\/(www\.)?airbnb\.com\/rooms\/\d+/.test(s.url)) {
-      return s.url;
-    }
-    return "";
+  if (s.url && s.url.startsWith("https://")) {
+    return s.url;
   }
-  if (s.verifiedDirect && s.url && s.url.startsWith("https://")) return s.url;
+  if (s.type === "airbnb") {
+    const q = encodeURIComponent(`${s.name} ${d.short}`);
+    const params = new URLSearchParams({
+      query: `${s.name}, ${d.short}`,
+      checkin: userConfig.startDate,
+      checkout: userConfig.endDate,
+      adults: String(userConfig.travelers)
+    });
+    return `https://www.airbnb.com/s/${q}/homes?${params.toString()}`;
+  }
   const bookingParams = new URLSearchParams({
     ss: `${s.name}, ${d.short}`,
     checkin: userConfig.startDate,
@@ -747,9 +753,9 @@ function buildStayUrl(d, s) {
 }
 
 function getStayPlatformLabel(s) {
-  if (s.type === "airbnb") return "Airbnb Listing";
-  if (s.verifiedDirect) return "Hotel Site";
-  return "Booking.com";
+  if (s.platformLabel) return s.platformLabel;
+  if (s.type === "airbnb") return s.verifiedDirect ? "Airbnb Room" : "Airbnb Search";
+  return s.verifiedDirect ? "Hotel Site" : "Booking.com";
 }
 
 function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
@@ -1369,12 +1375,11 @@ function renderGallery() {
     stays.forEach((s, idx) => {
       if (state.galleryFilter !== "all" && s.type !== state.galleryFilter) return;
       const stayUrl = buildStayUrl(d, s);
-      if (s.type === "airbnb" && !stayUrl) return;
       const numRating = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 0;
       if (state.galleryTopOnly && numRating < 4.7) return;
       const typeLabel = s.type === "airbnb"
-        ? "Verified Airbnb Listing"
-        : (s.verifiedDirect ? "Hotel Link (Est. Price)" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive Est." : "Resort Est.") : "Hotel Est."));
+        ? (s.verifiedDirect ? "Airbnb Room Link" : "Airbnb Est.")
+        : (s.verifiedDirect ? "Hotel Site Link" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive Est." : "Resort Est.") : "Hotel Est."));
       const badgeCls = s.type === "resort" ? "bg-slate-900/85" : (s.type === "airbnb" ? "bg-teal-800/90" : "bg-sky-800/90");
       const platform = getStayPlatformLabel(s);
       cards.push(`
