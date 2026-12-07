@@ -191,7 +191,7 @@
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div class="flex items-center gap-2 text-xs font-extrabold text-teal-900 uppercase tracking-wider">
           <i data-lucide="globe" class="w-4 h-4 text-teal-600"></i>
-          <span>Verified Google Search Sources Used for Live Pricing</span>
+          <span>Verified Live Travel &amp; Search Sources</span>
         </div>
         <span class="text-[11px] text-slate-500">Click any source or stay/flight card below to verify live rates</span>
       </div>
@@ -221,8 +221,8 @@
     <!-- Flight Cost Chart -->
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
       <div class="mb-4">
-        <h2 class="text-lg font-bold text-slate-900" id="flight-chart-title">Estimated Round-Trip Flights vs. Your Flight Cap</h2>
-        <p class="text-xs text-slate-500">Change your airport, dates, or flight cap in the top bar to re-search the web for live flight routes.</p>
+        <h2 class="text-lg font-bold text-slate-900" id="flight-chart-title">Round-Trip Flights vs. Your Flight Cap</h2>
+        <p class="text-xs text-slate-500">Change your airport, dates, or flight cap in the top bar to fetch updated routes and fares.</p>
       </div>
       <div class="relative h-72 sm:h-80">
         <canvas id="flightChart"></canvas>
@@ -1245,7 +1245,7 @@ function renderOverview() {
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Cheapest Flights (${userConfig.airport})</p>
       <p class="text-3xl font-extrabold text-teal-700 mt-1">$${getFlightCost(cheapestFlight).toLocaleString()}</p>
-      <p class="text-xs text-slate-600 mt-1">${cheapestFlight.short} (~$${getFlightPerPerson(cheapestFlight).toLocaleString()}/pp · ${DATA_META.grounded ? 'Google Search' : 'AI Est.'}) · <a href="${buildFlightsUrl(cheapestFlight)}" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline">Verify ↗</a></p>
+      <p class="text-xs text-slate-600 mt-1">${cheapestFlight.short} (~$${getFlightPerPerson(cheapestFlight).toLocaleString()}/pp · ${DATA_META.liveInventory ? 'Live SerpApi' : (DATA_META.grounded ? 'Google Search' : 'AI Est.')}) · <a href="${buildFlightsUrl(cheapestFlight)}" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline">Verify ↗</a></p>
     </div>
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Active AI Tier &amp; Stays</p>
@@ -1378,8 +1378,8 @@ function renderGallery() {
       const numRating = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 0;
       if (state.galleryTopOnly && numRating < 4.7) return;
       const typeLabel = s.type === "airbnb"
-        ? (s.verifiedDirect ? "Airbnb Room Link" : "Airbnb Est.")
-        : (s.verifiedDirect ? "Hotel Site Link" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive Est." : "Resort Est.") : "Hotel Est."));
+        ? (s.verifiedDirect ? "Airbnb Room Link" : "Airbnb Search")
+        : (s.verifiedDirect ? "Live Hotel Link" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive" : "Resort") : "Hotel"));
       const badgeCls = s.type === "resort" ? "bg-slate-900/85" : (s.type === "airbnb" ? "bg-teal-800/90" : "bg-sky-800/90");
       const platform = getStayPlatformLabel(s);
       cards.push(`
@@ -1395,7 +1395,7 @@ function renderGallery() {
             <div>
               <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
                 <span class="font-semibold text-slate-500">${s.rating}</span>
-                <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200 font-bold hover:bg-sky-100 transition">✈ ${userConfig.airport} ~$${fl.toLocaleString()} ($${getFlightPerPerson(d)}/pp · ${d.flightVerifiedDirect ? 'Carrier/Site' : 'Est.'}) ↗</a>
+                <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200 font-bold hover:bg-sky-100 transition">✈ ${userConfig.airport} $${fl.toLocaleString()} ($${getFlightPerPerson(d)}/pp · ${d.flightVerifiedDirect ? 'Live Link' : 'Est.'}) ↗</a>
               </div>
               <h3 class="font-bold text-slate-900 text-sm leading-snug mt-1">
                 <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 hover:underline">${s.name}</a>
