@@ -87,7 +87,7 @@ function getBudgetTier(groundCap, nights, rooms) {
 }
 
 // Safely validates an optional direct URL returned by live Google Search grounding
-function sanitizeDirectUrl(rawUrl, allowedHosts) {
+function sanitizeDirectUrl(rawUrl, allowedHosts, pathPattern = null) {
   if (!rawUrl || typeof rawUrl !== "string") return "";
   try {
     const parsed = new URL(rawUrl.trim());
@@ -96,64 +96,71 @@ function sanitizeDirectUrl(rawUrl, allowedHosts) {
     if (allowedHosts && !allowedHosts.some((h) => host === h || host.endsWith("." + h))) {
       return "";
     }
+    if (pathPattern && !pathPattern.test(parsed.pathname)) {
+      return "";
+    }
     return parsed.toString();
   } catch (_) {
     return "";
   }
 }
 
-// Builds a verified, date- and passenger-prefilled Google Flights URL
+// Builds a direct, date- and passenger-prefilled Kayak flight booking link (with Google Flights fallback)
 function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDate, travelers }) {
+  if (destAirport && /^[A-Z]{3}$/.test(destAirport) && startDate && endDate) {
+    return `https://www.kayak.com/flights/${airport}-${destAirport}/${startDate}/${endDate}/${travelers}adults?sort=price_a`;
+  }
   const destTarget = destAirport && /^[A-Z]{3}$/.test(destAirport) ? destAirport : short;
   const query = `Flights from ${airport} to ${destTarget} on ${startDate} through ${endDate} for ${travelers} adult${travelers > 1 ? "s" : ""}`;
   return `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`;
 }
 
-// Builds a verified, date- and guest-prefilled Stay URL (Airbnb / Google Hotels / Expedia)
-function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, directUrl }) {
-  // Always use Airbnb's reliable query-based search without price_max (Airbnb treats price_max as full-trip total in the US, which causes 0 results)
+// Builds a direct booking link for exact properties (Booking.com / Expedia / Airbnb)
+function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, rooms, directUrl }) {
   if (type === "airbnb") {
-    const cleanLocation = countryName && countryName.includes(",") ? countryName : city;
+    // Allow a real verified Airbnb room listing URL if Google Search grounding returned one
+    const verifiedAirbnb = sanitizeDirectUrl(directUrl, ["airbnb.com"], /^\/rooms\/\d+/);
+    if (verifiedAirbnb) {
+      const u = new URL(verifiedAirbnb);
+      u.searchParams.set("check_in", startDate);
+      u.searchParams.set("check_out", endDate);
+      u.searchParams.set("adults", String(travelers));
+      return { url: u.toString(), verifiedDirect: true };
+    }
+    // Canonical Airbnb location path (reliably loads live bookable stays for exact dates & adults)
+    const locationStr = (countryName && countryName.includes(",") ? countryName : city)
+      .replace(/,\s*/g, "--")
+      .replace(/\s+/g, "-");
     const params = new URLSearchParams({
-      query: cleanLocation,
       checkin: startDate,
       checkout: endDate,
-      adults: String(travelers),
-      search_type: "search_query"
+      adults: String(travelers)
     });
     return {
-      url: `https://www.airbnb.com/s/homes?${params.toString()}`,
+      url: `https://www.airbnb.com/s/${encodeURIComponent(locationStr)}/homes?${params.toString()}`,
       verifiedDirect: false
     };
   }
 
-  // For hotels/resorts, only use a direct URL if Google Search returned a real trusted non-Airbnb listing
+  // For hotels/resorts, use a real direct listing page if Google Search grounding returned one
   const trustedDirect = sanitizeDirectUrl(directUrl, [
     "booking.com",
     "expedia.com",
     "hotels.com",
-    "tripadvisor.com",
-    "google.com"
+    "tripadvisor.com"
   ]);
   if (trustedDirect) return { url: trustedDirect, verifiedDirect: true };
 
-  if (type === "resort") {
-    const params = new URLSearchParams({
-      destination: `${stayName}, ${city}`,
-      startDate,
-      endDate,
-      adults: String(travelers)
-    });
-    return {
-      url: `https://www.expedia.com/Hotel-Search?${params.toString()}`,
-      verifiedDirect: false
-    };
-  }
-
-  // Boutique / Luxury Hotel -> Google Hotels pre-filled with property name + dates
-  const hotelQuery = `${stayName} ${city} ${startDate} to ${endDate}`;
+  // Booking.com exact-property search pins the named hotel/resort to the #1 spot with live dates & Book button
+  const bookingParams = new URLSearchParams({
+    ss: `${stayName}, ${city}`,
+    checkin: startDate,
+    checkout: endDate,
+    group_adults: String(travelers),
+    no_rooms: String(Math.max(1, rooms || 1))
+  });
   return {
-    url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(hotelQuery)}`,
+    url: `https://www.booking.com/searchresults.html?${bookingParams.toString()}`,
     verifiedDirect: false
   };
 }
@@ -422,11 +429,14 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
           startDate: payload.startDate,
           endDate: payload.endDate,
           travelers: payload.travelers,
+          rooms,
           directUrl: s.sourceUrl || s.url || ""
         });
 
         const platformLabel =
-          type === "airbnb" ? "Airbnb" : type === "resort" ? "Expedia Resorts" : "Google Hotels";
+          type === "airbnb"
+            ? (linkInfo.verifiedDirect ? "Airbnb Listing" : "Airbnb")
+            : (linkInfo.verifiedDirect ? "Direct Listing" : "Booking.com");
 
         return {
           type,
