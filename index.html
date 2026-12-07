@@ -905,7 +905,8 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
     if (!res.ok) {
       const errBody = await res.json().catch(() => null);
       console.warn("/api/discover failed:", res.status, errBody);
-      setLiveBannerState("error", `Live AI search hit a snag (HTTP ${res.status}). Click Retry Live Search to try again.`);
+      const detailMsg = errBody?.details ? ` — ${String(errBody.details).slice(0, 140)}` : "";
+      setLiveBannerState("error", `Live AI search hit a snag (HTTP ${res.status})${detailMsg}`);
       return;
     }
 
