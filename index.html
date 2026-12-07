@@ -22,6 +22,27 @@
   .wyr-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.08); border-color: #0D7A7A; }
   .fade-in { animation: fadeIn 0.22s ease-out; }
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+  @keyframes spinSlow { to { transform: rotate(360deg); } }
+  .live-spinner {
+    width: 16px;
+    height: 16px;
+    border: 2.5px solid rgba(94, 234, 212, 0.25);
+    border-top-color: #2dd4bf;
+    border-radius: 9999px;
+    animation: spinSlow 0.8s linear infinite;
+    flex-shrink: 0;
+  }
+  @keyframes progressSweep {
+    0% { width: 12%; transform: translateX(0%); }
+    50% { width: 70%; transform: translateX(20%); }
+    100% { width: 92%; transform: translateX(6%); }
+  }
+  .live-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, #14b8a6, #38bdf8);
+    border-radius: 9999px;
+    animation: progressSweep 2.6s ease-in-out infinite;
+  }
   .map-pin-home { background: #0D7A7A; color: #fff; border: 2px solid #fff; border-radius: 9999px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
   .map-pin-stop { background: #0F172A; color: #fff; border: 2px solid #fff; border-radius: 9999px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
   .map-pin-poi { background: #D97706; color: #fff; border: 2px solid #fff; border-radius: 9999px; width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
@@ -130,9 +151,17 @@
 </header>
 
 <div id="app-loading-banner" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
-  <div class="rounded-xl bg-teal-950 text-teal-100 border border-teal-800 px-4 py-2.5 text-xs font-semibold flex items-center gap-2">
-    <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-teal-300"></i>
-    <span>Syncing destinations, stays, and pricing from <code>./data/trips.json</code>…</span>
+  <div id="live-status-card" class="rounded-xl bg-teal-950 text-teal-100 border border-teal-800 px-4 py-3 text-xs font-semibold shadow-sm transition-all">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div id="live-spinner" class="live-spinner"></div>
+        <span id="live-status-text">Syncing destinations, stays, and pricing from <code>./data/trips.json</code>…</span>
+      </div>
+      <span id="live-status-pill" class="px-2 py-0.5 rounded-full bg-teal-900 text-teal-200 border border-teal-700 text-[10px] font-bold uppercase tracking-wider">Syncing</span>
+    </div>
+    <div id="live-progress-track" class="w-full h-1.5 bg-teal-900/90 rounded-full overflow-hidden mt-2.5">
+      <div id="live-progress-fill" class="live-progress-bar"></div>
+    </div>
   </div>
 </div>
 
@@ -2224,7 +2253,65 @@ function applyDynamicFilterSort() {
 }
 
 let liveSearchTimer = null;
+let liveStatusHideTimer = null;
 const liveSearchCache = new Map();
+
+function setLiveBannerState(mode, message) {
+  const banner = document.getElementById("app-loading-banner");
+  const card = document.getElementById("live-status-card");
+  const spinner = document.getElementById("live-spinner");
+  const textEl = document.getElementById("live-status-text");
+  const pillEl = document.getElementById("live-status-pill");
+  const trackEl = document.getElementById("live-progress-track");
+  const fillEl = document.getElementById("live-progress-fill");
+  if (!banner || !textEl) return;
+
+  clearTimeout(liveStatusHideTimer);
+  banner.classList.remove("hidden");
+  textEl.textContent = message;
+
+  if (mode === "loading") {
+    if (card) card.className = "rounded-xl bg-teal-950 text-teal-100 border border-teal-800 px-4 py-3 text-xs font-semibold shadow-sm transition-all";
+    if (spinner) spinner.classList.remove("hidden");
+    if (pillEl) {
+      pillEl.textContent = "AI Updating";
+      pillEl.className = "px-2 py-0.5 rounded-full bg-teal-900 text-teal-200 border border-teal-700 text-[10px] font-bold uppercase tracking-wider";
+    }
+    if (trackEl) trackEl.classList.remove("hidden");
+    if (fillEl) {
+      fillEl.style.width = "";
+      fillEl.style.transform = "";
+      fillEl.className = "live-progress-bar";
+    }
+  } else if (mode === "done") {
+    if (card) card.className = "rounded-xl bg-emerald-950 text-emerald-100 border border-emerald-700 px-4 py-2.5 text-xs font-semibold shadow-sm transition-all";
+    if (spinner) spinner.classList.add("hidden");
+    if (pillEl) {
+      pillEl.textContent = "Done";
+      pillEl.className = "px-2 py-0.5 rounded-full bg-emerald-900 text-emerald-200 border border-emerald-700 text-[10px] font-bold uppercase tracking-wider";
+    }
+    if (trackEl) trackEl.classList.remove("hidden");
+    if (fillEl) {
+      fillEl.className = "h-full bg-emerald-400 rounded-full transition-all duration-300";
+      fillEl.style.transform = "none";
+      fillEl.style.width = "100%";
+    }
+    liveStatusHideTimer = setTimeout(() => {
+      banner.classList.add("hidden");
+    }, 2500);
+  } else {
+    if (card) card.className = "rounded-xl bg-slate-900 text-slate-200 border border-slate-700 px-4 py-2.5 text-xs font-semibold shadow-sm transition-all";
+    if (spinner) spinner.classList.add("hidden");
+    if (pillEl) {
+      pillEl.textContent = "Local Fallback";
+      pillEl.className = "px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 text-[10px] font-bold uppercase tracking-wider";
+    }
+    if (trackEl) trackEl.classList.add("hidden");
+    liveStatusHideTimer = setTimeout(() => {
+      banner.classList.add("hidden");
+    }, 3000);
+  }
+}
 
 async function fetchLiveTrips({ forceRefresh = false } = {}) {
   const key = `${userConfig.airport}|${userConfig.travelers}|${userConfig.groundCap}|${userConfig.flightCap}|${userConfig.discoverySeed}|${state.regionFilter}`;
@@ -2232,14 +2319,10 @@ async function fetchLiveTrips({ forceRefresh = false } = {}) {
     return liveSearchCache.get(key);
   }
 
-  const banner = document.getElementById("app-loading-banner");
-  if (banner) {
-    banner.classList.remove("hidden");
-    const msg = banner.querySelector("span");
-    if (msg) {
-      msg.textContent = `Searching live destinations, stays & pricing for ${userConfig.airport} (${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""})…`;
-    }
-  }
+  setLiveBannerState(
+    "loading",
+    `Searching live destinations, stays & pricing for ${userConfig.airport} (${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""})…`
+  );
 
   try {
     const res = await fetch("/api/discover", {
@@ -2264,9 +2347,8 @@ async function fetchLiveTrips({ forceRefresh = false } = {}) {
       liveSearchCache.set(key, data);
       return data;
     }
-  } catch (_) {}
-  finally {
-    if (banner) banner.classList.add("hidden");
+  } catch (err) {
+    console.warn("/api/discover network error:", err);
   }
   return null;
 }
@@ -2287,16 +2369,18 @@ function triggerDynamicSearch(immediate = false) {
       document.getElementById("header-subtitle").textContent = `${DESTINATIONS.length} Destinations · ${DATA_META.source}`;
       state.selectedDestId = DESTINATIONS[0].id;
       state.byoDestId = DESTINATIONS[0].id;
+      rerenderAll();
+      setLiveBannerState("done", `Done updating live destinations & pricing for ${userConfig.airport}.`);
     } else {
       applyDynamicFilterSort();
+      rerenderAll();
+      setLiveBannerState("fallback", `Live search busy—showing updated local catalog & pricing for ${userConfig.airport}.`);
     }
-    rerenderAll();
   };
   if (immediate) run();
   else liveSearchTimer = setTimeout(run, 450);
 }
 
-  
 function wireEvents() {
   document.getElementById("ctrl-airport").addEventListener("change", (e) => {
     userConfig.airport = e.target.value;
