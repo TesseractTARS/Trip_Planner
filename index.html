@@ -729,18 +729,13 @@ function buildFlightsUrl(d) {
 }
 
 function buildStayUrl(d, s) {
-  if (s.verifiedDirect && s.url && s.url.startsWith("https://")) return s.url;
   if (s.type === "airbnb") {
-    const locationStr = (d.name || d.short)
-      .replace(/,\s*/g, "--")
-      .replace(/\s+/g, "-");
-    const params = new URLSearchParams({
-      checkin: userConfig.startDate,
-      checkout: userConfig.endDate,
-      adults: String(userConfig.travelers)
-    });
-    return `https://www.airbnb.com/s/${encodeURIComponent(locationStr)}/homes?${params.toString()}`;
+    if (s.verifiedDirect && s.url && /^https:\/\/(www\.)?airbnb\.com\/rooms\/\d+/.test(s.url)) {
+      return s.url;
+    }
+    return "";
   }
+  if (s.verifiedDirect && s.url && s.url.startsWith("https://")) return s.url;
   const bookingParams = new URLSearchParams({
     ss: `${s.name}, ${d.short}`,
     checkin: userConfig.startDate,
@@ -749,6 +744,12 @@ function buildStayUrl(d, s) {
     no_rooms: String(getRoomsNeeded())
   });
   return `https://www.booking.com/searchresults.html?${bookingParams.toString()}`;
+}
+
+function getStayPlatformLabel(s) {
+  if (s.type === "airbnb") return "Airbnb Listing";
+  if (s.verifiedDirect) return "Direct Listing";
+  return "Booking.com Est.";
 }
 
 function getStayPlatformLabel(s) {
@@ -1376,11 +1377,12 @@ function renderGallery() {
     const stays = getStays(d);
     stays.forEach((s, idx) => {
       if (state.galleryFilter !== "all" && s.type !== state.galleryFilter) return;
+      const stayUrl = buildStayUrl(d, s);
+      if (s.type === "airbnb" && !stayUrl) return;
       const numRating = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 0;
       if (state.galleryTopOnly && numRating < 4.7) return;
-      const typeLabel = s.type === "airbnb" ? "Airbnb / Rental" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive Resort" : "Resort") : "Boutique Hotel");
+      const typeLabel = s.type === "airbnb" ? "Verified Airbnb Listing" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive Est." : "Resort Est.") : "Hotel Est.");
       const badgeCls = s.type === "resort" ? "bg-slate-900/85" : (s.type === "airbnb" ? "bg-teal-800/90" : "bg-sky-800/90");
-      const stayUrl = buildStayUrl(d, s);
       const platform = getStayPlatformLabel(s);
       cards.push(`
         <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
@@ -1410,7 +1412,7 @@ function renderGallery() {
               </div>
               <div class="flex gap-1.5">
                 <button type="button" data-open-dest="${d.id}" data-open-stay="${idx}" class="open-itin-btn px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold hover:bg-teal-100 transition">Itinerary</button>
-                <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-teal-700 transition">Open on ${platform} ↗</a>
+                <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-teal-700 transition">Open ${platform} ↗</a>
               </div>
             </div>
           </div>
@@ -2416,7 +2418,15 @@ function wireEvents() {
 
 document.addEventListener("DOMContentLoaded", () => {
   try {
-    // Run all 4 regional batches in parallel now that Pay-As-You-Go is enabled so cities stream in fast
-    await Promise.all([0, 1, 2, 3].map((idx) => runOneBatch(idx)));
-    stopElapsedTimer();
-// ... existing code ... -->
+    wireEvents();
+    populateDropdowns();
+    populateStayDropdown();
+    populateByoDropdowns();
+    updateTierBadges();
+    renderOverview();
+    if (window.lucide) lucide.createIcons();
+    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
+  } catch (err) {
+    console.error("Init error:", err);
+  }
+});
