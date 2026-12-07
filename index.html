@@ -1014,7 +1014,6 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
         const data = await res.json();
         if (data.meta) {
           lastMeta = data.meta;
-          // If batch 0 fell back to non-search mode (Free Tier), skip wasted search attempts on batches 1-3
           if (batchIdx === 0 && !data.meta.grounded) {
             allowSearchGrounding = false;
           }
@@ -1050,7 +1049,6 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
     const pct = Math.min(95, 10 + Math.round((completedCount / 4) * 85));
     renderBatchChips(batchStates, batchLabels);
 
-    // Progressive rendering: show cities on the chart immediately as each region finishes!
     if (mergedDestinations.length > 0) {
       DESTINATIONS = [...mergedDestinations];
       DATA_META = {
@@ -1078,7 +1076,6 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
   };
 
   try {
-    // Run sequentially to prevent Free Tier per-minute burst (429) errors while streaming results live
     for (let idx = 0; idx < 4; idx++) {
       await runOneBatch(idx);
       if (hitQuotaLimit) break;
