@@ -152,7 +152,7 @@ function buildPrompt(payload, tier, tripNights, rooms) {
   const seedHint = payload.seed ? `\n- Discovery variety seed #${payload.seed}: prioritize fresh, distinct cities.` : "";
 
   return `You are a travel research assistant building a trip comparison dataset.
-Use Google Search to find realistic, up-to-date travel info for:
+Use Google Search to find realistic, up-to-date travel info and prices for:
 - Departure Airport: ${payload.airport}
 - Travelers: ${payload.travelers} adult(s) (${rooms} room${rooms > 1 ? "s" : ""} needed)
 - Dates: ${payload.startDate} to ${payload.endDate} (${tripNights} nights)
@@ -165,13 +165,13 @@ Rules:
 1. Return ONLY a raw JSON object (no markdown fences, no commentary).
 2. Return 4 distinct destinations in this batch.
 3. 3 Stays Per City (up to 3 stays per city):
-   - "airbnb": MUST be a REAL individual Airbnb listing with an exact https://www.airbnb.com/rooms/<numeric-id> URL found in Google Search results for that city. Do NOT include an "airbnb" stay if you cannot verify a real airbnb.com/rooms/<id> URL from Google Search—do not estimate or guess Airbnb prices or URLs.
-   - "hotel": Real boutique or luxury hotel with a search-grounded price estimate.
-   - "resort": Real all-inclusive or luxury resort with a search-grounded price estimate.
+   - "airbnb": Real Airbnb stay in the city; include an exact https://www.airbnb.com/rooms/<numeric-id> "sourceUrl" whenever found in Google Search results, or leave "sourceUrl" empty if not found.
+   - "hotel": Real boutique or luxury hotel with a search-grounded price estimate; include "sourceUrl" if an official hotel or booking URL appears in Google Search results.
+   - "resort": Real all-inclusive or luxury resort with a search-grounded price estimate; include "sourceUrl" if an official resort or booking URL appears in Google Search results.
    Focus on ${tier.stayGuidance}.
-   In each stay object, "cost" MUST be the realistic TOTAL lodging cost for ALL ${tripNights} nights for ALL ${rooms} room${rooms > 1 ? "s" : ""} (including taxes/fees) in USD.
-   Include "neighborhood" (e.g., "Zona Romantica") and include the verified "sourceUrl" for every Airbnb listing. NEVER invent fake URLs.
-4. Flights: Include "destAirport" (3-letter IATA code), "airline" (typical carrier(s)), and "flightPerPerson" (realistic round-trip economy fare PER PERSON in USD from ${payload.airport}).
+   In each stay object, "cost" MUST be the realistic TOTAL lodging cost for ALL ${tripNights} nights for ALL ${rooms} room${rooms > 1 ? "s" : ""} (including taxes/fees) in USD based on current web results/estimates.
+   Include "neighborhood" (e.g., "Zona Romantica"). NEVER invent fake URLs.
+4. Flights: Include "destAirport" (3-letter IATA code), "airline" (typical carrier(s)), and "flightPerPerson" (realistic round-trip economy fare PER PERSON in USD from ${payload.airport} based on current search results/estimates).
 5. Attractions & Itineraries: Provide 6 to 7 varied attractions per city and ${tripNights}-day arrays for "relaxing", "mixed", and "attractions" (each day: [Title, Daytime, Evening]).
 
 JSON Schema:
@@ -229,14 +229,14 @@ JSON Schema:
       "stays": [
         {
           "type": "airbnb",
-          "name": "Exact Airbnb Listing Title (Neighborhood)",
+          "name": "Airbnb Stay Title (Neighborhood)",
           "neighborhood": "Neighborhood",
           "rating": "4.9★ (140)",
           "cost": 850,
           "allInclusive": false,
-          "priceType": "Verified Airbnb · ${tripNights}-night est.",
+          "priceType": "Est. · ${tripNights}-night total",
           "highlight": "Key stay feature",
-          "sourceUrl": "https://www.airbnb.com/rooms/12345678"
+          "sourceUrl": ""
         },
         {
           "type": "hotel",
@@ -427,6 +427,10 @@ function extractGroundingSources(candidate) {
       "wyndhamhotels.com",
       "choicehotels.com",
       "fourseasons.com",
+      "ritzcarlton.com",
+      "radissonhotels.com",
+      "iberostar.com",
+      "melia.com",
       "aa.com",
       "united.com",
       "delta.com",
@@ -482,14 +486,25 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
   if (type === "airbnb") {
     const candidateUrl = directUrl || fallbackRoomUrl || "";
     const verifiedAirbnb = sanitizeDirectUrl(candidateUrl, ["airbnb.com"], /^\/rooms\/\d+/);
-    if (!verifiedAirbnb) {
-      return { url: "", verifiedDirect: false, invalidAirbnb: true };
+    if (verifiedAirbnb) {
+      const u = new URL(verifiedAirbnb);
+      u.searchParams.set("check_in", startDate);
+      u.searchParams.set("check_out", endDate);
+      u.searchParams.set("adults", String(travelers));
+      return { url: u.toString(), verifiedDirect: true, invalidAirbnb: false };
     }
-    const u = new URL(verifiedAirbnb);
-    u.searchParams.set("check_in", startDate);
-    u.searchParams.set("check_out", endDate);
-    u.searchParams.set("adults", String(travelers));
-    return { url: u.toString(), verifiedDirect: true, invalidAirbnb: false };
+    const q = encodeURIComponent(`${stayName} ${city}`);
+    const airbnbParams = new URLSearchParams({
+      query: `${stayName}, ${city}`,
+      checkin: startDate,
+      checkout: endDate,
+      adults: String(travelers)
+    });
+    return {
+      url: `https://www.airbnb.com/s/${q}/homes?${airbnbParams.toString()}`,
+      verifiedDirect: false,
+      invalidAirbnb: false
+    };
   }
 
   const officialOrBookingDirect = sanitizeDirectUrl(directUrl || fallbackStayUrl, [
@@ -501,6 +516,10 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
     "wyndhamhotels.com",
     "choicehotels.com",
     "fourseasons.com",
+    "ritzcarlton.com",
+    "radissonhotels.com",
+    "iberostar.com",
+    "melia.com",
     "booking.com",
     "expedia.com",
     "hotels.com",
@@ -585,14 +604,9 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundingData = 
           fallbackStayUrl
         });
 
-        // Skip unverified Airbnb estimates since only real Airbnb listings should appear
-        if (type === "airbnb" && linkInfo.invalidAirbnb) {
-          return null;
-        }
-
         const platformLabel =
           type === "airbnb"
-            ? "Airbnb Listing"
+            ? (linkInfo.verifiedDirect ? "Airbnb Room" : "Airbnb Search")
             : (linkInfo.verifiedDirect ? "Hotel Site" : "Booking.com");
 
         return {
@@ -603,18 +617,15 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundingData = 
           cost: stayCost,
           allInclusive: isAI,
           priceType: String(s.priceType || (type === "airbnb"
-            ? `Verified Airbnb · ${nights}-night est. (${rooms} rm)`
-            : (linkInfo.verifiedDirect
-              ? `Hotel Link · ${nights}-night est. (${rooms} rm)`
-              : `Est. · ${nights}-night total (${rooms} rm)`))),
+            ? `${linkInfo.verifiedDirect ? "Room Link" : "Est."} · ${nights}-night total (${rooms} rm)`
+            : `${linkInfo.verifiedDirect ? "Hotel Link" : "Est."} · ${nights}-night total (${rooms} rm)`)),
           highlight: String(s.highlight || "Top-rated stay matched to your budget tier."),
           url: linkInfo.url,
           verifiedDirect: linkInfo.verifiedDirect,
           platformLabel,
           img: imgPoolStay[(idx + batchIdx + sIdx) % imgPoolStay.length]
         };
-      })
-      .filter(Boolean);
+      });
 
     const baseCoords = Array.isArray(d.coords) && d.coords.length === 2
       ? [Number(d.coords[0]) || 20.0, Number(d.coords[1]) || -80.0]
