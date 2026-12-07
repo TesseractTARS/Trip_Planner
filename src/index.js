@@ -399,10 +399,12 @@ function sanitizeDirectUrl(rawUrl, allowedDomains, requiredPathRegex = null) {
 
 function extractGroundingSources(candidate) {
   const chunks = candidate?.groundingMetadata?.groundingChunks;
-  if (!Array.isArray(chunks)) return [];
+  if (!Array.isArray(chunks)) return { sources: [], airbnbRoomUrls: [], stayUrls: [], flightUrls: [] };
   const seen = new Set();
   const sources = [];
   const airbnbRoomUrls = [];
+  const stayUrls = [];
+  const flightUrls = [];
 
   for (const ch of chunks) {
     const uri = ch?.web?.uri;
@@ -416,7 +418,21 @@ function extractGroundingSources(candidate) {
       "skyscanner.com",
       "tripadvisor.com",
       "travel.usnews.com",
-      "lonelyplanet.com"
+      "lonelyplanet.com",
+      "marriott.com",
+      "hilton.com",
+      "hyatt.com",
+      "ihg.com",
+      "accor.com",
+      "wyndhamhotels.com",
+      "choicehotels.com",
+      "fourseasons.com",
+      "aa.com",
+      "united.com",
+      "delta.com",
+      "southwest.com",
+      "alaskaair.com",
+      "jetblue.com"
     ]);
     if (clean && !seen.has(clean)) {
       seen.add(clean);
@@ -429,18 +445,41 @@ function extractGroundingSources(candidate) {
     if (roomUrl && !airbnbRoomUrls.includes(roomUrl)) {
       airbnbRoomUrls.push(roomUrl);
     }
+    if (clean && !/airbnb\.com\/rooms\/\d+/i.test(clean)) {
+      if (/flights|airline|aa\.com|united\.com|delta\.com|southwest\.com|alaskaair\.com|jetblue\.com|skyscanner|kayak/i.test(clean)) {
+        if (!flightUrls.includes(clean)) flightUrls.push(clean);
+      } else if (!stayUrls.includes(clean)) {
+        stayUrls.push(clean);
+      }
+    }
   }
 
-  return { sources: sources.slice(0, 8), airbnbRoomUrls };
+  return { sources: sources.slice(0, 8), airbnbRoomUrls, stayUrls, flightUrls };
 }
 
-function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDate, travelers }) {
+function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDate, travelers, groundedFlightUrl = "" }) {
+  const directFlight = sanitizeDirectUrl(groundedFlightUrl, [
+    "google.com",
+    "kayak.com",
+    "skyscanner.com",
+    "aa.com",
+    "united.com",
+    "delta.com",
+    "southwest.com",
+    "alaskaair.com",
+    "jetblue.com"
+  ]);
+  if (directFlight) return { url: directFlight, verifiedDirect: true };
+
   const destTarget = destAirport && /^[A-Z]{3}$/.test(destAirport) ? destAirport : short;
   const query = `Round-trip flights from ${airport} to ${destTarget} (${short}) from ${startDate} to ${endDate} for ${travelers} adult${travelers > 1 ? "s" : ""}`;
-  return `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`;
+  return {
+    url: `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`,
+    verifiedDirect: false
+  };
 }
 
-function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, rooms, directUrl, fallbackRoomUrl }) {
+function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, rooms, directUrl, fallbackRoomUrl, fallbackStayUrl }) {
   if (type === "airbnb") {
     const candidateUrl = directUrl || fallbackRoomUrl || "";
     const verifiedAirbnb = sanitizeDirectUrl(candidateUrl, ["airbnb.com"], /^\/rooms\/\d+/);
@@ -454,11 +493,19 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
     return { url: u.toString(), verifiedDirect: true, invalidAirbnb: false };
   }
 
-  const trustedDirect = sanitizeDirectUrl(directUrl, [
+  const trustedDirect = sanitizeDirectUrl(directUrl || fallbackStayUrl, [
     "booking.com",
     "expedia.com",
     "hotels.com",
-    "tripadvisor.com"
+    "tripadvisor.com",
+    "marriott.com",
+    "hilton.com",
+    "hyatt.com",
+    "ihg.com",
+    "accor.com",
+    "wyndhamhotels.com",
+    "choicehotels.com",
+    "fourseasons.com"
   ]);
   if (trustedDirect) return { url: trustedDirect, verifiedDirect: true, invalidAirbnb: false };
 
@@ -476,11 +523,16 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
   };
 }
 
-function normalizeDestinations(rawList, payload, nights, rooms, groundedRoomUrls = []) {
+function normalizeDestinations(rawList, payload, nights, rooms, groundingData = {}) {
   if (!Array.isArray(rawList) || rawList.length === 0) return [];
+  const groundedRoomUrls = Array.isArray(groundingData.airbnbRoomUrls) ? groundingData.airbnbRoomUrls : [];
+  const groundedStayUrls = Array.isArray(groundingData.stayUrls) ? groundingData.stayUrls : [];
+  const groundedFlightUrls = Array.isArray(groundingData.flightUrls) ? groundingData.flightUrls : [];
   const validRegions = ["Americas", "Caribbean", "Europe", "Global"];
   const batchIdx = Number(payload.batchIdx) || 0;
   let roomUrlCursor = 0;
+  let stayUrlCursor = 0;
+  let flightUrlCursor = 0;
 
   return rawList.slice(0, 5).map((d, idx) => {
     const name = String(d.name || d.short || `Destination ${idx + 1}`).trim();
@@ -514,6 +566,10 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundedRoomUrls
           type === "airbnb" && groundedRoomUrls.length > 0
             ? groundedRoomUrls[roomUrlCursor++ % groundedRoomUrls.length]
             : "";
+        const fallbackStayUrl =
+          type !== "airbnb" && groundedStayUrls.length > 0
+            ? groundedStayUrls[stayUrlCursor++ % groundedStayUrls.length]
+            : "";
 
         const linkInfo = buildVerifiedStayUrl({
           type,
@@ -526,7 +582,8 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundedRoomUrls
           travelers: payload.travelers,
           rooms,
           directUrl: s.sourceUrl || s.url || "",
-          fallbackRoomUrl
+          fallbackRoomUrl,
+          fallbackStayUrl
         });
 
         // Skip unverified Airbnb estimates since only real Airbnb listings should appear
@@ -537,7 +594,7 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundedRoomUrls
         const platformLabel =
           type === "airbnb"
             ? "Airbnb Listing"
-            : (linkInfo.verifiedDirect ? "Direct Listing" : "Booking.com Est.");
+            : (linkInfo.verifiedDirect ? "Hotel / Direct Link" : "Booking.com Search");
 
         return {
           type,
@@ -548,7 +605,9 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundedRoomUrls
           allInclusive: isAI,
           priceType: String(s.priceType || (type === "airbnb"
             ? `Verified Airbnb · ${nights}-night est. (${rooms} rm)`
-            : `Search Est. · ${nights}-night total (${rooms} rm)`)),
+            : (linkInfo.verifiedDirect
+              ? `Search-Grounded · ${nights}-night est. (${rooms} rm)`
+              : `AI Est. · ${nights}-night total (${rooms} rm)`))),
           highlight: String(s.highlight || "Top-rated stay matched to your budget tier."),
           url: linkInfo.url,
           verifiedDirect: linkInfo.verifiedDirect,
@@ -597,6 +656,16 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundedRoomUrls
     const d2d = d.doorToDoor && typeof d.doorToDoor === "object" ? d.doorToDoor : {};
     const dayLegs = d2d.dayLegs && typeof d2d.dayLegs === "object" ? d2d.dayLegs : {};
 
+    const flightLinkInfo = buildVerifiedFlightUrl({
+      airport: payload.airport,
+      destAirport,
+      short,
+      startDate: payload.startDate,
+      endDate: payload.endDate,
+      travelers: payload.travelers,
+      groundedFlightUrl: d.flightUrl || (groundedFlightUrls.length > 0 ? groundedFlightUrls[flightUrlCursor++ % groundedFlightUrls.length] : "")
+    });
+
     return {
       id: String(d.id || short.toLowerCase().replace(/[^a-z0-9]+/g, "-")).replace(/^-|-$/g, "") || `dest-${batchIdx}-${idx}`,
       name,
@@ -610,26 +679,9 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundedRoomUrls
       noPassport: Boolean(d.noPassport),
       flightPerPerson,
       flightTotal: flightPerPerson * Math.max(1, payload.travelers),
-      flightUrl: buildVerifiedFlightUrl({
-        airport: payload.airport,
-        destAirport,
-        short,
-        startDate: payload.startDate,
-        endDate: payload.endDate,
-        travelers: payload.travelers
-      }),
-      flightNote: String(d.flightNote || `${airline} · ~$${flightPerPerson}/pp est. from ${payload.airport}`),
-      img: imgPool[(idx + batchIdx) % imgPool.length],
-      foodCost: Math.max(100, Math.round(Number(d.foodCost) || 380)),
-      transportCost: Math.max(40, Math.round(Number(d.transportCost) || 110)),
-      transportMode: String(d.transportMode || "Rideshare, public transit & walking"),
-      foodNote: String(d.foodNote || `Local dining & cafés in ${short}.`),
-      summary: String(d.summary || `Explore ${name} with tailored stays, transit tips, and day-by-day itineraries.`),
-      coords: baseCoords,
-      tags: {
-        warmWater: Boolean(d.tags?.warmWater),
-        mountain: Boolean(d.tags?.mountain),
-        europe: Boolean(d.tags?.europe || region === "Europe"),
+      flightUrl: flightLinkInfo.url,
+      flightVerifiedDirect: flightLinkInfo.verifiedDirect,
+      flightNote: String(d.flightNote || `${airline} · ~$${flightPerPerson}/pp (${flightLinkInfo.verifiedDirect ? "search link" : "AI est."}) from ${payload.airport}`),
         cheap: Boolean(d.tags?.cheap),
         privacy: Boolean(d.tags?.privacy),
         easyTransit: Boolean(d.tags?.easyTransit),
@@ -770,13 +822,13 @@ async function handleDiscover(request, env) {
           const text = parts.map((p) => p.text || "").join("\n").trim();
 
           const parsed = extractAndRepairJson(text);
-          const grounding = useSearch ? extractGroundingSources(candidate) : { sources: [], airbnbRoomUrls: [] };
+          const grounding = useSearch ? extractGroundingSources(candidate) : { sources: [], airbnbRoomUrls: [], stayUrls: [], flightUrls: [] };
           const destinations = normalizeDestinations(
             parsed.destinations,
             payload,
             tripNights,
             rooms,
-            grounding.airbnbRoomUrls
+            grounding
           );
 
           if (!destinations.length) {
