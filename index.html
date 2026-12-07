@@ -56,7 +56,6 @@
     #byo-map { height: 240px !important; }
     #itin-map { height: 220px !important; }
   }
-  /* Fallback rules in case Tailwind CDN is slow or blocked */
   .max-w-7xl { max-width: 80rem; margin-left: auto; margin-right: auto; }
   .px-3, .px-4, .px-6, .lg\:px-8 { padding-left: 1rem; padding-right: 1rem; }
   .py-3, .py-4, .py-5, .py-6 { padding-top: 0.85rem; padding-bottom: 0.85rem; }
@@ -1286,68 +1285,78 @@ function renderOverview() {
   document.getElementById("cost-chart-title").textContent = `All-In Ground Cost vs. $${userConfig.groundCap.toLocaleString()} Cap (${userConfig.travelers} Adult${userConfig.travelers > 1 ? 's' : ''}, ${getRoomsNeeded()} Room${getRoomsNeeded() > 1 ? 's' : ''})`;
   document.getElementById("flight-chart-title").textContent = `Est. Round-Trip Flights from ${userConfig.airport} (${userConfig.travelers} Ticket${userConfig.travelers > 1 ? 's' : ''}) vs. $${userConfig.flightCap.toLocaleString()} Cap`;
 
+  if (typeof Chart === "undefined") return;
+
   const filtered = state.regionFilter === "all" ? DESTINATIONS : DESTINATIONS.filter(d => d.region === state.regionFilter);
   const sorted = [...filtered].sort((a, b) => getDestTotal(b) - getDestTotal(a));
   const maxGround = Math.max(userConfig.groundCap + 300, ...sorted.map(d => getDestTotal(d) + 150));
 
-  const ctx1 = document.getElementById("costChart").getContext("2d");
-  if (costChartInstance) costChartInstance.destroy();
-  costChartInstance = new Chart(ctx1, {
-    type: "bar",
-    data: {
-      labels: sorted.map(d => d.short + (d.nights === 6 ? " (6n)" : "")),
-      datasets: [
-        { label: `Best Stay (${getRoomsNeeded()} rm)`, data: sorted.map(d => getCapAdjustedGroundBreakdown(d, 0).stay), backgroundColor: "#0D7A7A", borderRadius: 4 },
-        { label: "Est. Food & Drinks", data: sorted.map(d => getCapAdjustedGroundBreakdown(d, 0).food), backgroundColor: "#4E6E8E", borderRadius: 4 },
-        { label: "Safest Transport", data: sorted.map(d => getCapAdjustedGroundBreakdown(d, 0).transport), backgroundColor: "#C85A32", borderRadius: 4 },
-        { label: "Attractions (Mixed)", data: sorted.map(d => getCapAdjustedGroundBreakdown(d, 0).attractions), backgroundColor: "#D97706", borderRadius: 4 }
-      ]
-    },
-    options: {
-      indexAxis: "y",
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: {
-        legend: { position: "top", labels: { boxWidth: 12, font: { size: 12 } } },
-        tooltip: {
-          callbacks: {
-            footer: (items) => {
-              const sum = items.reduce((acc, i) => acc + i.parsed.x, 0);
-              return `Est. All-In Ground: $${sum.toLocaleString()} ` + (sum <= userConfig.groundCap ? `(Under Cap)` : `(Over Cap)`);
+  try {
+    const ctx1 = document.getElementById("costChart").getContext("2d");
+    if (costChartInstance) costChartInstance.destroy();
+    costChartInstance = new Chart(ctx1, {
+      type: "bar",
+      data: {
+        labels: sorted.map(d => d.short + (d.nights === 6 ? " (6n)" : "")),
+        datasets: [
+          { label: `Best Stay (${getRoomsNeeded()} rm)`, data: sorted.map(d => getCapAdjustedGroundBreakdown(d, 0).stay), backgroundColor: "#0D7A7A", borderRadius: 4 },
+          { label: "Est. Food & Drinks", data: sorted.map(d => getCapAdjustedGroundBreakdown(d, 0).food), backgroundColor: "#4E6E8E", borderRadius: 4 },
+          { label: "Safest Transport", data: sorted.map(d => getCapAdjustedGroundBreakdown(d, 0).transport), backgroundColor: "#C85A32", borderRadius: 4 },
+          { label: "Attractions (Mixed)", data: sorted.map(d => getCapAdjustedGroundBreakdown(d, 0).attractions), backgroundColor: "#D97706", borderRadius: 4 }
+        ]
+      },
+      options: {
+        indexAxis: "y",
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { position: "top", labels: { boxWidth: 12, font: { size: 12 } } },
+          tooltip: {
+            callbacks: {
+              footer: (items) => {
+                const sum = items.reduce((acc, i) => acc + i.parsed.x, 0);
+                return `Est. All-In Ground: $${sum.toLocaleString()} ` + (sum <= userConfig.groundCap ? `(Under Cap)` : `(Over Cap)`);
+              }
             }
           }
+        },
+        scales: {
+          x: { stacked: true, suggestedMax: maxGround, ticks: { callback: v => "$" + v.toLocaleString() }, grid: { color: "#E5E7EB" } },
+          y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }
         }
-      },
-      scales: {
-        x: { stacked: true, suggestedMax: maxGround, ticks: { callback: v => "$" + v.toLocaleString() }, grid: { color: "#E5E7EB" } },
-        y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }
       }
-    }
-  });
+    });
+  } catch (err) {
+    console.warn("costChart render failed:", err);
+  }
 
   const sortedFlights = [...filtered].sort((a, b) => getFlightCost(a) - getFlightCost(b));
   const maxFl = Math.max(userConfig.flightCap + 300, ...sortedFlights.map(d => getFlightCost(d) + 150));
-  const ctx2 = document.getElementById("flightChart").getContext("2d");
-  if (flightChartInstance) flightChartInstance.destroy();
-  flightChartInstance = new Chart(ctx2, {
-    type: "bar",
-    data: {
-      labels: sortedFlights.map(d => d.short + (isNonstopFromSelected(d) ? " (NS)" : "")),
-      datasets: [
-        { label: `Est. Flights from ${userConfig.airport}`, data: sortedFlights.map(d => getFlightCost(d)), backgroundColor: sortedFlights.map(d => getFlightCost(d) <= userConfig.flightCap ? "#0D7A7A" : "#C85A32"), borderRadius: 4 },
-        { label: "Remaining Flight Budget", data: sortedFlights.map(d => Math.max(0, userConfig.flightCap - getFlightCost(d))), backgroundColor: "#CBD5E1", borderRadius: 4 }
-      ]
-    },
-    options: {
-      responsive: true,
-      maintainAspectRatio: false,
-      plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 12 } } } },
-      scales: {
-        x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 }, maxRotation: 35, minRotation: 15 } },
-        y: { stacked: true, suggestedMax: maxFl, ticks: { callback: v => "$" + v.toLocaleString() }, grid: { color: "#E5E7EB" } }
+  try {
+    const ctx2 = document.getElementById("flightChart").getContext("2d");
+    if (flightChartInstance) flightChartInstance.destroy();
+    flightChartInstance = new Chart(ctx2, {
+      type: "bar",
+      data: {
+        labels: sortedFlights.map(d => d.short + (isNonstopFromSelected(d) ? " (NS)" : "")),
+        datasets: [
+          { label: `Est. Flights from ${userConfig.airport}`, data: sortedFlights.map(d => getFlightCost(d)), backgroundColor: sortedFlights.map(d => getFlightCost(d) <= userConfig.flightCap ? "#0D7A7A" : "#C85A32"), borderRadius: 4 },
+          { label: "Remaining Flight Budget", data: sortedFlights.map(d => Math.max(0, userConfig.flightCap - getFlightCost(d))), backgroundColor: "#CBD5E1", borderRadius: 4 }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 12 } } } },
+        scales: {
+          x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 }, maxRotation: 35, minRotation: 15 } },
+          y: { stacked: true, suggestedMax: maxFl, ticks: { callback: v => "$" + v.toLocaleString() }, grid: { color: "#E5E7EB" } }
+        }
       }
-    }
-  });
+    });
+  } catch (err) {
+    console.warn("flightChart render failed:", err);
+  }
 }
 
 function populateDropdowns() {
@@ -2326,9 +2335,323 @@ async function loadTripData() {
   let meta = { lastUpdated: FALLBACK_DATA.meta.lastUpdated, source: "Built-In Dynamic Catalog" };
 
   try {
-    const res = await fetch("./data/trips.json", { cache: "no-cache" });
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const timer = controller ? setTimeout(() => controller.abort(), 2500) : null;
+    const res = await fetch("./data/trips.json", { cache: "no-cache", signal: controller ? controller.signal : undefined });
+    if (timer) clearTimeout(timer);
     if (res.ok) {
       const json = await res.json();
       if (Array.isArray(json.destinations) && json.destinations.length > 0) {
         baseList = json.destinations;
-        if (Array.isArray(json.dynamicPool) && json.dynamicPool.length > 0) poolList =
+        if (Array.isArray(json.dynamicPool) && json.dynamicPool.length > 0) poolList = json.dynamicPool;
+        if (Array.isArray(json.wyrQuestions) && json.wyrQuestions.length > 0) questions = json.wyrQuestions;
+        meta = { lastUpdated: (json.meta && json.meta.lastUpdated) || "Today", source: "Live ./data/trips.json + Dynamic Pool" };
+      }
+    }
+  } catch (_) {}
+
+  WYR_QUESTIONS = questions;
+  DATA_META = meta;
+  DESTINATIONS = composeDynamicDestinations(baseList, poolList);
+  DYNAMIC_POOL = poolList;
+}
+
+function applyDynamicFilterSort() {
+  const currentSelected = state.selectedDestId;
+  const currentByo = state.byoDestId;
+  DESTINATIONS = composeDynamicDestinations(DESTINATIONS, []);
+  if (!DESTINATIONS.some(d => d.id === currentSelected)) state.selectedDestId = DESTINATIONS[0].id;
+  if (!DESTINATIONS.some(d => d.id === currentByo)) state.byoDestId = DESTINATIONS[0].id;
+}
+
+let liveSearchTimer = null;
+let liveStatusHideTimer = null;
+const liveSearchCache = new Map();
+
+function setLiveBannerState(mode, message) {
+  const banner = document.getElementById("app-loading-banner");
+  const card = document.getElementById("live-status-card");
+  const spinner = document.getElementById("live-spinner");
+  const textEl = document.getElementById("live-status-text");
+  const pillEl = document.getElementById("live-status-pill");
+  const trackEl = document.getElementById("live-progress-track");
+  const fillEl = document.getElementById("live-progress-fill");
+  if (!banner || !textEl) return;
+
+  clearTimeout(liveStatusHideTimer);
+  banner.classList.remove("hidden");
+  textEl.textContent = message;
+
+  if (mode === "loading") {
+    if (card) card.className = "rounded-xl bg-teal-950 text-teal-100 border border-teal-800 px-4 py-3 text-xs font-semibold shadow-sm transition-all";
+    if (spinner) spinner.classList.remove("hidden");
+    if (pillEl) {
+      pillEl.textContent = "AI Updating";
+      pillEl.className = "px-2 py-0.5 rounded-full bg-teal-900 text-teal-200 border border-teal-700 text-[10px] font-bold uppercase tracking-wider";
+    }
+    if (trackEl) trackEl.classList.remove("hidden");
+    if (fillEl) {
+      fillEl.style.width = "";
+      fillEl.style.transform = "";
+      fillEl.className = "live-progress-bar";
+    }
+  } else if (mode === "done") {
+    if (card) card.className = "rounded-xl bg-emerald-950 text-emerald-100 border border-emerald-700 px-4 py-2.5 text-xs font-semibold shadow-sm transition-all";
+    if (spinner) spinner.classList.add("hidden");
+    if (pillEl) {
+      pillEl.textContent = "Done";
+      pillEl.className = "px-2 py-0.5 rounded-full bg-emerald-900 text-emerald-200 border border-emerald-700 text-[10px] font-bold uppercase tracking-wider";
+    }
+    if (trackEl) trackEl.classList.remove("hidden");
+    if (fillEl) {
+      fillEl.className = "h-full bg-emerald-400 rounded-full transition-all duration-300";
+      fillEl.style.transform = "none";
+      fillEl.style.width = "100%";
+    }
+    liveStatusHideTimer = setTimeout(() => {
+      banner.classList.add("hidden");
+    }, 2500);
+  } else {
+    if (card) card.className = "rounded-xl bg-slate-900 text-slate-200 border border-slate-700 px-4 py-2.5 text-xs font-semibold shadow-sm transition-all";
+    if (spinner) spinner.classList.add("hidden");
+    if (pillEl) {
+      pillEl.textContent = "Local Fallback";
+      pillEl.className = "px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-600 text-[10px] font-bold uppercase tracking-wider";
+    }
+    if (trackEl) trackEl.classList.add("hidden");
+    liveStatusHideTimer = setTimeout(() => {
+      banner.classList.add("hidden");
+    }, 3000);
+  }
+}
+
+async function fetchLiveTrips({ forceRefresh = false } = {}) {
+  const nights = getTripNights();
+  const key = `${userConfig.airport}|${userConfig.travelers}|${userConfig.groundCap}|${userConfig.flightCap}|${userConfig.startDate}|${userConfig.endDate}|${userConfig.discoverySeed}|${state.regionFilter}`;
+  if (!forceRefresh && liveSearchCache.has(key)) {
+    return liveSearchCache.get(key);
+  }
+
+  setLiveBannerState(
+    "loading",
+    `Searching ${userConfig.startDate} → ${userConfig.endDate} (${nights} nts) from ${userConfig.airport} (${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""})…`
+  );
+
+  try {
+    const res = await fetch("/api/discover", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        airport: userConfig.airport,
+        travelers: userConfig.travelers,
+        groundCap: userConfig.groundCap,
+        flightCap: userConfig.flightCap,
+        startDate: userConfig.startDate,
+        endDate: userConfig.endDate,
+        nights,
+        seed: userConfig.discoverySeed,
+        region: state.regionFilter
+      })
+    });
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => null);
+      console.warn("/api/discover failed:", res.status, errBody);
+      return null;
+    }
+    const data = await res.json();
+    if (Array.isArray(data.destinations) && data.destinations.length > 0) {
+      liveSearchCache.set(key, data);
+      return data;
+    }
+  } catch (err) {
+    console.warn("/api/discover network error:", err);
+  }
+  return null;
+}
+
+function triggerDynamicSearch(immediate = false) {
+  clearTimeout(liveSearchTimer);
+  const run = async () => {
+    const liveData = await fetchLiveTrips({ forceRefresh: immediate });
+    if (liveData) {
+      DESTINATIONS = composeDynamicDestinations(liveData.destinations, DYNAMIC_POOL);
+      DATA_META = {
+        lastUpdated: (liveData.meta && liveData.meta.lastUpdated) || "Live",
+        source: (liveData.meta && liveData.meta.source) || "Gemini Live Search"
+      };
+      document.getElementById("last-updated-text").textContent = `Updated: ${DATA_META.lastUpdated}`;
+      document.getElementById("last-updated-badge").textContent = `Upd: ${DATA_META.lastUpdated}`;
+      document.getElementById("data-source-note").textContent = `Data Source: ${DATA_META.source}`;
+      document.getElementById("header-subtitle").textContent = `${DESTINATIONS.length} Destinations · ${DATA_META.source}`;
+      state.selectedDestId = DESTINATIONS[0].id;
+      state.byoDestId = DESTINATIONS[0].id;
+      rerenderAll();
+      setLiveBannerState("done", `Done updating live destinations & pricing for ${userConfig.startDate} → ${userConfig.endDate}.`);
+    } else {
+      applyDynamicFilterSort();
+      rerenderAll();
+      setLiveBannerState("fallback", `Live search busy—showing updated catalog & pricing for ${userConfig.airport}.`);
+    }
+  };
+  if (immediate) run();
+  else liveSearchTimer = setTimeout(run, 450);
+}
+
+function wireEvents() {
+  document.getElementById("ctrl-airport").addEventListener("change", (e) => {
+    userConfig.airport = e.target.value;
+    applyDynamicFilterSort();
+    rerenderAll();
+    triggerDynamicSearch(false);
+  });
+  document.getElementById("ctrl-travelers").addEventListener("change", (e) => {
+    userConfig.travelers = Number(e.target.value) || 2;
+    applyDynamicFilterSort();
+    rerenderAll();
+    triggerDynamicSearch(false);
+  });
+  document.getElementById("ctrl-start-date").addEventListener("change", (e) => {
+    if (e.target.value) {
+      userConfig.startDate = e.target.value;
+      const endInput = document.getElementById("ctrl-end-date");
+      if (endInput && endInput.value && endInput.value < userConfig.startDate) {
+        const nextEnd = new Date(new Date(userConfig.startDate + "T00:00:00Z").getTime() + 7 * 86400000).toISOString().slice(0, 10);
+        endInput.value = nextEnd;
+        userConfig.endDate = nextEnd;
+      }
+      applyDynamicFilterSort();
+      rerenderAll();
+      triggerDynamicSearch(false);
+    }
+  });
+  document.getElementById("ctrl-end-date").addEventListener("change", (e) => {
+    if (e.target.value) {
+      userConfig.endDate = e.target.value;
+      const startInput = document.getElementById("ctrl-start-date");
+      if (startInput && startInput.value && userConfig.endDate < startInput.value) {
+        startInput.value = userConfig.endDate;
+        userConfig.startDate = userConfig.endDate;
+      }
+      applyDynamicFilterSort();
+      rerenderAll();
+      triggerDynamicSearch(false);
+    }
+  });
+  document.getElementById("ctrl-ground-cap").addEventListener("input", (e) => {
+    userConfig.groundCap = Number(e.target.value) || 1500;
+    document.getElementById("ctrl-ground-val").textContent = "$" + userConfig.groundCap.toLocaleString();
+    applyDynamicFilterSort();
+    rerenderAll();
+    triggerDynamicSearch(false);
+  });
+  document.getElementById("ctrl-flight-cap").addEventListener("input", (e) => {
+    userConfig.flightCap = Number(e.target.value) || 2100;
+    document.getElementById("ctrl-flight-val").textContent = "$" + userConfig.flightCap.toLocaleString();
+    applyDynamicFilterSort();
+    rerenderAll();
+    triggerDynamicSearch(false);
+  });
+  document.getElementById("btn-shuffle-dynamic").addEventListener("click", () => {
+    userConfig.discoverySeed += 1;
+    applyDynamicFilterSort();
+    state.selectedDestId = DESTINATIONS[0].id;
+    state.byoDestId = DESTINATIONS[0].id;
+    rerenderAll();
+    triggerDynamicSearch(true);
+  });
+
+  document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
+  document.querySelectorAll(".mobile-nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.mtab)));
+  document.getElementById("cta-start-quiz").addEventListener("click", () => switchTab("quiz"));
+  document.getElementById("cta-open-summary").addEventListener("click", () => switchTab("summary"));
+  document.getElementById("cta-open-itin").addEventListener("click", () => switchTab("itinerary"));
+  document.getElementById("summary-jump-quiz").addEventListener("click", () => switchTab("quiz"));
+
+  document.querySelectorAll("#region-filter-bar .pill-btn").forEach(btn => btn.addEventListener("click", () => {
+    state.regionFilter = btn.dataset.region;
+    document.querySelectorAll("#region-filter-bar .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderOverview();
+  }));
+  document.querySelectorAll("#gallery-filter-bar .pill-btn").forEach(btn => btn.addEventListener("click", () => {
+    state.galleryFilter = btn.dataset.gfilter;
+    document.querySelectorAll("#gallery-filter-bar .pill-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderGallery();
+  }));
+  document.getElementById("gallery-dest-filter").addEventListener("change", (e) => { state.galleryDest = e.target.value; renderGallery(); });
+  document.getElementById("gallery-top-only").addEventListener("click", (e) => {
+    state.galleryTopOnly = !state.galleryTopOnly;
+    e.currentTarget.classList.toggle("bg-amber-500", state.galleryTopOnly);
+    e.currentTarget.classList.toggle("text-white", state.galleryTopOnly);
+    e.currentTarget.classList.toggle("bg-amber-50", !state.galleryTopOnly);
+    e.currentTarget.classList.toggle("text-amber-900", !state.galleryTopOnly);
+    renderGallery();
+  });
+
+  document.getElementById("quiz-restart-btn").addEventListener("click", () => { state.quizStep = 0; state.quizAnswers = []; renderQuiz(); });
+  document.getElementById("btn-load-quiz-matches").addEventListener("click", () => {
+    if (state.lastQuizRanked.length > 0) { state.compareIds = state.lastQuizRanked.slice(0, 3).map(x => x.id); renderSummary(); }
+    else switchTab("quiz");
+  });
+  document.getElementById("btn-load-best-value").addEventListener("click", () => {
+    state.compareIds = [...DESTINATIONS].sort((a, b) => getDestTotal(a) - getDestTotal(b)).slice(0, 4).map(d => d.id);
+    renderSummary();
+  });
+
+  document.getElementById("itin-dest-select").addEventListener("change", (e) => { state.selectedDestId = e.target.value; state.selectedStayIdx = 0; populateStayDropdown(); renderItinerary(); });
+  document.getElementById("itin-stay-select").addEventListener("change", (e) => { state.selectedStayIdx = Number(e.target.value) || 0; renderItinerary(); });
+  document.querySelectorAll(".pace-btn").forEach(btn => btn.addEventListener("click", () => { state.itinPace = btn.dataset.pace; renderItinerary(); }));
+  document.getElementById("byo-dest-select").addEventListener("change", (e) => { state.byoDestId = e.target.value; state.byoStayIdx = 0; state.byoDayIdx = 1; populateByoDropdowns(); renderBuilder(); });
+  document.getElementById("byo-stay-select").addEventListener("change", (e) => { state.byoStayIdx = Number(e.target.value) || 0; renderBuilder(); });
+  document.getElementById("byo-start-time").addEventListener("change", (e) => { state.byoStartMin = Number(e.target.value) || 540; renderBuilder(); });
+  document.getElementById("byo-autofill-btn").addEventListener("click", () => {
+    const d = DESTINATIONS.find(x => x.id === state.byoDestId) || DESTINATIONS[0];
+    const cat = getActivityCatalog(d), plan = getByoPlan(d.id, d.nights);
+    const offset = (state.byoDayIdx * 2) % Math.max(1, cat.length);
+    const picks = [];
+    for (let k = 0; k < Math.min(3, cat.length); k++) picks.push(cat[(offset + k) % cat.length].id);
+    plan[state.byoDayIdx] = picks;
+    renderBuilder();
+  });
+  document.getElementById("byo-clear-btn").addEventListener("click", () => {
+    const d = DESTINATIONS.find(x => x.id === state.byoDestId) || DESTINATIONS[0];
+    getByoPlan(d.id, d.nights)[state.byoDayIdx] = [];
+    renderBuilder();
+  });
+  document.getElementById("matrix-sort").addEventListener("change", (e) => { state.matrixSort = e.target.value; renderMatrix(); });
+}
+
+document.addEventListener("DOMContentLoaded", async () => {
+  try {
+    if (window.lucide) lucide.createIcons();
+    await loadTripData();
+
+    document.getElementById("last-updated-text").textContent = `Updated: ${DATA_META.lastUpdated}`;
+    document.getElementById("last-updated-badge").textContent = `Upd: ${DATA_META.lastUpdated}`;
+    document.getElementById("data-source-note").textContent = `Data Source: ${DATA_META.source}`;
+    document.getElementById("header-subtitle").textContent = `${DESTINATIONS.length} Global Destinations · Updated ${DATA_META.lastUpdated}`;
+    document.getElementById("footer-year").textContent = String(new Date().getFullYear());
+
+    if (DESTINATIONS.length > 0) {
+      state.selectedDestId = DESTINATIONS[0].id;
+      state.byoDestId = DESTINATIONS[0].id;
+      state.compareIds = DESTINATIONS.slice(0, Math.min(3, DESTINATIONS.length)).map(d => d.id);
+    }
+
+    populateDropdowns();
+    populateStayDropdown();
+    populateByoDropdowns();
+    wireEvents();
+    renderOverview();
+    if (window.lucide) lucide.createIcons();
+  } catch (err) {
+    console.warn("Startup render error:", err);
+  } finally {
+    const banner = document.getElementById("app-loading-banner");
+    if (banner) banner.classList.add("hidden");
+  }
+});
+</script>
+</body>
+</html>
