@@ -82,6 +82,77 @@ function getBudgetTier(groundCap, nights, rooms) {
   };
 }
 
+// Safely validates an optional direct URL returned by live Google Search grounding
+function sanitizeDirectUrl(rawUrl, allowedHosts) {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== "https:") return "";
+    const host = parsed.hostname.toLowerCase();
+    if (allowedHosts && !allowedHosts.some((h) => host === h || host.endsWith("." + h))) {
+      return "";
+    }
+    return parsed.toString();
+  } catch (_) {
+    return "";
+  }
+}
+
+// Builds a verified, date- and passenger-prefilled Google Flights URL
+function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDate, travelers }) {
+  const destTarget = destAirport && /^[A-Z]{3}$/.test(destAirport) ? destAirport : short;
+  const query = `Flights from ${airport} to ${destTarget} on ${startDate} through ${endDate} for ${travelers} adult${travelers > 1 ? "s" : ""}`;
+  return `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`;
+}
+
+// Builds a verified, date- and guest-prefilled Stay URL (Airbnb / Google Hotels / Expedia)
+function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, nightlyMax, directUrl }) {
+  // If Google Search returned a real, valid direct listing URL on a trusted domain, prefer it
+  const trustedDirect = sanitizeDirectUrl(directUrl, [
+    "airbnb.com",
+    "booking.com",
+    "expedia.com",
+    "hotels.com",
+    "tripadvisor.com",
+    "google.com"
+  ]);
+  if (trustedDirect) return { url: trustedDirect, verifiedDirect: true };
+
+  if (type === "airbnb") {
+    const locationQuery = neighborhood ? `${neighborhood}--${city}` : countryName;
+    const params = new URLSearchParams({
+      checkin: startDate,
+      checkout: endDate,
+      adults: String(travelers)
+    });
+    if (nightlyMax > 50) params.set("price_max", String(nightlyMax));
+    return {
+      url: `https://www.airbnb.com/s/${encodeURIComponent(locationQuery)}/homes?${params.toString()}`,
+      verifiedDirect: false
+    };
+  }
+
+  if (type === "resort") {
+    const params = new URLSearchParams({
+      destination: `${stayName}, ${city}`,
+      startDate,
+      endDate,
+      adults: String(travelers)
+    });
+    return {
+      url: `https://www.expedia.com/Hotel-Search?${params.toString()}`,
+      verifiedDirect: false
+    };
+  }
+
+  // Boutique / Luxury Hotel -> Google Hotels pre-filled with property name + dates
+  const hotelQuery = `${stayName} ${city} ${startDate} to ${endDate}`;
+  return {
+    url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(hotelQuery)}`,
+    verifiedDirect: false
+  };
+}
+
 function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region, startDate, endDate, nights, excludeCities, batchFocus }) {
   const rooms = Math.max(1, Math.ceil(travelers / 2));
   const tripNights = Math.max(2, Math.min(21, Number(nights) || 7));
@@ -116,15 +187,16 @@ Find 4 REAL destinations that travelers can fly to from ${airport} on ${startDat
 ${regionClause}
 ${excludeClause}
 
-CRITICAL BUDGET-TIER RULES:
-1. Flights: Every destination's round-trip flight total for ${travelers} adults from ${airport} MUST be realistic and <= $${flightCap}.
-2. Maximize Quality Within the $${groundCap} Ground Cap: Do NOT give cheap $800 trips if the user has a $${groundCap} ground cap! Instead, match the "${tier.name}" tier—aim for each city's featured stay + food + transit + attractions to land roughly between $${targetGroundLow} and $${targetGroundHigh} (always <= $${groundCap}).
-3. 3 REAL Stays Per City: For EVERY destination, provide exactly 3 real, named stay options representing a combo of:
-   - "airbnb" (vacation rental / villa / loft / boutique apartment)
+CRITICAL BUDGET-TIER & VERIFICATION RULES:
+1. Flights: Every destination's round-trip flight total for ${travelers} adults from ${airport} MUST be realistic and <= $${flightCap}. Include the destination's 3-letter IATA airport code in "destAirport" (e.g., "PVR", "LIS", "SJU") and the typical airline(s) in "airline" (e.g., "American Airlines / United").
+2. Maximize Quality Within the $${groundCap} Ground Cap: Match the "${tier.name}" tier—aim for each city's featured stay + food + transit + attractions to land roughly between $${targetGroundLow} and $${targetGroundHigh} (always <= $${groundCap}).
+3. 3 REAL Stays Per City + Direct Links: For EVERY destination, provide exactly 3 real, named stay options representing a combo of:
+   - "airbnb" (vacation rental / villa / loft / boutique apartment with specific neighborhood)
    - "hotel" (real boutique or luxury hotel)
    - "resort" (real all-inclusive resort, or if the city doesn't have all-inclusives, an upscale spa/resort hotel)
    Focus on ${tier.stayGuidance}.
    IMPORTANT: In each stay object, "cost" MUST be the realistic TOTAL lodging cost for ALL ${tripNights} nights for ALL ${rooms} room${rooms > 1 ? "s" : ""} (including taxes/fees) in USD.
+   Include "neighborhood" (e.g., "Zona Romantica") and "sourceUrl": ONLY include a real https:// URL if you saw that exact listing/property URL in a Google Search result; otherwise leave "sourceUrl": "". NEVER invent or guess fake URLs or IDs.
 4. Rich Attractions (6 to 8 Per City) & Budget-Unlocked Itineraries: Provide 6 to 8 real, varied attractions/experiences per city in "attractions" (mixing iconic sights, local tours, and high-tier experiences that unlock at the "${tier.name}" budget: ${tier.activityGuidance}). Include exact realistic costs for ${travelers} adults in USD, and weave those attractions into the "relaxing", "mixed", and "attractions" itineraries.
 5. Variation seed: ${seed}.
 
@@ -142,6 +214,8 @@ Return ONLY a raw, valid JSON object (no markdown fences, no commentary before o
       "id": "city-slug",
       "name": "City, Country",
       "short": "City",
+      "destAirport": "PVR",
+      "airline": "American Airlines / United",
       "region": "Americas | Caribbean | Europe | Global",
       "nights": ${tripNights},
       "temp": "78°F sunny",
@@ -186,8 +260,8 @@ Return ONLY a raw, valid JSON object (no markdown fences, no commentary before o
           { "to": "Top Sight", "mode": "Walk/Transit", "time": "15 min", "cost2": "$10 RT" }
         ],
         "dayLegs": {
-          "arrive": { "route": "Airport transfer to stay", "cost": 25 },
-          "depart": { "route": "Stay transfer to airport", "cost": 25 },
+          "arrive": { "route": "Airport to stay transfer", "cost": 25 },
+          "depart": { "route": "Stay to airport transfer", "cost": 25 },
           "walk": { "route": "Walkable neighborhood core", "cost": 0 },
           "metro": { "route": "Local transit or rideshare", "cost": 16 },
           "daytrip": { "route": "Guided excursion or day-trip transfer", "cost": 45 }
@@ -205,27 +279,33 @@ Return ONLY a raw, valid JSON object (no markdown fences, no commentary before o
         {
           "type": "airbnb",
           "name": "Real-Style Airbnb / Villa Name (Neighborhood)",
+          "neighborhood": "Neighborhood",
           "rating": "4.9★ (180)",
           "cost": 1150,
           "allInclusive": false,
+          "sourceUrl": "",
           "priceType": "Est. ${tripNights}-night total (${rooms} rm, fees incl.)",
           "highlight": "Key terrace, pool, view, or neighborhood perk"
         },
         {
           "type": "hotel",
           "name": "Real Boutique / Luxury Hotel Name (Neighborhood)",
+          "neighborhood": "Neighborhood",
           "rating": "4.7★ (920)",
           "cost": 1250,
           "allInclusive": false,
+          "sourceUrl": "",
           "priceType": "Est. ${tripNights}-night total (${rooms} rm w/ tax)",
           "highlight": "Key design, rooftop, spa, or walkable perk"
         },
         {
           "type": "resort",
           "name": "Real All-Inclusive or Resort Name (Beach/Zone)",
+          "neighborhood": "Beach Zone",
           "rating": "4.6★ (2,140)",
           "cost": 1580,
           "allInclusive": true,
+          "sourceUrl": "",
           "priceType": "Est. ${tripNights}-night All-Inclusive total (${rooms} rm)",
           "highlight": "Meals, drinks, pools & beachfront/resort perks"
         }
@@ -298,6 +378,8 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
     .map((d, idx) => {
       const short = String(d.short || d.name.split(",")[0]).trim();
       const name = String(d.name || short).trim();
+      const destAirport = String(d.destAirport || "").toUpperCase().replace(/[^A-Z]/g, "").slice(0, 3);
+      const airline = String(d.airline || "Major Carriers").trim();
       const region = validRegions.has(d.region) ? d.region : "Global";
       const slugBase = short.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || `dest-${batchIdx}-${idx}`;
       const id = `${slugBase}-${payload.seed}-${batchIdx}-${idx}`;
@@ -306,31 +388,55 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
       const regionPool = CURATED_IMAGES[region] || CURATED_IMAGES.Global;
       const destImg = regionPool[(idx + batchIdx + payload.seed) % regionPool.length];
 
-      // Normalize 3 stays with real live-search verification links
+      const flightUrl = buildVerifiedFlightUrl({
+        airport: payload.airport,
+        destAirport,
+        short,
+        startDate: payload.startDate,
+        endDate: payload.endDate,
+        travelers: payload.travelers
+      });
+
+      // Normalize 3 stays with verified direct or date-prefilled booking/listing links
       const rawStays = Array.isArray(d.stays) ? d.stays : [];
       const stays = rawStays.slice(0, 3).map((s, sIdx) => {
         const rawType = String(s.type || "hotel").toLowerCase();
         const type = rawType === "airbnb" || rawType === "resort" ? rawType : "hotel";
         const stayName = String(s.name || `${short} Stay ${sIdx + 1}`).trim();
+        const neighborhood = String(s.neighborhood || "").trim();
         const isAI = Boolean(s.allInclusive) || (type === "resort" && /all[- ]inclusive/i.test(stayName));
         const imgPool = STAY_IMAGES[type] || STAY_IMAGES.hotel;
+        const stayCost = Math.max(150, Math.round(Number(s.cost) || Math.round(payload.groundCap * 0.5)));
+        const nightlyMax = Math.round((stayCost / Math.max(1, nights)) * 1.15);
 
-        let searchUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${stayName} ${name}`)}`;
-        if (type === "airbnb") {
-          searchUrl = `https://www.airbnb.com/s/${encodeURIComponent(name)}/homes?checkin=${encodeURIComponent(payload.startDate)}&checkout=${encodeURIComponent(payload.endDate)}&adults=${payload.travelers}`;
-        } else if (type === "resort") {
-          searchUrl = `https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(`${stayName} ${short}`)}&startDate=${encodeURIComponent(payload.startDate)}&endDate=${encodeURIComponent(payload.endDate)}&adults=${payload.travelers}`;
-        }
+        const linkInfo = buildVerifiedStayUrl({
+          type,
+          stayName,
+          neighborhood,
+          city: short,
+          countryName: name,
+          startDate: payload.startDate,
+          endDate: payload.endDate,
+          travelers: payload.travelers,
+          nightlyMax,
+          directUrl: s.sourceUrl || s.url || ""
+        });
+
+        const platformLabel =
+          type === "airbnb" ? "Airbnb" : type === "resort" ? "Expedia Resorts" : "Google Hotels";
 
         return {
           type,
           name: stayName,
+          neighborhood,
           rating: String(s.rating || "4.7★"),
-          cost: Math.max(150, Math.round(Number(s.cost) || Math.round(payload.groundCap * 0.5))),
+          cost: stayCost,
           allInclusive: isAI,
           priceType: String(s.priceType || `Est. ${nights}-night total (${rooms} rm)`),
           highlight: String(s.highlight || "Top-rated stay matched to your budget tier."),
-          url: searchUrl,
+          url: linkInfo.url,
+          verifiedDirect: linkInfo.verifiedDirect,
+          platformLabel,
           img: imgPool[(idx + batchIdx + sIdx) % imgPool.length]
         };
       });
@@ -364,12 +470,15 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
         id,
         name,
         short,
+        destAirport,
+        airline,
         region,
         nights,
         temp: String(d.temp || "75°F pleasant"),
         nonstopFrom: Array.isArray(d.nonstopFrom) ? d.nonstopFrom : [payload.airport],
         noPassport: Boolean(d.noPassport),
         flightTotal,
+        flightUrl,
         flightNote: String(d.flightNote || `Round-trip est. from ${payload.airport} for ${payload.travelers} adults`),
         img: destImg,
         foodCost: Math.max(100, Math.round(Number(d.foodCost) || Math.round(payload.groundCap * 0.2))),
@@ -422,7 +531,7 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
       endDate: payload.endDate,
       nights: payload.nights,
       grounded: groundingSources.length > 0,
-      sources: groundingSources.slice(0, 6)
+      sources: groundingSources.slice(0, 8)
     },
     destinations: normalized
   };
@@ -584,7 +693,7 @@ async function handleDiscover(request, env) {
   const batchConfigs = getBatchConfigs(payload.region);
   const rooms = Math.max(1, Math.ceil(payload.travelers / 2));
 
-  // If the client requests a single batchIdx (0-3), run just that batch for real-time progressive loading
+  // Single-batch progressive streaming endpoint
   const hasBatchIdx = body.batchIdx !== undefined && body.batchIdx !== null && body.batchIdx !== "";
   if (hasBatchIdx) {
     const idx = Math.max(0, Math.min(batchConfigs.length - 1, Number(body.batchIdx) || 0));
