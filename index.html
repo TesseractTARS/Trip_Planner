@@ -526,7 +526,7 @@ const STARTER_DESTINATIONS = [
       { kw: "sunset|sail", label: "Banderas Bay Sunset Sail (~$60/pp)", cost: 120 }
     ],
     stays: [
-      { type: "airbnb", name: "Romantic Zone Rooftop Pool Loft (Zona Romántica)", neighborhood: "Zona Romantica", rating: "4.95★ (185)", cost: 880, allInclusive: false, platformLabel: "Airbnb", priceType: "Est. 7-night total (fees incl.)", highlight: "Rooftop infinity pool 2 blocks from Playa Los Muertos", url: "https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes", img: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" },
+      { type: "airbnb", name: "Romantic Zone Rooftop Pool Loft (Zona Romántica)", neighborhood: "Zona Romantica", rating: "4.95★ (185)", cost: 880, allInclusive: false, platformLabel: "Airbnb", priceType: "Est. 7-night total (fees incl.)", highlight: "Rooftop infinity pool 2 blocks from Playa Los Muertos", url: "", img: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" },
       { type: "hotel", name: "Hotel Tropicana Beachfront (Playa Los Muertos)", neighborhood: "Playa Los Muertos", rating: "4.4★ (4,360)", cost: 640, allInclusive: false, platformLabel: "Google Hotels", priceType: "Est. 7-night total w/ tax", highlight: "Direct beachfront access, cabanas & pool", url: "https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" },
       { type: "resort", name: "Plaza Pelicanos Club — All-Inclusive", neighborhood: "Hotel Zone", rating: "4.2★ (6,050)", cost: 1420, allInclusive: true, platformLabel: "Expedia Resorts", priceType: "Est. 7-night All-Inclusive total", highlight: "All meals, drinks, pools & beach club included", url: "https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" }
     ],
@@ -564,7 +564,7 @@ const STARTER_DESTINATIONS = [
       { kw: "tagus|sail|boat", label: "Tagus River Sunset Sail (~$40/pp)", cost: 80 }
     ],
     stays: [
-      { type: "airbnb", name: "Design Flat w/ Private Garden (Av. Liberdade)", neighborhood: "Santo Antonio", rating: "4.92★ (405)", cost: 890, allInclusive: false, platformLabel: "Airbnb", priceType: "Est. 7-night total (fees incl.)", highlight: "Private garden & balcony, 5-min walk to Metro", url: "https://www.airbnb.com/s/Lisbon--Portugal/homes", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" },
+      { type: "airbnb", name: "Design Flat w/ Private Garden (Av. Liberdade)", neighborhood: "Santo Antonio", rating: "4.92★ (405)", cost: 890, allInclusive: false, platformLabel: "Airbnb", priceType: "Est. 7-night total (fees incl.)", highlight: "Private garden & balcony, 5-min walk to Metro", url: "", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" },
       { type: "hotel", name: "Hotel Portugal Boutique (Rossio)", neighborhood: "Baixa", rating: "4.7★ (1,277)", cost: 940, allInclusive: false, platformLabel: "Google Hotels", priceType: "Est. 7-night total w/ tax", highlight: "Historic tile boutique steps from Rossio & Sintra train", url: "https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" },
       { type: "resort", name: "Lisboa Pessoa Hotel & Spa (Chiado)", neighborhood: "Chiado", rating: "4.7★ (1,576)", cost: 1350, allInclusive: false, platformLabel: "Expedia Resorts", priceType: "Est. 7-night total w/ tax", highlight: "Rooftop terrace views, indoor spa pool & Chiado walkability", url: "https://www.expedia.com/Hotel-Search?destination=Lisboa+Pessoa+Hotel+Lisbon", img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80" }
     ],
@@ -679,7 +679,14 @@ function placeholderImg(title) {
 }
 
 function getFlightCost(d) {
+  if (d.flightPerPerson && !Number.isNaN(Number(d.flightPerPerson))) {
+    return Math.max(100, Math.round(Number(d.flightPerPerson) * userConfig.travelers));
+  }
   return Math.max(100, Math.round(Number(d.flightTotal) || 900));
+}
+
+function getFlightPerPerson(d) {
+  return Math.max(80, Math.round(getFlightCost(d) / Math.max(1, userConfig.travelers)));
 }
 
 function isNonstopFromSelected(d) {
@@ -722,12 +729,21 @@ function buildFlightsUrl(d) {
 }
 
 function buildStayUrl(d, s) {
-  if (s.url && s.url.startsWith("https://")) return s.url;
+  // Always use Airbnb's reliable query search URL with dates & adults (no price_max or fragile neighborhood slugs)
   if (s.type === "airbnb") {
-    return `https://www.airbnb.com/s/${encodeURIComponent(d.name)}/homes?checkin=${encodeURIComponent(userConfig.startDate)}&checkout=${encodeURIComponent(userConfig.endDate)}&adults=${userConfig.travelers}`;
+    const cleanLocation = d.name || d.short;
+    const params = new URLSearchParams({
+      query: cleanLocation,
+      checkin: userConfig.startDate,
+      checkout: userConfig.endDate,
+      adults: String(userConfig.travelers),
+      search_type: "search_query"
+    });
+    return `https://www.airbnb.com/s/homes?${params.toString()}`;
   }
+  if (s.url && s.url.startsWith("https://")) return s.url;
   if (s.type === "resort") {
-    return `https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(`${s.name} ${d.short}`)}&startDate=${encodeURIComponent(userConfig.startDate)}&endDate=${encodeURIComponent(userConfig.endDate)}&adults=${userConfig.travelers}`;
+    return `https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(`${s.name}, ${d.short}`)}&startDate=${encodeURIComponent(userConfig.startDate)}&endDate=${encodeURIComponent(userConfig.endDate)}&adults=${userConfig.travelers}`;
   }
   return `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${s.name} ${d.short} ${userConfig.startDate} to ${userConfig.endDate}`)}`;
 }
@@ -904,7 +920,7 @@ const CACHE_TTL_MS = 30 * 60 * 1000;
 function readPersistentCache(key) {
   if (liveSearchCache.has(key)) return liveSearchCache.get(key);
   try {
-    const raw = localStorage.getItem("breakradar_v2_" + key);
+    const raw = localStorage.getItem("breakradar_v3_" + key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (parsed && parsed.ts && Date.now() - parsed.ts < CACHE_TTL_MS && Array.isArray(parsed.data?.destinations)) {
@@ -918,7 +934,7 @@ function readPersistentCache(key) {
 function writePersistentCache(key, data) {
   liveSearchCache.set(key, data);
   try {
-    localStorage.setItem("breakradar_v2_" + key, JSON.stringify({ ts: Date.now(), data }));
+    localStorage.setItem("breakradar_v3_" + key, JSON.stringify({ ts: Date.now(), data }));
   } catch (_) {}
 }
 
@@ -1229,7 +1245,7 @@ function renderOverview() {
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Cheapest Flights (${userConfig.airport})</p>
       <p class="text-3xl font-extrabold text-teal-700 mt-1">$${getFlightCost(cheapestFlight).toLocaleString()}</p>
-      <p class="text-xs text-slate-600 mt-1">${cheapestFlight.short} (${cheapestFlight.airline || 'Major Airlines'}) · <a href="${buildFlightsUrl(cheapestFlight)}" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline">Verify Fare ↗</a></p>
+      <p class="text-xs text-slate-600 mt-1">${cheapestFlight.short} (~$${getFlightPerPerson(cheapestFlight).toLocaleString()}/pp · ${DATA_META.grounded ? 'Google Search' : 'AI Est.'}) · <a href="${buildFlightsUrl(cheapestFlight)}" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline">Verify ↗</a></p>
     </div>
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Active AI Tier &amp; Stays</p>
@@ -1377,7 +1393,7 @@ function renderGallery() {
             <div>
               <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
                 <span class="font-semibold text-slate-500">${s.rating}</span>
-                <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200 font-bold hover:bg-sky-100 transition">✈ ${userConfig.airport} ~$${fl.toLocaleString()} ↗</a>
+                <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200 font-bold hover:bg-sky-100 transition">✈ ${userConfig.airport} ~$${fl.toLocaleString()} ($${getFlightPerPerson(d)}/pp) ↗</a>
               </div>
               <h3 class="font-bold text-slate-900 text-sm leading-snug mt-1">
                 <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 hover:underline">${s.name}</a>
@@ -1765,7 +1781,7 @@ function renderItinerary() {
           <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="block p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition">
             <p class="text-[11px] text-slate-500 font-semibold">✈ ${userConfig.airport} Flights ↗</p>
             <p class="text-base font-extrabold text-slate-900">$${fl.toLocaleString()}</p>
-            <p class="text-[11px] text-slate-500">${userConfig.travelers} adults</p>
+            <p class="text-[11px] text-slate-500">~$${getFlightPerPerson(d)}/pp × ${userConfig.travelers}</p>
           </a>
           <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="block p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 transition">
             <p class="text-[11px] text-slate-500 font-semibold">Lodging ↗</p>
@@ -2218,7 +2234,7 @@ function renderMatrix() {
         </td>
         <td class="py-3 pr-3 text-right font-mono font-semibold ${fl > userConfig.flightCap ? 'text-orange-700' : 'text-slate-900'}">
           <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline">$${fl.toLocaleString()} ↗</a><br>
-          <span class="text-[11px] font-sans text-slate-500">${d.airline || userConfig.airport}</span>
+          <span class="text-[11px] font-sans text-slate-500">~$${getFlightPerPerson(d)}/pp · ${d.airline || userConfig.airport}</span>
         </td>
         <td class="py-3 pr-3 text-right font-mono font-semibold text-teal-800">
           <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="hover:underline">$${getStayCost(s).toLocaleString()} ↗</a>
