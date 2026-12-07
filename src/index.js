@@ -459,20 +459,19 @@ function extractGroundingSources(candidate) {
 
 function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDate, travelers, groundedFlightUrl = "" }) {
   const directFlight = sanitizeDirectUrl(groundedFlightUrl, [
-    "google.com",
-    "kayak.com",
-    "skyscanner.com",
     "aa.com",
     "united.com",
     "delta.com",
     "southwest.com",
     "alaskaair.com",
-    "jetblue.com"
+    "jetblue.com",
+    "kayak.com",
+    "skyscanner.com"
   ]);
   if (directFlight) return { url: directFlight, verifiedDirect: true };
 
   const destTarget = destAirport && /^[A-Z]{3}$/.test(destAirport) ? destAirport : short;
-  const query = `Round-trip flights from ${airport} to ${destTarget} (${short}) from ${startDate} to ${endDate} for ${travelers} adult${travelers > 1 ? "s" : ""}`;
+  const query = `flights ${airport} to ${destTarget} ${startDate} to ${endDate} ${travelers} adults`;
   return {
     url: `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`,
     verifiedDirect: false
@@ -493,11 +492,7 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
     return { url: u.toString(), verifiedDirect: true, invalidAirbnb: false };
   }
 
-  const trustedDirect = sanitizeDirectUrl(directUrl || fallbackStayUrl, [
-    "booking.com",
-    "expedia.com",
-    "hotels.com",
-    "tripadvisor.com",
+  const officialOrBookingDirect = sanitizeDirectUrl(directUrl || fallbackStayUrl, [
     "marriott.com",
     "hilton.com",
     "hyatt.com",
@@ -505,9 +500,13 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
     "accor.com",
     "wyndhamhotels.com",
     "choicehotels.com",
-    "fourseasons.com"
+    "fourseasons.com",
+    "booking.com",
+    "expedia.com",
+    "hotels.com",
+    "tripadvisor.com"
   ]);
-  if (trustedDirect) return { url: trustedDirect, verifiedDirect: true, invalidAirbnb: false };
+  if (officialOrBookingDirect) return { url: officialOrBookingDirect, verifiedDirect: true, invalidAirbnb: false };
 
   const bookingParams = new URLSearchParams({
     ss: `${stayName}, ${city}`,
@@ -594,7 +593,7 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundingData = 
         const platformLabel =
           type === "airbnb"
             ? "Airbnb Listing"
-            : (linkInfo.verifiedDirect ? "Hotel / Direct Link" : "Booking.com Search");
+            : (linkInfo.verifiedDirect ? "Hotel Site" : "Booking.com");
 
         return {
           type,
@@ -606,8 +605,8 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundingData = 
           priceType: String(s.priceType || (type === "airbnb"
             ? `Verified Airbnb · ${nights}-night est. (${rooms} rm)`
             : (linkInfo.verifiedDirect
-              ? `Search-Grounded · ${nights}-night est. (${rooms} rm)`
-              : `AI Est. · ${nights}-night total (${rooms} rm)`))),
+              ? `Hotel Link · ${nights}-night est. (${rooms} rm)`
+              : `Est. · ${nights}-night total (${rooms} rm)`))),
           highlight: String(s.highlight || "Top-rated stay matched to your budget tier."),
           url: linkInfo.url,
           verifiedDirect: linkInfo.verifiedDirect,
