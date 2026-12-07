@@ -1,24 +1,34 @@
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
-function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region }) {
+function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region, startDate, endDate, nights }) {
   const rooms = Math.max(1, Math.ceil(travelers / 2));
+  const tripNights = Math.max(1, Number(nights) || 7);
+  const dateWindow = startDate && endDate
+    ? `Travel dates: ${startDate} to ${endDate} (${tripNights} nights).`
+    : `Duration: ${tripNights} nights.`;
   const regionClause =
     region && region !== "all"
       ? `Focus on the ${region} region.`
       : "Include a mix of Americas, Caribbean, and Europe destinations.";
 
   return `
-Provide current travel pricing estimates and top-rated stays (Airbnbs, boutique hotels, and resorts) for a ${travelers}-adult trip (${rooms} room${rooms > 1 ? "s" : ""}, 6–7 nights) departing from ${airport}.
-User budget caps: Ground cap $${groundCap} (lodging, food, local transit, activities), Round-trip flight cap $${flightCap}.
+Provide travel pricing estimates and top-rated stays (Airbnbs, boutique hotels, and resorts) for a ${travelers}-adult trip (${rooms} room${rooms > 1 ? "s" : ""}) departing from ${airport}.
+${dateWindow}
+Strict budget ceilings (DO NOT exceed):
+- Total all-in ground cost ceiling (lodging + food + local transit + attraction tickets): $${groundCap} total for the trip. Aim to maximize value and quality right around 75%–98% of $${groundCap} (getting the best possible stays/properties within that cap rather than cheap throwaway options when budget allows).
+- Total round-trip flight cost ceiling for all ${travelers} traveler${travelers > 1 ? "s" : ""} from ${airport}: $${flightCap} total (so roughly $${Math.round(flightCap / travelers)}/person max). Aim close to the cap when needed for better non-stop or convenient flight times without exceeding $${flightCap}.
 ${regionClause}
 Variation seed: ${seed} (choose varied cities/countries and distinct stays when seed > 0).
 
 Return ONLY valid JSON matching this exact structure (use double quotes everywhere, no trailing commas):
 {
   "meta": {
-    "lastUpdated": "2026-12-07",
-    "source": "Gemini Live Search"
+    "lastUpdated": "${new Date().toISOString().slice(0, 10)}",
+    "source": "Gemini Live Search",
+    "startDate": "${startDate || ""}",
+    "endDate": "${endDate || ""}",
+    "nights": ${tripNights}
   },
   "destinations": [
     {
@@ -26,14 +36,14 @@ Return ONLY valid JSON matching this exact structure (use double quotes everywhe
       "name": "City, Country",
       "short": "City",
       "region": "Americas",
-      "nights": 7,
+      "nights": ${tripNights},
       "temp": "78°F sunny",
       "nonstopFrom": ["${airport}"],
       "noPassport": false,
-      "flightsPerPerson": { "${airport}": 380, "DFW": 385, "ORD": 410, "JFK": 450, "LAX": 360, "ATL": 395, "MIA": 340, "DEN": 390, "SEA": 420 },
+      "flightsPerPerson": { "${airport}": ${Math.min(Math.round(flightCap / travelers), Math.max(180, Math.round((flightCap / travelers) * 0.88)))}, "DFW": 385, "ORD": 410, "JFK": 450, "LAX": 360, "ATL": 395, "MIA": 340, "DEN": 390, "SEA": 420 },
       "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
-      "foodCost": 400,
-      "transportCost": 100,
+      "foodCost": ${Math.round(groundCap * 0.22)},
+      "transportCost": ${Math.round(groundCap * 0.08)},
       "transportMode": "Airport transfer + walkable core / rideshare",
       "foodNote": "Local dining & grocery notes.",
       "summary": "2-sentence overview of vibe, scenery, and appeal.",
@@ -83,8 +93,8 @@ Return ONLY valid JSON matching this exact structure (use double quotes everywhe
           "type": "airbnb",
           "name": "Airbnb or rental style stay in neighborhood",
           "rating": "4.9★ (140)",
-          "cost": 780,
-          "priceType": "Est. 7-night total (all fees incl.)",
+          "cost": ${Math.max(250, Math.round((groundCap * 0.52) / rooms))},
+          "priceType": "Est. ${tripNights}-night total (all fees incl.)",
           "highlight": "Key amenities & location perk",
           "url": "https://www.airbnb.com/s/City--Country/homes",
           "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
@@ -93,8 +103,8 @@ Return ONLY valid JSON matching this exact structure (use double quotes everywhe
           "type": "hotel",
           "name": "Hotel in neighborhood",
           "rating": "4.7★ (620)",
-          "cost": 720,
-          "priceType": "Est. 7-night total w/ tax",
+          "cost": ${Math.max(250, Math.round((groundCap * 0.48) / rooms))},
+          "priceType": "Est. ${tripNights}-night total w/ tax",
           "highlight": "Key amenities & location perk",
           "url": "https://www.google.com/travel/hotels?q=City+Country+hotel",
           "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
@@ -132,7 +142,7 @@ Return ONLY valid JSON matching this exact structure (use double quotes everywhe
     }
   ]
 }
-Provide 4 varied destinations in "destinations". Every price must be realistic for ${travelers} adult${travelers > 1 ? "s" : ""} and ${rooms} room${rooms > 1 ? "s" : ""}.
+Provide 5 varied destinations in "destinations". Keep every destination's all-in ground cost <= $${groundCap} and total flights <= $${flightCap} for ${travelers} adult${travelers > 1 ? "s" : ""} and ${rooms} room${rooms > 1 ? "s" : ""}.
 `.trim();
 }
 
@@ -174,8 +184,19 @@ async function handleDiscover(request, env) {
       groundCap: Number(u.searchParams.get("groundCap") || 1500),
       flightCap: Number(u.searchParams.get("flightCap") || 2100),
       seed: Number(u.searchParams.get("seed") || 0),
-      region: u.searchParams.get("region") || "all"
+      region: u.searchParams.get("region") || "all",
+      startDate: u.searchParams.get("startDate") || "",
+      endDate: u.searchParams.get("endDate") || "",
+      nights: Number(u.searchParams.get("nights") || 7)
     };
+  }
+
+  const rawStart = String(body.startDate || "");
+  const rawEnd = String(body.endDate || "");
+  let computedNights = Number(body.nights) || 7;
+  if (rawStart && rawEnd) {
+    const diffDays = Math.round((new Date(rawEnd + "T00:00:00Z") - new Date(rawStart + "T00:00:00Z")) / 86400000);
+    if (diffDays > 0 && diffDays <= 30) computedNights = diffDays;
   }
 
   const payload = {
@@ -184,7 +205,10 @@ async function handleDiscover(request, env) {
     groundCap: Math.max(300, Number(body.groundCap) || 1500),
     flightCap: Math.max(200, Number(body.flightCap) || 2100),
     seed: Math.max(0, Number(body.seed) || 0),
-    region: String(body.region || "all")
+    region: String(body.region || "all"),
+    startDate: rawStart,
+    endDate: rawEnd,
+    nights: computedNights
   };
 
   const requestBody = JSON.stringify({
