@@ -29,7 +29,7 @@ from google.genai import types
 
 DATA_PATH = os.path.join("data", "trips.json")
 DEFAULT_AIRPORTS = ["ORD", "DFW", "JFK", "LAX", "ATL", "MIA", "DEN", "SEA"]
-MODEL_NAME = "gemini-2.5-flash"
+MODEL_NAME = "gemini-3.5-flash-lite"
 
 FALLBACK_PHOTOS = {
     "Americas": [
