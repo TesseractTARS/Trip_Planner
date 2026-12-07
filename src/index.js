@@ -1,6 +1,10 @@
 const PRIMARY_MODEL = "gemini-3.5-flash-lite";
-const FALLBACK_MODEL = "gemini-3.8-flash";
-const SECONDARY_FALLBACK_MODEL = "gemini-4-hydrogen";
+const FALLBACK_MODELS = [
+  "gemini-3.1-flash-lite",
+  "gemini-3.8-flash",
+  "gemini-3.6-flash",
+  "gemini-4-hydrogen"
+];
 
 const CURATED_IMAGES = {
   Americas: [
@@ -602,22 +606,26 @@ function getBatchConfigs(region) {
 
 async function runBatchDiscovery(env, payload, batchFocus, batchIdx) {
   const promptText = buildPrompt({ ...payload, batchFocus, seed: payload.seed + batchIdx * 11 });
-  const attempts = [
-    { model: PRIMARY_MODEL, search: true },
-    { model: PRIMARY_MODEL, search: false },
-    { model: FALLBACK_MODEL, search: false },
-    { model: SECONDARY_FALLBACK_MODEL, search: false }
-  ];
+  const attempts = [];
+  if (payload.useSearch !== false) {
+    attempts.push({ model: PRIMARY_MODEL, search: true });
+  }
+  attempts.push({ model: PRIMARY_MODEL, search: false });
+  for (const m of FALLBACK_MODELS) {
+    attempts.push({ model: m, search: false });
+  }
 
   const errors = [];
+  let sawQuota429 = false;
   for (let i = 0; i < attempts.length; i++) {
     const { model, search } = attempts[i];
     try {
       const res = await callGemini(env.GEMINI_API_KEY, model, promptText, search);
       if (!res.ok) {
+        if (res.status === 429) sawQuota429 = true;
         const errText = await res.text();
         errors.push(`B${batchIdx + 1}:${model}(search=${search}) HTTP ${res.status}: ${errText.slice(0, 120)}`);
-        await sleep(250);
+        await sleep(res.status === 429 ? 400 : 200);
         continue;
       }
 
@@ -639,13 +647,13 @@ async function runBatchDiscovery(env, payload, batchFocus, batchIdx) {
         .map((w) => ({ title: w.title, url: w.uri }));
 
       const normalized = normalizeDestinations(parsed, payload, sources, batchIdx);
-      return { destinations: normalized.destinations, sources, errors };
+      return { destinations: normalized.destinations, sources, errors, sawQuota429: false };
     } catch (err) {
       errors.push(`B${batchIdx + 1}:${model} err: ${String(err).slice(0, 100)}`);
       await sleep(200);
     }
   }
-  return { destinations: [], sources: [], errors };
+  return { destinations: [], sources: [], errors, sawQuota429 };
 }
 
 async function handleDiscover(request, env) {
@@ -687,7 +695,8 @@ async function handleDiscover(request, env) {
     startDate: rawStart,
     endDate: rawEnd,
     nights: computedNights,
-    excludeCities: Array.isArray(body.excludeCities) ? body.excludeCities.slice(0, 40) : []
+    excludeCities: Array.isArray(body.excludeCities) ? body.excludeCities.slice(0, 40) : [],
+    useSearch: body.useSearch !== false
   };
 
   const batchConfigs = getBatchConfigs(payload.region);
@@ -701,10 +710,13 @@ async function handleDiscover(request, env) {
     if (single.destinations.length === 0) {
       return new Response(
         JSON.stringify({
-          error: `Batch ${idx + 1} search failed`,
+          error: single.sawQuota429
+            ? "Gemini API quota exceeded (HTTP 429). Wait ~60s or enable Pay-As-You-Go in Google AI Studio."
+            : `Batch ${idx + 1} search failed`,
+          quotaExceeded: single.sawQuota429,
           details: single.errors.slice(0, 2).join(" | ")
         }),
-        { status: 502, headers }
+        { status: single.sawQuota429 ? 429 : 502, headers }
       );
     }
     return new Response(
