@@ -899,14 +899,40 @@ function stopElapsedTimer() {
   clearInterval(liveElapsedTimer);
 }
 
+const CACHE_TTL_MS = 30 * 60 * 1000;
+
+function readPersistentCache(key) {
+  if (liveSearchCache.has(key)) return liveSearchCache.get(key);
+  try {
+    const raw = localStorage.getItem("breakradar_v2_" + key);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.ts && Date.now() - parsed.ts < CACHE_TTL_MS && Array.isArray(parsed.data?.destinations)) {
+      liveSearchCache.set(key, parsed.data);
+      return parsed.data;
+    }
+  } catch (_) {}
+  return null;
+}
+
+function writePersistentCache(key, data) {
+  liveSearchCache.set(key, data);
+  try {
+    localStorage.setItem("breakradar_v2_" + key, JSON.stringify({ ts: Date.now(), data }));
+  } catch (_) {}
+}
+
 async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } = {}) {
   const nights = getTripNights();
   const tierName = computeClientBudgetTier();
   const cacheKey = `${userConfig.airport}|${userConfig.travelers}|${userConfig.groundCap}|${userConfig.flightCap}|${userConfig.startDate}|${userConfig.endDate}|${state.regionFilter}|${userConfig.discoverySeed}`;
 
-  if (!forceRefresh && liveSearchCache.has(cacheKey)) {
-    applyLiveResult(liveSearchCache.get(cacheKey), true);
-    return;
+  if (!forceRefresh) {
+    const cached = readPersistentCache(cacheKey);
+    if (cached) {
+      applyLiveResult(cached, true);
+      return;
+    }
   }
 
   if (activeSearchController) {
@@ -935,6 +961,8 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
   const batchErrors = [];
   let completedCount = 0;
   let lastMeta = null;
+  let allowSearchGrounding = true;
+  let hitQuotaLimit = false;
 
   const runOneBatch = async (batchIdx) => {
     try {
@@ -953,22 +981,31 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
           seed: userConfig.discoverySeed,
           region: state.regionFilter,
           excludeCities,
-          batchIdx
+          batchIdx,
+          useSearch: allowSearchGrounding
         })
       });
 
       if (!res.ok) {
+        if (res.status === 429) hitQuotaLimit = true;
         let errDetail = `HTTP ${res.status}`;
         try {
           const errJson = await res.json();
-          if (errJson.details) errDetail += ` — ${String(errJson.details).slice(0, 140)}`;
-          else if (errJson.error) errDetail += ` — ${errJson.error}`;
+          if (errJson.quotaExceeded) hitQuotaLimit = true;
+          if (errJson.error) errDetail = errJson.error;
+          else if (errJson.details) errDetail += ` — ${String(errJson.details).slice(0, 140)}`;
         } catch (_) {}
         batchErrors.push(errDetail);
         batchStates[batchIdx] = { status: "error", count: 0 };
       } else {
         const data = await res.json();
-        if (data.meta) lastMeta = data.meta;
+        if (data.meta) {
+          lastMeta = data.meta;
+          // If batch 0 fell back to non-search mode (Free Tier), skip wasted search attempts on batches 1-3
+          if (batchIdx === 0 && !data.meta.grounded) {
+            allowSearchGrounding = false;
+          }
+        }
         let addedThisBatch = 0;
         if (Array.isArray(data.destinations)) {
           for (const d of data.destinations) {
@@ -1017,7 +1054,7 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
       rerenderAll();
     }
 
-    if (completedCount < 4) {
+    if (completedCount < 4 && !hitQuotaLimit) {
       setLiveBannerProgress({
         mode: "loading",
         pct,
@@ -1028,16 +1065,22 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
   };
 
   try {
-    await Promise.all([0, 1, 2, 3].map((idx) => runOneBatch(idx)));
+    // Run sequentially to prevent Free Tier per-minute burst (429) errors while streaming results live
+    for (let idx = 0; idx < 4; idx++) {
+      await runOneBatch(idx);
+      if (hitQuotaLimit) break;
+    }
     stopElapsedTimer();
 
     if (mergedDestinations.length === 0) {
       setLiveBannerProgress({
         mode: "error",
         pct: 100,
-        pillText: "Retry Needed",
+        pillText: hitQuotaLimit ? "Quota Limit (429)" : "Retry Needed",
         showRetry: true,
-        message: `Live AI search hit a snag: ${batchErrors[0] || "No destinations returned"}`
+        message: hitQuotaLimit
+          ? "Free Gemini API quota reached (429). Wait ~60s for the limit to reset, or enable Pay-As-You-Go in Google AI Studio for instant searches + live Google Search."
+          : `Live AI search hit a snag: ${batchErrors[0] || "No destinations returned"}`
       });
       return;
     }
@@ -1053,8 +1096,17 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
       destinations: mergedDestinations
     };
 
-    liveSearchCache.set(cacheKey, finalPayload);
+    writePersistentCache(cacheKey, finalPayload);
     applyLiveResult(finalPayload, false);
+
+    if (hitQuotaLimit) {
+      setLiveBannerProgress({
+        mode: "done",
+        pct: 100,
+        pillText: "Partial (Quota)",
+        message: `Loaded ${mergedDestinations.length} cities before hitting the Free Tier rate limit (429). Wait ~60s or enable Pay-As-You-Go for all 16 cities.`
+      });
+    }
   } catch (err) {
     if (err && err.name === "AbortError") return;
     stopElapsedTimer();
