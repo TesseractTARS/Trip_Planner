@@ -1,26 +1,9 @@
-"""
-BreakRadar Daily AI Travel Updater
-----------------------------------
-Runs automatically via GitHub Actions every morning.
-1. Refreshes flight estimates and swaps in 1 fresh top-rated stay for the oldest
-   existing destination in data/trips.json.
-2. Discovers 1 brand-new destination (not already in the catalog) using live
-   Google Search grounding via the Gemini API, fetches a photo URL, validates
-   the entire JSON structure, and saves the updated catalog.
-
-Required Environment Variable:
-  GEMINI_API_KEY       - Free/low-cost API key from https://aistudio.google.com/
-
-Optional Environment Variable:
-  UNSPLASH_ACCESS_KEY  - Free API key from https://unsplash.com/developers
-                         (If omitted, curated regional travel photos are used.)
-"""
-
 import datetime
 import json
 import os
 import re
 import sys
+import time
 from typing import Any, Dict, List, Optional
 
 import requests
@@ -105,24 +88,40 @@ def fetch_unsplash_photo(query: str, fallback_url: str) -> str:
 
 
 def call_gemini_json(client: genai.Client, prompt: str, max_attempts: int = 2) -> Dict[str, Any]:
-    """Calls Gemini with live Google Search grounding and parses a JSON response."""
+    """Calls Gemini with Google Search grounding; falls back to Free-Tier JSON mode on 429."""
     last_err: Optional[Exception] = None
+    use_search = os.environ.get("ENABLE_GOOGLE_SEARCH", "false").lower() == "true"
+
     for attempt in range(1, max_attempts + 1):
         try:
+            if use_search:
+                config = types.GenerateContentConfig(
+                    tools=[types.Tool(google_search=types.GoogleSearch())],
+                    temperature=0.3,
+                )
+            else:
+                config = types.GenerateContentConfig(
+                    response_mime_type="application/json",
+                    temperature=0.4,
+                )
+
             response = client.models.generate_content(
                 model=MODEL_NAME,
                 contents=prompt,
-                config=types.GenerateContentConfig(
-                    tools=[types.Tool(google_search=types.GoogleSearch())],
-                    temperature=0.3,
-                ),
+                config=config,
             )
             if not response.text:
                 raise ValueError("Empty response text from Gemini.")
             return extract_json_object(response.text)
         except Exception as exc:
             last_err = exc
+            err_str = str(exc)
             print(f"[Warn] Gemini call attempt {attempt} failed: {exc}")
+            # If search grounding is blocked on Free Tier, immediately switch to standard JSON mode
+            if use_search and ("429" in err_str or "RESOURCE_EXHAUSTED" in err_str):
+                print("[Info] Falling back to Free-Tier mode without Google Search grounding...")
+                use_search = False
+            time.sleep(5)
 
     raise RuntimeError(f"Gemini JSON generation failed after {max_attempts} attempts: {last_err}")
 
@@ -486,6 +485,7 @@ def main() -> None:
     client = genai.Client(api_key=api_key)
 
     refreshed = refresh_oldest_destination(client, data, airports, today)
+    time.sleep(5)
     discovered = discover_new_destination(client, data, airports, today)
 
     if not (refreshed or discovered):
