@@ -26,6 +26,7 @@ uses: actions/checkout@v4
   - name: Run daily AI travel updater
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
     run: python scripts/daily_update.py
 
   - name: Commit and push updated data/trips.json
