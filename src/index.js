@@ -1,21 +1,24 @@
-const GEMINI_MODEL = "gemini-3.5-flash-lite";
+const GEMINI_MODEL = "gemini-2.5-flash";
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region }) {
   const rooms = Math.max(1, Math.ceil(travelers / 2));
-  const regionClause = region && region !== "all" ? `Focus on the ${region} region.` : "Include a mix of Americas, Caribbean, and Europe destinations.";
+  const regionClause =
+    region && region !== "all"
+      ? `Focus on the ${region} region.`
+      : "Include a mix of Americas, Caribbean, and Europe destinations.";
 
   return `
-Search the web for current travel pricing and top-rated stays for a ${travelers}-adult trip (${rooms} room${rooms > 1 ? "s" : ""}, 6–7 nights) departing from ${airport}.
+Provide current travel pricing estimates and top-rated stays (Airbnbs, boutique hotels, and resorts) for a ${travelers}-adult trip (${rooms} room${rooms > 1 ? "s" : ""}, 6–7 nights) departing from ${airport}.
 User budget caps: Ground cap $${groundCap} (lodging, food, local transit, activities), Round-trip flight cap $${flightCap}.
 ${regionClause}
-Variation seed: ${seed} (pick fresh cities/countries and distinct hotels/Airbnbs/resorts when seed > 0).
+Variation seed: ${seed} (choose varied cities/countries and distinct stays when seed > 0).
 
-Return ONLY valid JSON (no markdown fences) with this exact structure:
+Return ONLY valid JSON matching this exact structure:
 {
   "meta": {
     "lastUpdated": "2026-12-07",
-    "source": "Gemini + Google Search Grounding"
+    "source": "Gemini Live Search"
   },
   "destinations": [
     {
@@ -78,7 +81,7 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
       "stays": [
         {
           "type": "airbnb",
-          "name": "Real or representative Airbnb/rental style stay in neighborhood",
+          "name": "Airbnb or rental style stay in neighborhood",
           "rating": "4.9★ (140)",
           "cost": 780,
           "priceType": "Est. 7-night total (all fees incl.)",
@@ -88,7 +91,7 @@ Return ONLY valid JSON (no markdown fences) with this exact structure:
         },
         {
           "type": "hotel",
-          "name": "Real or representative Hotel in neighborhood",
+          "name": "Hotel in neighborhood",
           "rating": "4.7★ (620)",
           "cost": 720,
           "priceType": "Est. 7-night total w/ tax",
@@ -182,9 +185,9 @@ async function handleDiscover(request, env) {
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({
       contents: [{ role: "user", parts: [{ text: buildPrompt(payload) }] }],
-      tools: [{ google_search: {} }],
       generationConfig: {
-        temperature: 0.7
+        temperature: 0.7,
+        responseMimeType: "application/json"
       }
     })
   });
