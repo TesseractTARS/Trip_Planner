@@ -752,12 +752,6 @@ function getStayPlatformLabel(s) {
   return "Booking.com Est.";
 }
 
-function getStayPlatformLabel(s) {
-  if (s.verifiedDirect) return s.type === "airbnb" ? "Airbnb Listing" : "Direct Listing";
-  if (s.type === "airbnb") return "Airbnb";
-  return "Booking.com";
-}
-
 function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
   if (dayIdx === 0 || dayIdx === totalDays - 1) {
     return { label: "Arrival / Departure Day — Free Stroll", cost: 0 };
