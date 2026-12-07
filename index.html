@@ -39,7 +39,6 @@
 </head>
 <body class="min-h-screen antialiased overflow-x-hidden pb-20 md:pb-10">
 
-<!-- Top Header & Live Visitor Customization Bar -->
 <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
@@ -47,14 +46,13 @@
         <div>
           <div class="flex flex-wrap items-center gap-2 text-teal-400 text-xs font-semibold uppercase tracking-wider">
             <i data-lucide="compass" class="w-4 h-4"></i>
-            <span id="header-subtitle">Daily Refreshed Deals · Interactive Trip Planner</span>
+            <span id="header-subtitle">Loading destinations &amp; stays…</span>
           </div>
           <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight mt-0.5 leading-tight">BreakRadar Trip Command Center</h1>
         </div>
-        <span id="last-updated-badge" class="shrink-0 lg:hidden px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800 text-[11px] font-bold">Live Data</span>
+        <span id="last-updated-badge" class="shrink-0 lg:hidden px-2.5 py-1 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-800 text-[11px] font-bold">Loading…</span>
       </div>
 
-      <!-- Visitor Controls: Home Airport, Travelers, Ground Budget & Flight Budget -->
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 hover:border-teal-500 transition">
           <i data-lucide="plane-takeoff" class="w-3.5 h-3.5 text-teal-400"></i>
@@ -95,7 +93,7 @@
 
         <span id="last-updated-badge-lg" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-emerald-950 text-emerald-300 border border-emerald-800 font-bold">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span id="last-updated-text">Updated Daily</span>
+          <span id="last-updated-text">Loading…</span>
         </span>
 
         <button type="button" id="btn-shuffle-dynamic" title="Discover fresh cities & stays for your current filters" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold transition shadow-sm cursor-pointer">
@@ -105,7 +103,6 @@
       </div>
     </div>
 
-    <!-- Primary Navigation Tabs -->
     <nav class="flex flex-nowrap md:flex-wrap gap-1.5 sm:gap-2 mt-3 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 pb-0.5" aria-label="Main sections">
       <button type="button" data-tab="overview" class="tab-btn active shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
         <i data-lucide="bar-chart-3" class="w-4 h-4"></i><span>Overview &amp; Charts</span>
@@ -132,9 +129,15 @@
   </div>
 </header>
 
+<div id="app-loading-banner" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
+  <div class="rounded-xl bg-teal-950 text-teal-100 border border-teal-800 px-4 py-2.5 text-xs font-semibold flex items-center gap-2">
+    <i data-lucide="loader-2" class="w-4 h-4 animate-spin text-teal-300"></i>
+    <span>Syncing destinations, stays, and pricing from <code>./data/trips.json</code>…</span>
+  </div>
+</div>
+
 <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
 
-  <!-- ==================== TAB 1: OVERVIEW & CHARTS ==================== -->
   <section id="tab-overview" class="tab-panel fade-in space-y-6">
     <div id="overview-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
@@ -179,7 +182,6 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 2: PROPERTIES & STAYS GALLERY ==================== -->
   <section id="tab-gallery" class="tab-panel hidden fade-in space-y-6">
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
@@ -201,7 +203,6 @@
     <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
   </section>
 
-  <!-- ==================== TAB 3: WOULD YOU RATHER MATCHMAKER ==================== -->
   <section id="tab-quiz" class="tab-panel hidden fade-in space-y-6">
     <div class="max-w-4xl mx-auto">
       <div class="bg-white rounded-2xl p-4 sm:p-8 border border-slate-200 shadow-sm">
@@ -223,7 +224,6 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 4: TOP PICKS & COMPARE ==================== -->
   <section id="tab-summary" class="tab-panel hidden fade-in space-y-6">
     <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
@@ -258,7 +258,6 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 5: PRE-MADE ITINERARIES ==================== -->
   <section id="tab-itinerary" class="tab-panel hidden fade-in space-y-6">
     <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
@@ -286,7 +285,6 @@
     <div id="itinerary-output" class="space-y-6"></div>
   </section>
 
-  <!-- ==================== TAB 6: BUILD YOUR OWN ITINERARY ==================== -->
   <section id="tab-builder" class="tab-panel hidden fade-in space-y-6">
     <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
       <div>
@@ -370,7 +368,6 @@
     </div>
   </section>
 
-  <!-- ==================== TAB 7: FULL MATRIX ==================== -->
   <section id="tab-matrix" class="tab-panel hidden fade-in space-y-6">
     <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
@@ -410,7 +407,6 @@
 
 </main>
 
-<!-- Brand & Copyright Footer -->
 <footer class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 pb-8 text-xs text-slate-500 border-t border-slate-200 mt-8">
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
     <p>&copy; <span id="footer-year">2026</span> BreakRadar Travel Planner. All rights reserved. Prices are daily estimates; click any link to verify live checkout rates.</p>
@@ -418,7 +414,6 @@
   </div>
 </footer>
 
-<!-- Fixed Mobile Bottom Navigation Bar -->
 <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur border-t border-slate-800 px-1 py-1.5 grid grid-cols-5 gap-0.5 text-center" aria-label="Mobile quick navigation">
   <button type="button" data-mtab="overview" class="mobile-nav-btn active flex flex-col items-center justify-center py-1 rounded-lg">
     <i data-lucide="bar-chart-3" class="w-4 h-4"></i><span class="text-[10px] font-bold mt-0.5">Overview</span>
@@ -438,7 +433,6 @@
 </nav>
 
 <script>
-// ==================== 1. COMPACT STARTER FALLBACK (OVERRIDDEN AUTOMATICALLY BY ./data/trips.json) ====================
 const FALLBACK_DATA = {
   meta: {
     lastUpdated: "2026-12-07",
@@ -747,7 +741,7 @@ const FALLBACK_DATA = {
           ["Rosario Islands Beach Escape", "Easy morning boat to calm coral coves.", "Relaxed evening inside the walls."],
           ["Artisan Shops & Plazas", "Wander shaded plazas and craft boutiques.", "Rooftop cocktails at sunset."],
           ["Bocagrande Beach & Spa", "Poolside or beach lounger + evening massage.", "Casual ceviche dinner."],
-          ["Horse-Drawn / Sunset Stroll", "Golden-hour walk along the sea wall.", "Farewell Colombian dinner."],
+          ["Sunset Sea Wall Stroll", "Golden-hour walk along the sea wall.", "Farewell Colombian dinner."],
           ["Departure", "Quick 15-min Uber to CTG.", "Fly home."]
         ],
         mixed: [
@@ -787,10 +781,10 @@ const FALLBACK_DATA = {
         groceries: "Mercadona, Día & neighborhood fruit shops are within a 4–7 min walk.",
         diningAccess: "Santa Cruz, Arenal & Triana tapas bars are 2–10 min on foot.",
         quickHops: [
-          { to: "SVQ Airport ↔ Center", "mode: "EA Bus / Taxi", "time": "35 min", "cost2": "$13 OW" },
-          { to: "Córdoba Mosque-Cathedral", "mode: "AVE High-Speed Train", "time": "45 min", "cost2": "$34 RT" },
-          { to: "Triana Tapas Quarter", "mode: "Walk across bridge", "time": "10 min", "cost2": "$0" },
-          { to: "Mercadona Grocery", "mode: "Walk", "time": "5 min", "cost2": "$0" }
+          { to: "SVQ Airport ↔ Center", mode: "EA Bus / Taxi", time: "35 min", cost2: "$13 OW" },
+          { to: "Córdoba Mosque-Cathedral", mode: "AVE High-Speed Train", time: "45 min", cost2: "$34 RT" },
+          { to: "Triana Tapas Quarter", mode: "Walk across bridge", time: "10 min", cost2: "$0" },
+          { to: "Mercadona Grocery", mode: "Walk", time: "5 min", cost2: "$0" }
         ],
         dayLegs: { arrive: { route: "EA Airport Bus (€6/pp) to Seville center", cost: 13 }, depart: { route: "EA Airport Bus or taxi back to SVQ", cost: 13 }, walk: { route: "100% walkable Santa Cruz, Arenal & Triana", cost: 0 }, metro: { route: "Tram/bus or short taxi hop", cost: 8 }, daytrip: { route: "45-min high-speed train to Córdoba", cost: 34 } }
       },
@@ -850,10 +844,10 @@ const FALLBACK_DATA = {
         groceries: "MegaMart & local fruit stands are easy stops near town.",
         diningAccess: "Beachfront grills, jerk shacks & resort dining are steps from the sand.",
         quickHops: [
-          { to: "MBJ Airport ↔ Hip Strip", mode: "Licensed transfer", "time": "15 min", "cost2": "$25 OW" },
-          { to: "Negril Seven Mile Beach", mode: "Coach / Private car", "time": "75 min", "cost2": "$70 RT" },
-          { to: "Blue Hole / Dunn's Falls", "mode: "Guided transfer", "time": "90 min", "cost2": "$80 RT" },
-          { to: "Grocery & Patties", mode: "Walk / Route taxi", "time": "10 min", "cost2": "$6 RT" }
+          { to: "MBJ Airport ↔ Hip Strip", mode: "Licensed transfer", time: "15 min", cost2: "$25 OW" },
+          { to: "Negril Seven Mile Beach", mode: "Coach / Private car", time: "75 min", cost2: "$70 RT" },
+          { to: "Blue Hole / Dunn's Falls", mode: "Guided transfer", time: "90 min", cost2: "$80 RT" },
+          { to: "Grocery & Patties", mode: "Walk / Route taxi", time: "10 min", cost2: "$6 RT" }
         ],
         dayLegs: { arrive: { route: "Licensed MBJ airport transfer", cost: 28 }, depart: { route: "Licensed return transfer to MBJ", cost: 28 }, walk: { route: "Walkable beach & Hip Strip", cost: 0 }, metro: { route: "Short transfer / route taxi hops", cost: 16 }, daytrip: { route: "Day transfer to Negril or waterfall pools", cost: 73 } }
       },
@@ -911,7 +905,6 @@ const FALLBACK_DATA = {
   ]
 };
 
-// ==================== 2. GLOBAL APP STATE & DYNAMIC USER CONFIG ====================
 let DESTINATIONS = [];
 let DYNAMIC_POOL = [];
 let WYR_QUESTIONS = [];
@@ -923,13 +916,6 @@ const userConfig = {
   groundCap: 1500,
   flightCap: 2100,
   discoverySeed: 0
-};
-
-const userConfig = {
-  airport: "DFW",
-  travelers: 2,
-  groundCap: 1500,
-  flightCap: 2100
 };
 
 const state = {
@@ -961,7 +947,6 @@ let itinMapInstance = null;
 let itinMapLayer = null;
 const ARCGIS_TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
 
-// ==================== 3. SCALING, PRICING & URL HELPERS ====================
 function placeholderImg(title) {
   return `https://placehold.co/800x500/0f172a/2dd4bf?text=${encodeURIComponent(title || "Travel")}`;
 }
@@ -986,6 +971,18 @@ function getScaledStayCost(s) {
 
 function getDynamicStays(d) {
   const baseStays = Array.isArray(d.stays) ? [...d.stays] : [];
+  if (!baseStays.length) {
+    return [{
+      type: "hotel",
+      name: `${d.short} Central Stay`,
+      rating: "4.6★",
+      cost: 680,
+      priceType: `Est. ${d.nights || 7}-night total w/ tax`,
+      highlight: `Convenient stay for ${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""}`,
+      url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(d.name)}`,
+      img: d.img || placeholderImg(d.short)
+    }];
+  }
   const rooms = getRoomsNeeded();
   const seed = userConfig.discoverySeed;
   const nightCount = d.nights || 7;
@@ -1024,7 +1021,7 @@ function getDynamicStays(d) {
 
   if (seed > 0) {
     const picked = archetypes[(seed - 1) % archetypes.length];
-    const anchorCost = (baseStays[0] && Number(baseStays[0].cost)) || 750;
+    const anchorCost = Number(baseStays[0].cost) || 750;
     const synthCost = Math.max(260, Math.round(anchorCost * picked.mult));
     const synthStay = {
       type: picked.type,
@@ -1036,7 +1033,7 @@ function getDynamicStays(d) {
       url: picked.url,
       img: picked.img
     };
-    const rotated = baseStays.map((s, idx) => baseStays[(idx + seed) % baseStays.length]);
+    const rotated = baseStays.map((_, idx) => baseStays[(idx + seed) % baseStays.length]);
     return [synthStay, ...rotated.slice(0, 2)];
   }
   return baseStays;
@@ -1115,7 +1112,6 @@ function getDayTransit(dest, pace, dayIdx, totalDays, dayArr) {
   return { route: legs.walk.route, cost: scale(legs.walk.cost) };
 }
 
-// ==================== 4. NAVIGATION & OVERVIEW CHARTS ====================
 function switchTab(tabId) {
   state.activeTab = tabId;
   document.querySelectorAll(".tab-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.tab === tabId));
@@ -1243,7 +1239,6 @@ function renderOverview() {
   });
 }
 
-// ==================== 5. DROPDOWNS & GALLERY ====================
 function populateDropdowns() {
   const itinSel = document.getElementById("itin-dest-select");
   itinSel.innerHTML = DESTINATIONS.map(d =>
@@ -1326,15 +1321,14 @@ function renderGallery() {
   });
 }
 
-// ==================== 6. WOULD YOU RATHER MATCHMAKER ====================
 function getStayTraits(dest, stay) {
   const txt = (stay.name + " " + stay.highlight + " " + stay.priceType).toLowerCase();
   const stays = getDynamicStays(dest);
-  const minCost = Math.min(...stays.map(x => x.cost));
+  const minCost = Math.min(...stays.map(x => Number(x.cost) || 0));
   return {
     scenicView: /view|ocean|volcano|piton|acropolis|lakefront|rooftop|balcony|terrace|sunset/i.test(txt),
     highPrivacy: /private|cabin|villa|bungalow|eco-house|loft|suite/i.test(txt) || stay.type === "airbnb",
-    budgetSaver: stay.cost <= minCost + 120 || stay.cost <= 700,
+    budgetSaver: (Number(stay.cost) || 0) <= minCost + 120 || (Number(stay.cost) || 0) <= 700,
     kitchenAirbnb: stay.type === "airbnb" || /kitchen|kitchenette|apartment|studio/i.test(txt),
     hotelPerks: stay.type === "hotel" || stay.type === "resort" || /breakfast|boutique|hacienda|5★/i.test(txt),
     poolWater: /pool|jacuzzi|hot tub|beach|lakefront|waterfront/i.test(txt),
@@ -1361,97 +1355,6 @@ function getBestMatchedStayForDest(dest, stayPrefs) {
     if (sc > bestScore) { bestScore = sc; bestIdx = idx; bestBadges = [...new Set(matchedLabels)].slice(0, 3); }
   });
   return { stay: stays[bestIdx], stayIdx: bestIdx, badges: bestBadges };
-}
-
-function renderGallery() {
-  const container = document.getElementById("gallery-grid");
-  let cards = [];
-
-  DESTINATIONS.forEach(d => {
-    if (state.galleryDest !== "all" && d.id !== state.galleryDest) return;
-    const ti = d.transitIntel;
-    const fl = getFlightCost(d);
-    d.stays.forEach((s, idx) => {
-      if (state.galleryFilter !== "all" && s.type !== state.galleryFilter) return;
-      const numRating = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 0;
-      if (state.galleryTopOnly && numRating < 4.7) return;
-      const typeLabel = s.type === "airbnb" ? "Airbnb / Rental" : (s.type === "resort" ? "All-Inclusive" : "Boutique Hotel");
-      const badgeCls = s.type === "resort" ? "bg-slate-900/85" : (s.type === "airbnb" ? "bg-teal-800/90" : "bg-sky-800/90");
-      cards.push(`
-        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
-          <div class="relative h-44 bg-slate-200 overflow-hidden">
-            <img src="${s.img || d.img}" alt="${s.name}" onerror="this.onerror=null;this.src='${placeholderImg(d.short)}'" class="w-full h-full object-cover">
-            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold ${badgeCls} text-white">${typeLabel}</span>
-            <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full text-xs font-bold bg-white/90 text-slate-900">${d.short}</span>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-            <div>
-              <span class="text-xs font-semibold text-slate-500">${s.rating} · ${userConfig.airport} Flights ~$${fl.toLocaleString()}</span>
-              <h3 class="font-bold text-slate-900 text-sm leading-snug mt-0.5">${s.name}</h3>
-              <p class="text-xs text-slate-600 mt-1.5">${s.highlight}</p>
-              ${ti ? `<div class="mt-2 p-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700"><span class="font-bold ${ti.risk === 'high' ? 'text-rose-700' : (ti.risk === 'med' ? 'text-amber-700' : 'text-emerald-700')}">${ti.label}</span><br>${ti.airportToStay}</div>` : ""}
-            </div>
-            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-              <div>
-                <p class="text-base font-extrabold text-slate-900">$${getScaledStayCost(s).toLocaleString()}</p>
-                <p class="text-[11px] text-slate-500">${getRoomsNeeded()} room${getRoomsNeeded() > 1 ? 's' : ''} · ${s.priceType}</p>
-              </div>
-              <div class="flex gap-1.5">
-                <button type="button" data-open-dest="${d.id}" data-open-stay="${idx}" class="open-itin-btn px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold hover:bg-teal-100 transition">Itinerary</button>
-                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-teal-700 transition">Check Price ↗</a>
-              </div>
-            </div>
-          </div>
-        </article>
-      `);
-    });
-  });
-
-  container.innerHTML = cards.length ? cards.join("") : '<p class="text-sm text-slate-500 col-span-full py-8 text-center">No stays match that filter—try selecting "All Types".</p>';
-  container.querySelectorAll(".open-itin-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      state.selectedDestId = btn.dataset.openDest;
-      state.selectedStayIdx = Number(btn.dataset.openStay) || 0;
-      document.getElementById("itin-dest-select").value = state.selectedDestId;
-      populateStayDropdown();
-      switchTab("itinerary");
-    });
-  });
-}
-
-// ==================== 6. WOULD YOU RATHER MATCHMAKER ====================
-function getStayTraits(dest, stay) {
-  const txt = (stay.name + " " + stay.highlight + " " + stay.priceType).toLowerCase();
-  const minCost = Math.min(...dest.stays.map(x => x.cost));
-  return {
-    scenicView: /view|ocean|volcano|piton|acropolis|lakefront|rooftop|balcony|terrace|sunset/i.test(txt),
-    highPrivacy: /private|cabin|villa|bungalow|eco-house|loft|suite/i.test(txt) || stay.type === "airbnb",
-    budgetSaver: stay.cost <= minCost + 120 || stay.cost <= 700,
-    kitchenAirbnb: stay.type === "airbnb" || /kitchen|kitchenette|apartment|studio/i.test(txt),
-    hotelPerks: stay.type === "hotel" || stay.type === "resort" || /breakfast|boutique|hacienda|5★/i.test(txt),
-    poolWater: /pool|jacuzzi|hot tub|beach|lakefront|waterfront/i.test(txt),
-    walkableHub: /walk|centro|plaka|rossio|trastevere|condesa|roma|old montreal|old town|romántica/i.test(txt)
-  };
-}
-
-function getBestMatchedStayForDest(dest, stayPrefs) {
-  if (!stayPrefs || Object.keys(stayPrefs).length === 0) return { stay: dest.stays[0], stayIdx: 0, badges: [] };
-  let bestIdx = 0, bestScore = -999, bestBadges = [];
-  const lblMap = { scenicView: "Scenic Views", highPrivacy: "High Privacy", budgetSaver: "Budget Saver", kitchenAirbnb: "Kitchen / Airbnb", hotelPerks: "Boutique Perks", poolWater: "Pool / Water", walkableHub: "Walkable Hub" };
-
-  dest.stays.forEach((s, idx) => {
-    const tr = getStayTraits(dest, s);
-    let sc = 0;
-    const matchedLabels = [];
-    Object.keys(stayPrefs).forEach(k => {
-      if (tr[k] && stayPrefs[k] > 0) { sc += stayPrefs[k] * 3; if (lblMap[k]) matchedLabels.push(lblMap[k]); }
-    });
-    if (getDestTotal(dest, idx) <= userConfig.groundCap) sc += 5;
-    const rNum = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 4.5;
-    sc += (rNum - 4.4) * 6;
-    if (sc > bestScore) { bestScore = sc; bestIdx = idx; bestBadges = [...new Set(matchedLabels)].slice(0, 3); }
-  });
-  return { stay: dest.stays[bestIdx], stayIdx: bestIdx, badges: bestBadges };
 }
 
 function renderQuiz() {
@@ -1581,7 +1484,6 @@ function renderQuiz() {
   if (window.lucide) lucide.createIcons();
 }
 
-// ==================== 7. TOP PICKS & SIDE-BY-SIDE COMPARE ====================
 function renderSummary() {
   const bestVal = [...DESTINATIONS].sort((a, b) => getDestTotal(a) - getDestTotal(b))[0];
   const lowFlight = [...DESTINATIONS].sort((a, b) => getFlightCost(a) - getFlightCost(b))[0];
@@ -1591,7 +1493,7 @@ function renderSummary() {
   const topCategories = [
     { badge: "Best Ground Value", d: bestVal, color: "bg-teal-50 border-teal-200", text: "text-teal-900", why: `All-in ground ~$${getDestTotal(bestVal).toLocaleString()} + ${userConfig.airport} flights ~$${getFlightCost(bestVal).toLocaleString()}.` },
     { badge: `Cheapest from ${userConfig.airport}`, d: lowFlight, color: "bg-sky-50 border-sky-200", text: "text-sky-900", why: `Est. $${getFlightCost(lowFlight).toLocaleString()} round-trip for ${userConfig.travelers} adult${userConfig.travelers > 1 ? 's' : ''}.` },
-    { badge: "Top Beach Escape", d: bestBeach, color: "bg-emerald-50 border-emerald-200", text: "text-emerald-900", why: `${bestBeach.temp} · ${bestBeach.stays[0].name} (${bestBeach.stays[0].rating}).` },
+    { badge: "Top Beach Escape", d: bestBeach, color: "bg-emerald-50 border-emerald-200", text: "text-emerald-900", why: `${bestBeach.temp} · ${getDynamicStays(bestBeach)[0].name} (${getDynamicStays(bestBeach)[0].rating}).` },
     { badge: "Top Europe Value", d: bestEurope, color: "bg-indigo-50 border-indigo-200", text: "text-indigo-900", why: `${bestEurope.transitIntel ? bestEurope.transitIntel.label : 'Easy transit'} · ${bestEurope.nights} nights.` }
   ];
 
@@ -1709,7 +1611,6 @@ function renderSummary() {
   });
 }
 
-// ==================== 8. PRE-MADE ITINERARIES & MAP ====================
 function renderItinerary() {
   const d = DESTINATIONS.find(x => x.id === state.selectedDestId) || DESTINATIONS[0];
   const stays = getDynamicStays(d);
@@ -1722,7 +1623,7 @@ function renderItinerary() {
       (isActive ? "bg-white text-teal-800 shadow-sm" : "text-slate-600 hover:text-slate-900");
   });
 
-  const days = d.itineraries[state.itinPace] || d.itineraries.mixed;
+  const days = (d.itineraries && (d.itineraries[state.itinPace] || d.itineraries.mixed)) || [];
   const ti = d.transitIntel;
   const d2d = d.doorToDoor;
   const dayTransits = days.map((dayArr, idx) => getDayTransit(d, state.itinPace, idx, days.length, dayArr));
@@ -1872,7 +1773,6 @@ function renderItinerary() {
   renderItinMap(d, s);
 }
 
-// ==================== 9. BUILD YOUR OWN ITINERARY & LEAFLET MAPS ====================
 function getActivityCatalog(dest) {
   if (Array.isArray(dest.bespokeActivities) && dest.bespokeActivities.length) return dest.bespokeActivities;
   const d2d = dest.doorToDoor;
@@ -2210,7 +2110,6 @@ function renderBuilder() {
   renderByoMap(d, s, activeSlots);
 }
 
-// ==================== 10. FULL MATRIX ====================
 function renderMatrix() {
   document.getElementById("matrix-flight-col").textContent = `${userConfig.airport} Flights (${userConfig.travelers})`;
   document.getElementById("matrix-sub").textContent = `Showing estimated prices from ${userConfig.airport} for ${userConfig.travelers} adult${userConfig.travelers > 1 ? 's' : ''} (${getRoomsNeeded()} room${getRoomsNeeded() > 1 ? 's' : ''}).`;
@@ -2271,7 +2170,6 @@ function renderMatrix() {
   }).join("");
 }
 
-// ==================== 11. DYNAMIC DATA BOOTSTRAP & EVENT LISTENERS ====================
 function composeDynamicDestinations(baseList, poolList) {
   const seen = new Set();
   const merged = [];
@@ -2320,8 +2218,7 @@ async function loadTripData() {
 function applyDynamicFilterSort() {
   const currentSelected = state.selectedDestId;
   const currentByo = state.byoDestId;
-  const allBase = DESTINATIONS;
-  DESTINATIONS = composeDynamicDestinations(allBase, []);
+  DESTINATIONS = composeDynamicDestinations(DESTINATIONS, []);
   if (!DESTINATIONS.some(d => d.id === currentSelected)) state.selectedDestId = DESTINATIONS[0].id;
   if (!DESTINATIONS.some(d => d.id === currentByo)) state.byoDestId = DESTINATIONS[0].id;
 }
@@ -2346,11 +2243,6 @@ function wireEvents() {
     applyDynamicFilterSort();
     state.selectedDestId = DESTINATIONS[0].id;
     state.byoDestId = DESTINATIONS[0].id;
-    rerenderAll();
-  });
-  document.getElementById("ctrl-flight-cap").addEventListener("input", (e) => {
-    userConfig.flightCap = Number(e.target.value) || 2100;
-    document.getElementById("ctrl-flight-val").textContent = "$" + userConfig.flightCap.toLocaleString();
     rerenderAll();
   });
 
@@ -2417,7 +2309,11 @@ function wireEvents() {
 }
 
 document.addEventListener("DOMContentLoaded", async () => {
+  if (window.lucide) lucide.createIcons();
   await loadTripData();
+  const banner = document.getElementById("app-loading-banner");
+  if (banner) banner.classList.add("hidden");
+
   document.getElementById("last-updated-text").textContent = `Updated: ${DATA_META.lastUpdated}`;
   document.getElementById("last-updated-badge").textContent = `Upd: ${DATA_META.lastUpdated}`;
   document.getElementById("data-source-note").textContent = `Data Source: ${DATA_META.source}`;
