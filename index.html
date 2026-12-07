@@ -748,8 +748,8 @@ function buildStayUrl(d, s) {
 
 function getStayPlatformLabel(s) {
   if (s.type === "airbnb") return "Airbnb Listing";
-  if (s.verifiedDirect) return "Direct Listing";
-  return "Booking.com Est.";
+  if (s.verifiedDirect) return "Hotel Site";
+  return "Booking.com";
 }
 
 function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
@@ -1375,7 +1375,9 @@ function renderGallery() {
       if (s.type === "airbnb" && !stayUrl) return;
       const numRating = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 0;
       if (state.galleryTopOnly && numRating < 4.7) return;
-      const typeLabel = s.type === "airbnb" ? "Verified Airbnb Listing" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive Est." : "Resort Est.") : "Hotel Est.");
+      const typeLabel = s.type === "airbnb"
+        ? "Verified Airbnb Listing"
+        : (s.verifiedDirect ? "Hotel Link (Est. Price)" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive Est." : "Resort Est.") : "Hotel Est."));
       const badgeCls = s.type === "resort" ? "bg-slate-900/85" : (s.type === "airbnb" ? "bg-teal-800/90" : "bg-sky-800/90");
       const platform = getStayPlatformLabel(s);
       cards.push(`
@@ -1391,7 +1393,7 @@ function renderGallery() {
             <div>
               <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
                 <span class="font-semibold text-slate-500">${s.rating}</span>
-                <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200 font-bold hover:bg-sky-100 transition">✈ ${userConfig.airport} ~$${fl.toLocaleString()} ($${getFlightPerPerson(d)}/pp) ↗</a>
+                <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200 font-bold hover:bg-sky-100 transition">✈ ${userConfig.airport} ~$${fl.toLocaleString()} ($${getFlightPerPerson(d)}/pp · ${d.flightVerifiedDirect ? 'Link' : 'Est.'}) ↗</a>
               </div>
               <h3 class="font-bold text-slate-900 text-sm leading-snug mt-1">
                 <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 hover:underline">${s.name}</a>
