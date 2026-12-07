@@ -1,9 +1,8 @@
-const PRIMARY_MODEL = "gemini-3.5-flash-lite";
+const PRIMARY_MODEL = "gemini-3.8-flash";
 const FALLBACK_MODELS = [
-  "gemini-3.1-flash-lite",
-  "gemini-3.8-flash",
-  "gemini-3.6-flash",
-  "gemini-4-hydrogen"
+  "gemini-3.5-flash-lite",
+  "gemini-4-hydrogen",
+  "gemini-3.6-flash"
 ];
 
 const CURATED_IMAGES = {
@@ -558,13 +557,19 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
 
 async function callGemini(apiKey, model, promptText, useGoogleSearch) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const generationConfig = {
+    temperature: 0.75,
+    maxOutputTokens: 16384
+  };
+
+  // Avoid setting responseMimeType alongside google_search, which can suppress live grounding
+  if (!useGoogleSearch) {
+    generationConfig.responseMimeType = "application/json";
+  }
+
   const bodyObj = {
     contents: [{ role: "user", parts: [{ text: promptText }] }],
-    generationConfig: {
-      temperature: 0.75,
-      maxOutputTokens: 16384,
-      responseMimeType: "application/json"
-    }
+    generationConfig
   };
 
   if (useGoogleSearch) {
@@ -624,6 +629,7 @@ async function runBatchDiscovery(env, payload, batchFocus, batchIdx) {
   const attempts = [];
   if (payload.useSearch !== false) {
     attempts.push({ model: PRIMARY_MODEL, search: true });
+    attempts.push({ model: "gemini-3.5-flash-lite", search: true });
   }
   attempts.push({ model: PRIMARY_MODEL, search: false });
   for (const m of FALLBACK_MODELS) {
