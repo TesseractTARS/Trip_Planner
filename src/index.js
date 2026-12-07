@@ -1,4 +1,4 @@
-const GEMINI_MODEL = "gemini-2.5-flash";
+const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
 function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region }) {
@@ -187,6 +187,7 @@ async function handleDiscover(request, env) {
       contents: [{ role: "user", parts: [{ text: buildPrompt(payload) }] }],
       generationConfig: {
         temperature: 0.7,
+        maxOutputTokens: 8192,
         responseMimeType: "application/json"
       }
     })
@@ -194,10 +195,14 @@ async function handleDiscover(request, env) {
 
   if (!geminiRes.ok) {
     const errText = await geminiRes.text();
-    return new Response(JSON.stringify({ error: "Gemini API request failed", status: geminiRes.status, details: errText }), {
-      status: 502,
-      headers
-    });
+    return new Response(
+      JSON.stringify({
+        error: "Gemini API request failed",
+        status: geminiRes.status,
+        details: errText
+      }),
+      { status: 502, headers }
+    );
   }
 
   const geminiJson = await geminiRes.json();
@@ -208,14 +213,20 @@ async function handleDiscover(request, env) {
   try {
     parsed = extractJsonPayload(combinedText);
   } catch (err) {
-    return new Response(JSON.stringify({ error: "Failed to parse JSON from Gemini response", details: String(err) }), {
-      status: 502,
-      headers
-    });
+    return new Response(
+      JSON.stringify({
+        error: "Failed to parse JSON from Gemini response",
+        details: String(err)
+      }),
+      { status: 502, headers }
+    );
   }
 
   if (!parsed || !Array.isArray(parsed.destinations) || parsed.destinations.length === 0) {
-    return new Response(JSON.stringify({ error: "No destinations returned by Gemini" }), { status: 502, headers });
+    return new Response(
+      JSON.stringify({ error: "No destinations returned by Gemini" }),
+      { status: 502, headers }
+    );
   }
 
   return new Response(JSON.stringify(parsed), { status: 200, headers });
