@@ -166,19 +166,22 @@
 <!-- Live AI Search Progress & Status Banner -->
 <div id="app-loading-banner" class="hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
   <div id="live-status-card" class="rounded-xl bg-teal-950 text-teal-100 border border-teal-800 px-4 py-3 text-xs font-semibold shadow-sm transition-all">
-    <div class="flex items-center justify-between gap-3">
-      <div class="flex items-center gap-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
         <div id="live-spinner" class="live-spinner"></div>
-        <span id="live-status-text">Searching live flights, cities, and 3 stays per city via Google Search…</span>
+        <span id="live-status-text" class="truncate">Searching live flights, cities, and 3 stays per city…</span>
       </div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="live-timer-text" class="font-mono text-[11px] text-teal-300 font-bold">0.0s</span>
+        <span id="live-pct-text" class="font-mono text-[11px] text-white font-extrabold">0%</span>
         <button type="button" id="btn-retry-ai" class="hidden px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold text-[11px] hover:bg-amber-300 transition">Retry Live Search</button>
         <span id="live-status-pill" class="px-2 py-0.5 rounded-full bg-teal-900 text-teal-200 border border-teal-700 text-[10px] font-bold uppercase tracking-wider">AI Searching</span>
       </div>
     </div>
-    <div id="live-progress-track" class="w-full h-1.5 bg-teal-900/90 rounded-full overflow-hidden mt-2.5">
-      <div id="live-progress-fill" class="live-progress-bar"></div>
+    <div id="live-progress-track" class="w-full h-2 bg-teal-900/90 rounded-full overflow-hidden mt-2.5">
+      <div id="live-progress-fill" class="h-full bg-gradient-to-r from-teal-400 to-sky-400 rounded-full transition-all duration-500 ease-out" style="width: 10%"></div>
     </div>
+    <div id="live-batch-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
   </div>
 </div>
 
@@ -672,151 +675,38 @@ let itinMapInstance = null;
 let itinMapLayer = null;
 let activeFetchController = null;
 let liveStatusHideTimer = null;
+let liveElapsedTimer = null;
 const liveSearchCache = new Map();
 const ARCGIS_TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
-
-// ==================== 3. PURE REAL-PRICING HELPERS (NO FAKE STRETCHING) ====================
-function getTripNights() {
-  if (userConfig.startDate && userConfig.endDate) {
-    const diff = Math.round((new Date(userConfig.endDate + "T00:00:00Z") - new Date(userConfig.startDate + "T00:00:00Z")) / 86400000);
-    if (diff > 0 && diff <= 21) return diff;
-  }
-  return 7;
-}
-
-function getRoomsNeeded() {
-  return Math.max(1, Math.ceil(userConfig.travelers / 2));
-}
-
-function placeholderImg(title) {
-  return `https://placehold.co/800x500/0f172a/2dd4bf?text=${encodeURIComponent(title || "Travel")}`;
-}
-
-function getFlightCost(d) {
-  return Math.max(0, Math.round(Number(d.flightTotal) || 0));
-}
-
-function isNonstopFromSelected(d) {
-  return Array.isArray(d.nonstopFrom) && d.nonstopFrom.includes(userConfig.airport);
-}
-
-function getStays(d) {
-  return Array.isArray(d.stays) && d.stays.length ? d.stays : [];
-}
-
-function getStayCost(s) {
-  return Math.max(0, Math.round(Number(s?.cost) || 0));
-}
-
-function isStayAllInclusive(s) {
-  return Boolean(s?.allInclusive) || (s?.type === "resort" && /all[- ]inclusive/i.test(s?.name || "") && !/room[- ]only/i.test(s?.name || ""));
-}
-
-function getFoodCost(d, stay) {
-  return isStayAllInclusive(stay) ? 0 : Math.max(0, Math.round(Number(d.foodCost) || 0));
-}
-
-function getTransportCost(d) {
-  return Math.max(0, Math.round(Number(d.transportCost) || 0));
-}
-
-function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
-  if (dayIdx === 0 || dayIdx === totalDays - 1) {
-    return { label: "Arrival / Departure Day — Free Stroll", cost: 0 };
-  }
-  const text = `${dayArr[0]} ${dayArr[1]} ${dayArr[2]}`;
-  const rules = dest.attractions || [];
-  const matched = [];
-  let total = 0;
-  for (const r of rules) {
-    try {
-      const re = new RegExp(r.kw, "i");
-      if (re.test(text)) {
-        matched.push(r.label);
-        total += Number(r.cost) || 0;
-        if (matched.length >= 2) break;
-      }
-    } catch (_) {}
-  }
-  if (matched.length > 0) return { label: matched.join(" + "), cost: Math.round(total) };
-  if (/beach|walk|stroll|plaza|market|park|sleep|cafe|free/i.test(text)) {
-    return { label: "Free Scenic Exploration", cost: 0 };
-  }
-  return { label: pace === "attractions" ? "Local Entry / Experience" : "Optional Local Sight", cost: pace === "attractions" ? 40 : 0 };
-}
-
-function getAttractionsCost(dest, pace = "mixed") {
-  const days = (dest.itineraries && (dest.itineraries[pace] || dest.itineraries.mixed)) || [];
-  const fromDays = days.reduce((sum, dayArr, idx) => sum + getDayAttraction(dest, pace, idx, days.length, dayArr).cost, 0);
-  if (fromDays > 0) return fromDays;
-  return (dest.attractions || []).reduce((sum, a) => sum + (Number(a.cost) || 0), 0);
-}
-
-// Picks the highest-value stay in a city that still fits within the user's Ground Cap
-// (or the most affordable stay if all 3 exceed the cap).
-function getBestFitStayIndex(d) {
-  const stays = getStays(d);
-  if (!stays.length) return 0;
-  let bestUnderIdx = -1;
-  let bestUnderTotal = -1;
-  let cheapestIdx = 0;
-  let cheapestTotal = Infinity;
-
-  stays.forEach((s, idx) => {
-    const total = getStayCost(s) + getFoodCost(d, s) + getTransportCost(d) + getAttractionsCost(d, "mixed");
-    if (total < cheapestTotal) {
-      cheapestTotal = total;
-      cheapestIdx = idx;
-    }
-    if (total <= userConfig.groundCap && total > bestUnderTotal) {
-      bestUnderTotal = total;
-      bestUnderIdx = idx;
-    }
-  });
-  return bestUnderIdx >= 0 ? bestUnderIdx : cheapestIdx;
-}
-
-function getGroundTotal(d, stayIdx = null) {
-  const stays = getStays(d);
-  const idx = typeof stayIdx === "number" ? stayIdx : getBestFitStayIndex(d);
-  const s = stays[idx] || stays[0];
-  return getStayCost(s) + getFoodCost(d, s) + getTransportCost(d) + getAttractionsCost(d, "mixed");
-}
-
-function getAllInTotal(d, stayIdx = null) {
-  return getFlightCost(d) + getGroundTotal(d, stayIdx);
-}
-
-function buildFlightsUrl(d) {
-  return `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from ${userConfig.airport} to ${d.short} ${userConfig.startDate} to ${userConfig.endDate}`)}`;
-}
-
-function getDayTransit(dest, pace, dayIdx, totalDays, dayArr) {
-  const d2d = dest.doorToDoor;
-  if (!d2d || !d2d.dayLegs) return { route: dest.transportMode, cost: Math.round(getTransportCost(dest) / Math.max(1, totalDays)) };
-  const legs = d2d.dayLegs;
-  if (dayIdx === 0 && legs.arrive) return { route: legs.arrive.route, cost: Math.round(Number(legs.arrive.cost) || 0) };
-  if (dayIdx === totalDays - 1 && legs.depart) return { route: legs.depart.route, cost: Math.round(Number(legs.depart.cost) || 0) };
-  const text = `${dayArr[0]} ${dayArr[1]} ${dayArr[2]}`.toLowerCase();
-  if (/day trip|excursion|boat|ferry|catamaran|train|island|volcano/.test(text) && legs.daytrip) {
-    return { route: legs.daytrip.route, cost: Math.round(Number(legs.daytrip.cost) || 0) };
-  }
-  if (/metro|uber|bus|tram|taxi|museum|castle/.test(text) && legs.metro) {
-    return { route: legs.metro.route, cost: Math.round(Number(legs.metro.cost) || 0) };
-  }
-  return { route: legs.walk?.route || "Walkable core", cost: Math.round(Number(legs.walk?.cost) || 0) };
-}
-
-function computeClientBudgetTier() {
-  const perNightPerRoom = userConfig.groundCap / Math.max(1, getTripNights()) / Math.max(1, getRoomsNeeded());
-  if (perNightPerRoom < 175) return "Smart Value";
-  if (perNightPerRoom < 320) return "Mid-Range & Boutique";
-  if (perNightPerRoom < 520) return "Upscale & Resort";
-  return "Luxury & Bucket-List";
-}
-
+// ... existing code ... -->
 // ==================== 4. LIVE AI FETCH ENGINE ====================
-function setLiveBannerState(mode, message) {
+function getBatchChipLabels(region) {
+  if (region === "Americas") return ["Mexico/CA Beach", "Mexico/CA Culture", "South America", "US & Canada"];
+  if (region === "Caribbean") return ["W. Caribbean", "E. Caribbean", "S. Caribbean", "N. Caribbean"];
+  if (region === "Europe") return ["Iberia", "Mediterranean", "W. Europe", "Central Europe"];
+  if (region === "Global") return ["East Asia", "SE Asia", "MENA", "Oceania/Africa"];
+  return ["Americas", "Caribbean", "Europe", "Global"];
+}
+
+function renderBatchChips(batchStates) {
+  const wrap = document.getElementById("live-batch-chips");
+  if (!wrap) return;
+  if (!batchStates || !batchStates.length) {
+    wrap.innerHTML = "";
+    return;
+  }
+  wrap.innerHTML = batchStates.map((b) => {
+    if (b.status === "done") {
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-900/80 text-emerald-200 border border-emerald-700 text-[10px] font-bold">✓ ${b.label} (${b.count})</span>`;
+    }
+    if (b.status === "error") {
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-900/70 text-rose-200 border border-rose-700 text-[10px] font-bold">✕ ${b.label}</span>`;
+    }
+    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-900/70 text-teal-200 border border-teal-700/80 text-[10px] font-semibold animate-pulse">⏳ ${b.label}…</span>`;
+  }).join("");
+}
+
+function setLiveBannerState(mode, message, { pct = null, elapsedSec = null, batchStates = null } = {}) {
   const banner = document.getElementById("app-loading-banner");
   const card = document.getElementById("live-status-card");
   const spinner = document.getElementById("live-spinner");
@@ -824,6 +714,8 @@ function setLiveBannerState(mode, message) {
   const pillEl = document.getElementById("live-status-pill");
   const trackEl = document.getElementById("live-progress-track");
   const fillEl = document.getElementById("live-progress-fill");
+  const pctEl = document.getElementById("live-pct-text");
+  const timerEl = document.getElementById("live-timer-text");
   const retryBtn = document.getElementById("btn-retry-ai");
   if (!banner || !textEl) return;
 
@@ -831,6 +723,8 @@ function setLiveBannerState(mode, message) {
   banner.classList.remove("hidden");
   textEl.textContent = message;
   if (retryBtn) retryBtn.classList.add("hidden");
+  if (elapsedSec !== null && timerEl) timerEl.textContent = `${elapsedSec.toFixed(1)}s`;
+  if (batchStates !== null) renderBatchChips(batchStates);
 
   if (mode === "loading") {
     card.className = "rounded-xl bg-teal-950 text-teal-100 border border-teal-800 px-4 py-3 text-xs font-semibold shadow-sm transition-all";
@@ -838,25 +732,27 @@ function setLiveBannerState(mode, message) {
     pillEl.textContent = "Live AI Searching";
     pillEl.className = "px-2 py-0.5 rounded-full bg-teal-900 text-teal-200 border border-teal-700 text-[10px] font-bold uppercase tracking-wider";
     trackEl.classList.remove("hidden");
-    fillEl.style.width = "";
-    fillEl.style.transform = "";
-    fillEl.className = "live-progress-bar";
+    const displayPct = Math.max(8, Math.min(99, Math.round(pct ?? 12)));
+    fillEl.className = "h-full bg-gradient-to-r from-teal-400 to-sky-400 rounded-full transition-all duration-500 ease-out";
+    fillEl.style.width = `${displayPct}%`;
+    if (pctEl) pctEl.textContent = `${displayPct}%`;
   } else if (mode === "done") {
     card.className = "rounded-xl bg-emerald-950 text-emerald-100 border border-emerald-700 px-4 py-2.5 text-xs font-semibold shadow-sm transition-all";
     spinner.classList.add("hidden");
-    pillEl.textContent = "Updated";
+    pillEl.textContent = "Done";
     pillEl.className = "px-2 py-0.5 rounded-full bg-emerald-900 text-emerald-200 border border-emerald-700 text-[10px] font-bold uppercase tracking-wider";
     trackEl.classList.remove("hidden");
     fillEl.className = "h-full bg-emerald-400 rounded-full transition-all duration-300";
-    fillEl.style.transform = "none";
     fillEl.style.width = "100%";
-    liveStatusHideTimer = setTimeout(() => banner.classList.add("hidden"), 3000);
+    if (pctEl) pctEl.textContent = "100%";
+    liveStatusHideTimer = setTimeout(() => banner.classList.add("hidden"), 4000);
   } else {
     card.className = "rounded-xl bg-rose-950 text-rose-100 border border-rose-800 px-4 py-2.5 text-xs font-semibold shadow-sm transition-all";
     spinner.classList.add("hidden");
     pillEl.textContent = "Retry Needed";
     pillEl.className = "px-2 py-0.5 rounded-full bg-rose-900 text-rose-200 border border-rose-700 text-[10px] font-bold uppercase tracking-wider";
     trackEl.classList.add("hidden");
+    if (pctEl) pctEl.textContent = "";
     if (retryBtn) retryBtn.classList.remove("hidden");
   }
 }
@@ -872,64 +768,165 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
     return;
   }
 
-  // Cancel any previous in-flight AI call so results never arrive out of order
-  if (activeFetchController) {
-    activeFetchController.abort();
-  }
+  // Cancel any previous in-flight AI calls & timer
+  if (activeFetchController) activeFetchController.abort();
+  clearInterval(liveElapsedTimer);
   activeFetchController = new AbortController();
+  const signal = activeFetchController.signal;
+
+  const labels = getBatchChipLabels(state.regionFilter);
+  const totalBatches = labels.length;
+  const batchStates = labels.map((label) => ({ label, status: "loading", count: 0 }));
+  const startedAt = performance.now();
+  let completedBatches = 0;
+
+  const seenCities = new Set();
+  const progressiveDestinations = [];
+  const seenUrls = new Set();
+  const progressiveSources = [];
+  let latestMeta = null;
+  let lastError = "";
+
+  const getElapsed = () => (performance.now() - startedAt) / 1000;
+  const computePct = () => {
+    const basePct = (completedBatches / totalBatches) * 100;
+    // Smoothly creep up within the current 25% slice so the user sees continuous motion
+    const creep = completedBatches < totalBatches ? Math.min(18, getElapsed() * 1.4) : 0;
+    return Math.min(96, Math.max(10, Math.round(basePct + creep * (1 - completedBatches / totalBatches))));
+  };
 
   setLiveBannerState(
     "loading",
-    `Searching live ${tier} trips from ${userConfig.airport} (${userConfig.startDate} → ${userConfig.endDate}, ${nights}n) · Max $${userConfig.flightCap.toLocaleString()} flights / $${userConfig.groundCap.toLocaleString()} ground…`
+    `Searching 4 regions (${tier}) from ${userConfig.airport} · ${userConfig.startDate} → ${userConfig.endDate}…`,
+    { pct: 10, elapsedSec: 0, batchStates }
   );
 
-  try {
-    const res = await fetch("/api/discover", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      signal: activeFetchController.signal,
-      body: JSON.stringify({
-        airport: userConfig.airport,
-        travelers: userConfig.travelers,
-        groundCap: userConfig.groundCap,
-        flightCap: userConfig.flightCap,
-        startDate: userConfig.startDate,
-        endDate: userConfig.endDate,
-        nights,
-        seed: userConfig.discoverySeed,
-        region: state.regionFilter,
-        excludeCities
-      })
-    });
-
-    if (!res.ok) {
-      const errBody = await res.json().catch(() => null);
-      console.warn("/api/discover failed:", res.status, errBody);
-      const detailMsg = errBody?.details ? ` — ${String(errBody.details).slice(0, 140)}` : "";
-      setLiveBannerState("error", `Live AI search hit a snag (HTTP ${res.status})${detailMsg}`);
+  liveElapsedTimer = setInterval(() => {
+    if (signal.aborted) {
+      clearInterval(liveElapsedTimer);
       return;
     }
+    const timerEl = document.getElementById("live-timer-text");
+    const pctEl = document.getElementById("live-pct-text");
+    const fillEl = document.getElementById("live-progress-fill");
+    const pct = computePct();
+    if (timerEl) timerEl.textContent = `${getElapsed().toFixed(1)}s`;
+    if (pctEl) pctEl.textContent = `${pct}%`;
+    if (fillEl) fillEl.style.width = `${pct}%`;
+  }, 200);
 
-    const data = await res.json();
-    if (!Array.isArray(data.destinations) || data.destinations.length === 0) {
-      setLiveBannerState("error", "Live AI returned no cities for those filters. Try widening your budget or clicking Retry.");
-      return;
+  const fetchOneBatch = async (batchIdx) => {
+    try {
+      const res = await fetch("/api/discover", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        signal,
+        body: JSON.stringify({
+          airport: userConfig.airport,
+          travelers: userConfig.travelers,
+          groundCap: userConfig.groundCap,
+          flightCap: userConfig.flightCap,
+          startDate: userConfig.startDate,
+          endDate: userConfig.endDate,
+          nights,
+          seed: userConfig.discoverySeed,
+          region: state.regionFilter,
+          excludeCities,
+          batchIdx
+        })
+      });
+
+      if (!res.ok) {
+        const errBody = await res.json().catch(() => null);
+        lastError = `HTTP ${res.status}${errBody?.details ? ` — ${String(errBody.details).slice(0, 120)}` : ""}`;
+        batchStates[batchIdx].status = "error";
+      } else {
+        const data = await res.json();
+        const incoming = Array.isArray(data.destinations) ? data.destinations : [];
+        let addedCount = 0;
+        for (const d of incoming) {
+          const cityKey = String(d.short || d.name).toLowerCase().trim();
+          if (!seenCities.has(cityKey)) {
+            seenCities.add(cityKey);
+            progressiveDestinations.push(d);
+            addedCount += 1;
+          }
+        }
+        for (const s of data.meta?.sources || []) {
+          if (s?.url && !seenUrls.has(s.url)) {
+            seenUrls.add(s.url);
+            progressiveSources.push(s);
+          }
+        }
+        if (data.meta) latestMeta = data.meta;
+        batchStates[batchIdx].status = addedCount > 0 ? "done" : "error";
+        batchStates[batchIdx].count = addedCount;
+      }
+    } catch (err) {
+      if (err.name === "AbortError") return;
+      lastError = String(err).slice(0, 100);
+      batchStates[batchIdx].status = "error";
     }
 
-    liveSearchCache.set(key, data);
-    applyLiveResults(data);
-    setLiveBannerState(
-      "done",
-      `Found ${data.destinations.length} live ${data.meta?.budgetTier || tier} cities (${data.destinations.reduce((s, d) => s + getStays(d).length, 0)} stays) from ${userConfig.airport}!`
-    );
-  } catch (err) {
-    if (err.name === "AbortError") return; // Superseded by a newer filter change
-    console.warn("/api/discover network error:", err);
-    setLiveBannerState("error", "Could not reach /api/discover. Make sure you are on your deployed Cloudflare Worker URL.");
+    if (signal.aborted) return;
+    completedBatches += 1;
+
+    // Progressively render cities as soon as each batch arrives!
+    if (progressiveDestinations.length > 0) {
+      applyLiveResults({
+        meta: {
+          ...(latestMeta || {}),
+          source: progressiveSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI",
+          budgetTier: latestMeta?.budgetTier || tier,
+          grounded: progressiveSources.length > 0,
+          sources: progressiveSources.slice(0, 8)
+        },
+        destinations: [...progressiveDestinations]
+      }, { preserveSelection: completedBatches > 1 });
+    }
+
+    if (completedBatches < totalBatches) {
+      setLiveBannerState(
+        "loading",
+        `Loaded ${progressiveDestinations.length} cities (${completedBatches}/${totalBatches} regions done)…`,
+        { pct: Math.round((completedBatches / totalBatches) * 100), elapsedSec: getElapsed(), batchStates }
+      );
+    }
+  };
+
+  await Promise.all(labels.map((_, idx) => fetchOneBatch(idx)));
+  clearInterval(liveElapsedTimer);
+  if (signal.aborted) return;
+
+  if (progressiveDestinations.length === 0) {
+    setLiveBannerState("error", `Live AI search hit a snag (${lastError || "no results"}).`, { elapsedSec: getElapsed(), batchStates });
+    return;
   }
+
+  const finalPayload = {
+    meta: {
+      lastUpdated: latestMeta?.lastUpdated || new Date().toISOString().slice(0, 10),
+      source: progressiveSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI",
+      budgetTier: latestMeta?.budgetTier || tier,
+      startDate: userConfig.startDate,
+      endDate: userConfig.endDate,
+      nights,
+      grounded: progressiveSources.length > 0,
+      sources: progressiveSources.slice(0, 8)
+    },
+    destinations: progressiveDestinations
+  };
+
+  liveSearchCache.set(key, finalPayload);
+  applyLiveResults(finalPayload, { preserveSelection: true });
+  setLiveBannerState(
+    "done",
+    `Done! Found ${progressiveDestinations.length} ${finalPayload.meta.budgetTier} cities (${progressiveDestinations.reduce((s, d) => s + getStays(d).length, 0)} stays) in ${getElapsed().toFixed(1)}s.`,
+    { pct: 100, elapsedSec: getElapsed(), batchStates }
+  );
 }
 
-function applyLiveResults(data) {
+function applyLiveResults(data, { preserveSelection = false } = {}) {
   DESTINATIONS = data.destinations;
   DATA_META = {
     lastUpdated: data.meta?.lastUpdated || new Date().toISOString().slice(0, 10),
@@ -939,12 +936,18 @@ function applyLiveResults(data) {
     sources: Array.isArray(data.meta?.sources) ? data.meta.sources : []
   };
 
-  state.selectedDestId = DESTINATIONS[0]?.id || "";
-  state.selectedStayIdx = DESTINATIONS[0] ? getBestFitStayIndex(DESTINATIONS[0]) : 0;
-  state.byoDestId = DESTINATIONS[0]?.id || "";
-  state.byoStayIdx = state.selectedStayIdx;
-  state.compareIds = DESTINATIONS.slice(0, Math.min(3, DESTINATIONS.length)).map((d) => d.id);
-  state.byoPlans = {};
+  if (!preserveSelection || !DESTINATIONS.some((d) => d.id === state.selectedDestId)) {
+    state.selectedDestId = DESTINATIONS[0]?.id || "";
+    state.selectedStayIdx = DESTINATIONS[0] ? getBestFitStayIndex(DESTINATIONS[0]) : 0;
+  }
+  if (!preserveSelection || !DESTINATIONS.some((d) => d.id === state.byoDestId)) {
+    state.byoDestId = DESTINATIONS[0]?.id || "";
+    state.byoStayIdx = state.selectedStayIdx;
+  }
+  if (!preserveSelection || state.compareIds.length < 3) {
+    state.compareIds = DESTINATIONS.slice(0, Math.min(3, DESTINATIONS.length)).map((d) => d.id);
+  }
+  if (!preserveSelection) state.byoPlans = {};
 
   updateHeaderMeta();
   rerenderAll();
