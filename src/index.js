@@ -63,6 +63,229 @@ function jsonResponse(obj, status = 200) {
   });
 }
 
+async function fetchSerpApiJson(paramsObj, timeoutMs = 12000) {
+  const qs = new URLSearchParams();
+  for (const [k, v] of Object.entries(paramsObj)) {
+    if (v !== undefined && v !== null && String(v).trim() !== "") {
+      qs.set(k, String(v));
+    }
+  }
+  const url = `https://serpapi.com/search.json?${qs.toString()}`;
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+  try {
+    const resp = await fetch(url, { signal: controller ? controller.signal : undefined });
+    if (!resp.ok) {
+      return { ok: false, error: `SerpApi HTTP ${resp.status}` };
+    }
+    const json = await resp.json();
+    if (json.error) {
+      return { ok: false, error: String(json.error) };
+    }
+    return { ok: true, data: json };
+  } catch (err) {
+    return { ok: false, error: String(err.message || err) };
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
+}
+
+async function lookupLiveSerpFlights({ apiKey, origin, destAirport, cityName, startDate, endDate, travelers }) {
+  const arrivalId = destAirport && /^[A-Z]{3}$/.test(destAirport) ? destAirport : "";
+  if (!apiKey || !origin || (!arrivalId && !cityName)) return null;
+
+  const res = await fetchSerpApiJson({
+    engine: "google_flights",
+    api_key: apiKey,
+    departure_id: origin,
+    arrival_id: arrivalId || cityName,
+    outbound_date: startDate,
+    return_date: endDate,
+    adults: travelers,
+    type: "1",
+    currency: "USD",
+    hl: "en"
+  });
+
+  if (!res.ok || !res.data) return null;
+  const d = res.data;
+  const candidates = [
+    ...(Array.isArray(d.best_flights) ? d.best_flights : []),
+    ...(Array.isArray(d.other_flights) ? d.other_flights : [])
+  ];
+  const priced = candidates.map((f) => Number(f?.price)).filter((n) => Number.isFinite(n) && n > 40);
+  const minTotalPrice = priced.length ? Math.min(...priced) : Number(d.price_insights?.lowest_price) || 0;
+
+  let airline = "";
+  const firstLeg = candidates[0]?.flights?.[0];
+  if (firstLeg?.airline) airline = String(firstLeg.airline);
+
+  const bookingToken = candidates[0]?.booking_token || "";
+  const directFlightUrl = sanitizeDirectUrl(d.search_metadata?.google_flights_url || "", ["google.com"], /^\/travel\/flights/);
+
+  if (!minTotalPrice && !directFlightUrl && !airline) return null;
+
+  return {
+    totalPrice: minTotalPrice > 0 ? Math.round(minTotalPrice) : 0,
+    perPerson: minTotalPrice > 0 ? Math.max(70, Math.round(minTotalPrice / Math.max(1, travelers))) : 0,
+    airline,
+    bookingToken,
+    url: directFlightUrl || ""
+  };
+}
+
+async function lookupLiveSerpHotels({ apiKey, queryText, startDate, endDate, travelers, rooms }) {
+  if (!apiKey || !queryText) return [];
+  const res = await fetchSerpApiJson({
+    engine: "google_hotels",
+    api_key: apiKey,
+    q: queryText,
+    check_in_date: startDate,
+    check_out_date: endDate,
+    adults: travelers,
+    currency: "USD",
+    hl: "en"
+  });
+  if (!res.ok || !res.data) return [];
+
+  const props = Array.isArray(res.data.properties) ? res.data.properties : [];
+  return props.slice(0, 8).map((p) => {
+    const rateTotal =
+      Number(p?.total_rate?.extracted_lowest) ||
+      Number(p?.rate_per_night?.extracted_lowest) * Math.max(1, rooms) ||
+      0;
+    const link = sanitizeDirectUrl(p?.link || "", [
+      "google.com",
+      "booking.com",
+      "expedia.com",
+      "hotels.com",
+      "marriott.com",
+      "hilton.com",
+      "hyatt.com",
+      "ihg.com",
+      "accor.com",
+      "wyndhamhotels.com",
+      "choicehotels.com",
+      "fourseasons.com",
+      "ritzcarlton.com",
+      "radissonhotels.com",
+      "iberostar.com",
+      "melia.com"
+    ]);
+    return {
+      name: String(p?.name || "").trim(),
+      rateTotal: rateTotal > 0 ? Math.round(rateTotal) : 0,
+      rating: p?.overall_rating ? `${p.overall_rating}★` : "",
+      reviews: p?.reviews ? `(${Number(p.reviews).toLocaleString()})` : "",
+      url: link
+    };
+  }).filter((item) => item.name);
+}
+
+async function enrichDestinationsWithSerpApi(destinations, payload, tripNights, rooms, apiKey) {
+  if (!apiKey || !Array.isArray(destinations) || !destinations.length) {
+    return { destinations, serpUsed: false, serpSources: [] };
+  }
+
+  let serpUsed = false;
+  const serpSources = [];
+  const addSource = (title, url) => {
+    const clean = sanitizeDirectUrl(url, [
+      "google.com",
+      "booking.com",
+      "expedia.com",
+      "hotels.com",
+      "marriott.com",
+      "hilton.com",
+      "hyatt.com",
+      "ihg.com",
+      "accor.com",
+      "wyndhamhotels.com",
+      "choicehotels.com",
+      "fourseasons.com",
+      "ritzcarlton.com",
+      "radissonhotels.com",
+      "iberostar.com",
+      "melia.com"
+    ]);
+    if (clean && !serpSources.some((s) => s.url === clean)) {
+      serpSources.push({ title, url: clean });
+    }
+  };
+
+  const enriched = await Promise.all(
+    destinations.map(async (d) => {
+      const copy = { ...d, stays: Array.isArray(d.stays) ? d.stays.map((s) => ({ ...s })) : [] };
+
+      try {
+        const flightLive = await lookupLiveSerpFlights({
+          apiKey,
+          origin: payload.airport,
+          destAirport: copy.destAirport,
+          cityName: copy.short,
+          startDate: payload.startDate,
+          endDate: payload.endDate,
+          travelers: payload.travelers
+        });
+
+        if (flightLive && flightLive.totalPrice > 0) {
+          serpUsed = true;
+          copy.flightTotal = flightLive.totalPrice;
+          copy.flightPerPerson = Math.max(70, Math.round(flightLive.totalPrice / Math.max(1, payload.travelers)));
+          if (flightLive.airline) copy.airline = flightLive.airline;
+          if (flightLive.url) {
+            copy.flightUrl = flightLive.url;
+            copy.flightVerifiedDirect = true;
+            addSource(`Google Flights · ${copy.short}`, flightLive.url);
+          }
+          copy.flightNote = `${copy.airline} · Live SerpApi fare for ${payload.travelers} adult(s) from ${payload.airport}`;
+        }
+      } catch (_) {}
+
+      try {
+        const hotelMatches = await lookupLiveSerpHotels({
+          apiKey,
+          queryText: `best hotels and resorts in ${copy.name}`,
+          startDate: payload.startDate,
+          endDate: payload.endDate,
+          travelers: payload.travelers,
+          rooms
+        });
+
+        if (hotelMatches.length > 0) {
+          serpUsed = true;
+          let matchIdx = 0;
+          copy.stays = copy.stays.map((st) => {
+            if (st.type === "airbnb") return st;
+            const liveProp = hotelMatches[matchIdx++ % hotelMatches.length];
+            const updated = { ...st };
+            if (liveProp.rateTotal > 0) {
+              updated.cost = liveProp.rateTotal;
+              updated.priceType = `Live SerpApi · ${tripNights}-night total (${rooms} rm)`;
+            }
+            if (liveProp.url) {
+              updated.url = liveProp.url;
+              updated.verifiedDirect = true;
+              updated.platformLabel = new URL(liveProp.url).hostname.replace(/^www\./, "").includes("google.com")
+                ? "Google Hotels"
+                : "Live Hotel Link";
+              addSource(`${liveProp.name} · ${copy.short}`, liveProp.url);
+            }
+            if (liveProp.rating) {
+              updated.rating = `${liveProp.rating} ${liveProp.reviews}`.trim();
+            }
+            return updated;
+          });
+        }
+      } catch (_) {}
+
+      return copy;
+    })
+  );
+
+  return { destinations: enriched, serpUsed, serpSources: serpSources.slice(0, 8) };
+}
+
 function computeTripNights(startDate, endDate, fallbackNights) {
   if (startDate && endDate) {
     const diff = Math.round((new Date(endDate + "T00:00:00Z") - new Date(startDate + "T00:00:00Z")) / 86400000);
@@ -784,6 +1007,7 @@ async function callGemini(apiKey, model, promptText, useGoogleSearch, timeoutMs 
 async function handleDiscover(request, env) {
   try {
     const apiKey = env.GEMINI_API_KEY;
+    const serpApiKey = env.SERPAPI_API_KEY || "";
     if (!apiKey) {
       return jsonResponse({ error: "GEMINI_API_KEY is not configured on this Worker." }, 500);
     }
@@ -857,18 +1081,37 @@ async function handleDiscover(request, env) {
             continue;
           }
 
-          const hasSources = useSearch && grounding.sources.length > 0;
+          const serpResult = await enrichDestinationsWithSerpApi(
+            destinations,
+            payload,
+            tripNights,
+            rooms,
+            serpApiKey
+          );
+
+          const finalDestinations = serpResult.destinations;
+          const combinedSources = [
+            ...serpResult.serpSources,
+            ...(useSearch ? grounding.sources : [])
+          ].slice(0, 8);
+
+          const hasSources = combinedSources.length > 0;
+          const sourceLabel = serpResult.serpUsed
+            ? (hasSources ? "Live SerpApi + Gemini + Search" : "Live SerpApi + Gemini AI")
+            : (hasSources ? "Live Gemini + Google Search" : "Live Gemini AI");
+
           return jsonResponse({
             meta: {
               lastUpdated: new Date().toISOString().slice(0, 10),
-              source: hasSources ? "Live Gemini + Google Search" : "Live Gemini AI",
+              source: sourceLabel,
               modelUsed: model,
-              grounded: hasSources,
-              sources: hasSources ? grounding.sources : [],
+              grounded: hasSources || serpResult.serpUsed,
+              liveInventory: serpResult.serpUsed,
+              sources: combinedSources,
               budgetTier: tier.name,
               batchIdx: payload.batchIdx
             },
-            destinations
+            destinations: finalDestinations
           });
         } catch (err) {
           errors.push(`${model}(search=${useSearch}) ${String(err.message || err).slice(0, 160)}`);
