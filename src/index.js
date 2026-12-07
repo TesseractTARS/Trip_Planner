@@ -14,7 +14,7 @@ User budget caps: Ground cap $${groundCap} (lodging, food, local transit, activi
 ${regionClause}
 Variation seed: ${seed} (choose varied cities/countries and distinct stays when seed > 0).
 
-Return ONLY valid JSON matching this exact structure:
+Return ONLY valid JSON matching this exact structure (use double quotes everywhere, no trailing commas):
 {
   "meta": {
     "lastUpdated": "2026-12-07",
@@ -132,18 +132,25 @@ Return ONLY valid JSON matching this exact structure:
     }
   ]
 }
-Provide 6 varied destinations in "destinations". Every price must be realistic for ${travelers} adult${travelers > 1 ? "s" : ""} and ${rooms} room${rooms > 1 ? "s" : ""}.
+Provide 4 varied destinations in "destinations". Every price must be realistic for ${travelers} adult${travelers > 1 ? "s" : ""} and ${rooms} room${rooms > 1 ? "s" : ""}.
 `.trim();
 }
 
 function extractJsonPayload(rawText) {
   if (!rawText) return null;
-  const cleaned = rawText.replace(/^```json\s*/i, "").replace(/^```\s*/i, "").replace(/```$/i, "").trim();
+  let cleaned = rawText
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/```$/i, "")
+    .trim();
   const start = cleaned.indexOf("{");
   const end = cleaned.lastIndexOf("}");
   if (start === -1 || end === -1 || end <= start) return null;
-  return JSON.parse(cleaned.slice(start, end + 1));
+  cleaned = cleaned.slice(start, end + 1).replace(/,\s*([}\]])/g, "$1");
+  return JSON.parse(cleaned);
 }
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 async function handleDiscover(request, env) {
   const headers = {
@@ -180,18 +187,29 @@ async function handleDiscover(request, env) {
     region: String(body.region || "all")
   };
 
-  const geminiRes = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(env.GEMINI_API_KEY)}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      contents: [{ role: "user", parts: [{ text: buildPrompt(payload) }] }],
-      generationConfig: {
-        temperature: 0.7,
-        maxOutputTokens: 8192,
-        responseMimeType: "application/json"
-      }
-    })
+  const requestBody = JSON.stringify({
+    contents: [{ role: "user", parts: [{ text: buildPrompt(payload) }] }],
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 8192,
+      responseMimeType: "application/json"
+    }
   });
+
+  let geminiRes = null;
+  const maxAttempts = 3;
+  for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    geminiRes = await fetch(`${GEMINI_ENDPOINT}?key=${encodeURIComponent(env.GEMINI_API_KEY)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: requestBody
+    });
+
+    if (geminiRes.ok || (geminiRes.status !== 503 && geminiRes.status !== 429) || attempt === maxAttempts) {
+      break;
+    }
+    await sleep(500 * attempt);
+  }
 
   if (!geminiRes.ok) {
     const errText = await geminiRes.text();
