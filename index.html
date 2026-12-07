@@ -2294,19 +2294,31 @@ function triggerDynamicSearch(immediate = false) {
 
   
 function wireEvents() {
-  document.getElementById("ctrl-airport").addEventListener("change", (e) => { userConfig.airport = e.target.value; applyDynamicFilterSort(); rerenderAll(); });
-  document.getElementById("ctrl-travelers").addEventListener("change", (e) => { userConfig.travelers = Number(e.target.value) || 2; applyDynamicFilterSort(); rerenderAll(); });
+  document.getElementById("ctrl-airport").addEventListener("change", (e) => {
+    userConfig.airport = e.target.value;
+    applyDynamicFilterSort();
+    rerenderAll();
+    triggerDynamicSearch(false);
+  });
+  document.getElementById("ctrl-travelers").addEventListener("change", (e) => {
+    userConfig.travelers = Number(e.target.value) || 2;
+    applyDynamicFilterSort();
+    rerenderAll();
+    triggerDynamicSearch(false);
+  });
   document.getElementById("ctrl-ground-cap").addEventListener("input", (e) => {
     userConfig.groundCap = Number(e.target.value) || 1500;
     document.getElementById("ctrl-ground-val").textContent = "$" + userConfig.groundCap.toLocaleString();
     applyDynamicFilterSort();
     rerenderAll();
+    triggerDynamicSearch(false);
   });
   document.getElementById("ctrl-flight-cap").addEventListener("input", (e) => {
     userConfig.flightCap = Number(e.target.value) || 2100;
     document.getElementById("ctrl-flight-val").textContent = "$" + userConfig.flightCap.toLocaleString();
     applyDynamicFilterSort();
     rerenderAll();
+    triggerDynamicSearch(false);
   });
   document.getElementById("btn-shuffle-dynamic").addEventListener("click", () => {
     userConfig.discoverySeed += 1;
@@ -2314,6 +2326,7 @@ function wireEvents() {
     state.selectedDestId = DESTINATIONS[0].id;
     state.byoDestId = DESTINATIONS[0].id;
     rerenderAll();
+    triggerDynamicSearch(true);
   });
 
   document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
