@@ -110,10 +110,25 @@ function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDat
 }
 
 // Builds a verified, date- and guest-prefilled Stay URL (Airbnb / Google Hotels / Expedia)
-function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, nightlyMax, directUrl }) {
-  // If Google Search returned a real, valid direct listing URL on a trusted domain, prefer it
+function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, directUrl }) {
+  // Always use Airbnb's reliable query-based search without price_max (Airbnb treats price_max as full-trip total in the US, which causes 0 results)
+  if (type === "airbnb") {
+    const cleanLocation = countryName && countryName.includes(",") ? countryName : city;
+    const params = new URLSearchParams({
+      query: cleanLocation,
+      checkin: startDate,
+      checkout: endDate,
+      adults: String(travelers),
+      search_type: "search_query"
+    });
+    return {
+      url: `https://www.airbnb.com/s/homes?${params.toString()}`,
+      verifiedDirect: false
+    };
+  }
+
+  // For hotels/resorts, only use a direct URL if Google Search returned a real trusted non-Airbnb listing
   const trustedDirect = sanitizeDirectUrl(directUrl, [
-    "airbnb.com",
     "booking.com",
     "expedia.com",
     "hotels.com",
@@ -121,20 +136,6 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
     "google.com"
   ]);
   if (trustedDirect) return { url: trustedDirect, verifiedDirect: true };
-
-  if (type === "airbnb") {
-    const locationQuery = neighborhood ? `${neighborhood}--${city}` : countryName;
-    const params = new URLSearchParams({
-      checkin: startDate,
-      checkout: endDate,
-      adults: String(travelers)
-    });
-    if (nightlyMax > 50) params.set("price_max", String(nightlyMax));
-    return {
-      url: `https://www.airbnb.com/s/${encodeURIComponent(locationQuery)}/homes?${params.toString()}`,
-      verifiedDirect: false
-    };
-  }
 
   if (type === "resort") {
     const params = new URLSearchParams({
@@ -192,15 +193,15 @@ ${regionClause}
 ${excludeClause}
 
 CRITICAL BUDGET-TIER & VERIFICATION RULES:
-1. Flights: Every destination's round-trip flight total for ${travelers} adults from ${airport} MUST be realistic and <= $${flightCap}. Include the destination's 3-letter IATA airport code in "destAirport" (e.g., "PVR", "LIS", "SJU") and the typical airline(s) in "airline" (e.g., "American Airlines / United").
+1. Realistic Flights (Per-Person): Search Google Flights / current seasonal airfares from ${airport} for ${startDate} to ${endDate}. Account for peak/spring-break/holiday demand and standard economy fares (with carry-on, taxes included—do NOT lowball). Return the realistic round-trip fare for **1 single adult** in "flightPerPerson" (in USD), ensuring flightPerPerson * ${travelers} <= $${flightCap}. Include the destination's 3-letter IATA airport code in "destAirport" (e.g., "PVR", "LIS", "SJU") and typical airline(s) in "airline".
 2. Maximize Quality Within the $${groundCap} Ground Cap: Match the "${tier.name}" tier—aim for each city's featured stay + food + transit + attractions to land roughly between $${targetGroundLow} and $${targetGroundHigh} (always <= $${groundCap}).
-3. 3 REAL Stays Per City + Direct Links: For EVERY destination, provide exactly 3 real, named stay options representing a combo of:
+3. 3 REAL Stays Per City: For EVERY destination, provide exactly 3 real, named stay options representing a combo of:
    - "airbnb" (vacation rental / villa / loft / boutique apartment with specific neighborhood)
    - "hotel" (real boutique or luxury hotel)
    - "resort" (real all-inclusive resort, or if the city doesn't have all-inclusives, an upscale spa/resort hotel)
    Focus on ${tier.stayGuidance}.
    IMPORTANT: In each stay object, "cost" MUST be the realistic TOTAL lodging cost for ALL ${tripNights} nights for ALL ${rooms} room${rooms > 1 ? "s" : ""} (including taxes/fees) in USD.
-   Include "neighborhood" (e.g., "Zona Romantica") and "sourceUrl": ONLY include a real https:// URL if you saw that exact listing/property URL in a Google Search result; otherwise leave "sourceUrl": "". NEVER invent or guess fake URLs or IDs.
+   Include "neighborhood" (e.g., "Zona Romantica") and leave "sourceUrl": "" unless you saw an exact, verified hotel/resort booking URL in Google Search. NEVER invent fake URLs.
 4. Rich Attractions (6 to 8 Per City) & Budget-Unlocked Itineraries: Provide 6 to 8 real, varied attractions/experiences per city in "attractions" (mixing iconic sights, local tours, and high-tier experiences that unlock at the "${tier.name}" budget: ${tier.activityGuidance}). Include exact realistic costs for ${travelers} adults in USD, and weave those attractions into the "relaxing", "mixed", and "attractions" itineraries.
 5. Variation seed: ${seed}.
 
@@ -225,8 +226,8 @@ Return ONLY a raw, valid JSON object (no markdown fences, no commentary before o
       "temp": "78°F sunny",
       "nonstopFrom": ["${airport}"],
       "noPassport": false,
-      "flightTotal": 950,
-      "flightNote": "Nonstop or 1-stop round-trip est. from ${airport} for ${travelers} adults",
+      "flightPerPerson": 520,
+      "flightNote": "Nonstop or 1-stop round-trip economy est. from ${airport}",
       "foodCost": 520,
       "transportCost": 140,
       "transportMode": "Airport transfer + local transit/rideshare summary",
@@ -411,7 +412,6 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
         const isAI = Boolean(s.allInclusive) || (type === "resort" && /all[- ]inclusive/i.test(stayName));
         const imgPool = STAY_IMAGES[type] || STAY_IMAGES.hotel;
         const stayCost = Math.max(150, Math.round(Number(s.cost) || Math.round(payload.groundCap * 0.5)));
-        const nightlyMax = Math.round((stayCost / Math.max(1, nights)) * 1.15);
 
         const linkInfo = buildVerifiedStayUrl({
           type,
@@ -422,7 +422,6 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
           startDate: payload.startDate,
           endDate: payload.endDate,
           travelers: payload.travelers,
-          nightlyMax,
           directUrl: s.sourceUrl || s.url || ""
         });
 
@@ -450,10 +449,15 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
           ? [Number(d.coords[0]), Number(d.coords[1])]
           : [20.0 + idx * 4, -80.0 + idx * 10];
 
-      const flightTotal = Math.max(
-        120 * payload.travelers,
-        Math.round(Number(d.flightTotal) || Math.round(payload.flightCap * 0.8))
-      );
+      // Compute realistic per-person fare and multiply cleanly by travelers so totals are never half-priced
+      const regionalFloorPP = region === "Global" ? 680 : region === "Europe" ? 520 : 240;
+      let rawPP = Number(d.flightPerPerson);
+      if (!rawPP || Number.isNaN(rawPP) || rawPP < 80) {
+        const rawTot = Number(d.flightTotal);
+        rawPP = rawTot && !Number.isNaN(rawTot) ? Math.round(rawTot / Math.max(1, payload.travelers)) : Math.round((payload.flightCap * 0.8) / Math.max(1, payload.travelers));
+      }
+      const flightPerPerson = Math.max(regionalFloorPP, Math.round(rawPP));
+      const flightTotal = flightPerPerson * payload.travelers;
 
       const safeItin = (arr) =>
         Array.isArray(arr) && arr.length > 0
@@ -481,9 +485,10 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
         temp: String(d.temp || "75°F pleasant"),
         nonstopFrom: Array.isArray(d.nonstopFrom) ? d.nonstopFrom : [payload.airport],
         noPassport: Boolean(d.noPassport),
+        flightPerPerson,
         flightTotal,
         flightUrl,
-        flightNote: String(d.flightNote || `Round-trip est. from ${payload.airport} for ${payload.travelers} adults`),
+        flightNote: String(d.flightNote || `~$${flightPerPerson}/pp round-trip est. from ${payload.airport}`),
         img: destImg,
         foodCost: Math.max(100, Math.round(Number(d.foodCost) || Math.round(payload.groundCap * 0.2))),
         transportCost: Math.max(40, Math.round(Number(d.transportCost) || Math.round(payload.groundCap * 0.08))),
