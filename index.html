@@ -723,36 +723,41 @@ function getTransportCost(d) {
 
 function buildFlightsUrl(d) {
   if (d.flightUrl && d.flightUrl.startsWith("https://")) return d.flightUrl;
+  if (d.destAirport && /^[A-Z]{3}$/.test(d.destAirport) && userConfig.startDate && userConfig.endDate) {
+    return `https://www.kayak.com/flights/${userConfig.airport}-${d.destAirport}/${userConfig.startDate}/${userConfig.endDate}/${userConfig.travelers}adults?sort=price_a`;
+  }
   const destTarget = d.destAirport && /^[A-Z]{3}$/.test(d.destAirport) ? d.destAirport : d.short;
   const q = `Flights from ${userConfig.airport} to ${destTarget} on ${userConfig.startDate} through ${userConfig.endDate} for ${userConfig.travelers} adults`;
   return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}`;
 }
 
 function buildStayUrl(d, s) {
-  // Always use Airbnb's reliable query search URL with dates & adults (no price_max or fragile neighborhood slugs)
+  if (s.verifiedDirect && s.url && s.url.startsWith("https://")) return s.url;
   if (s.type === "airbnb") {
-    const cleanLocation = d.name || d.short;
+    const locationStr = (d.name || d.short)
+      .replace(/,\s*/g, "--")
+      .replace(/\s+/g, "-");
     const params = new URLSearchParams({
-      query: cleanLocation,
       checkin: userConfig.startDate,
       checkout: userConfig.endDate,
-      adults: String(userConfig.travelers),
-      search_type: "search_query"
+      adults: String(userConfig.travelers)
     });
-    return `https://www.airbnb.com/s/homes?${params.toString()}`;
+    return `https://www.airbnb.com/s/${encodeURIComponent(locationStr)}/homes?${params.toString()}`;
   }
-  if (s.url && s.url.startsWith("https://")) return s.url;
-  if (s.type === "resort") {
-    return `https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(`${s.name}, ${d.short}`)}&startDate=${encodeURIComponent(userConfig.startDate)}&endDate=${encodeURIComponent(userConfig.endDate)}&adults=${userConfig.travelers}`;
-  }
-  return `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${s.name} ${d.short} ${userConfig.startDate} to ${userConfig.endDate}`)}`;
+  const bookingParams = new URLSearchParams({
+    ss: `${s.name}, ${d.short}`,
+    checkin: userConfig.startDate,
+    checkout: userConfig.endDate,
+    group_adults: String(userConfig.travelers),
+    no_rooms: String(getRoomsNeeded())
+  });
+  return `https://www.booking.com/searchresults.html?${bookingParams.toString()}`;
 }
 
 function getStayPlatformLabel(s) {
-  if (s.platformLabel) return s.platformLabel;
+  if (s.verifiedDirect) return s.type === "airbnb" ? "Airbnb Listing" : "Direct Listing";
   if (s.type === "airbnb") return "Airbnb";
-  if (s.type === "resort") return "Expedia Resorts";
-  return "Google Hotels";
+  return "Booking.com";
 }
 
 function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
@@ -920,7 +925,7 @@ const CACHE_TTL_MS = 30 * 60 * 1000;
 function readPersistentCache(key) {
   if (liveSearchCache.has(key)) return liveSearchCache.get(key);
   try {
-    const raw = localStorage.getItem("breakradar_v3_" + key);
+    const raw = localStorage.getItem("breakradar_v4_" + key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (parsed && parsed.ts && Date.now() - parsed.ts < CACHE_TTL_MS && Array.isArray(parsed.data?.destinations)) {
@@ -934,7 +939,7 @@ function readPersistentCache(key) {
 function writePersistentCache(key, data) {
   liveSearchCache.set(key, data);
   try {
-    localStorage.setItem("breakradar_v3_" + key, JSON.stringify({ ts: Date.now(), data }));
+    localStorage.setItem("breakradar_v4_" + key, JSON.stringify({ ts: Date.now(), data }));
   } catch (_) {}
 }
 
@@ -1772,8 +1777,8 @@ function renderItinerary() {
           <p class="text-sm text-slate-700 mt-1"><strong>Selected Stay:</strong> <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">${s.name} ↗</a> (${s.rating}) — ${s.highlight}</p>
           <p class="text-xs text-slate-600 mt-1.5"><strong>Airlines:</strong> ${d.airline || 'Major Carriers'} · <strong>Food &amp; Transit:</strong> ${d.foodNote} ${d.transportMode}</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-teal-700 transition">Verify ${userConfig.airport} → ${d.destAirport || d.short} Flights on Google Flights ↗</a>
-            <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-teal-600 text-white text-xs font-bold hover:bg-teal-500 transition">Open Stay on ${getStayPlatformLabel(s)} ↗</a>
+            <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-teal-700 transition">Book ${userConfig.airport} → ${d.destAirport || d.short} Flights on Kayak ↗</a>
+            <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-teal-600 text-white text-xs font-bold hover:bg-teal-500 transition">Book Stay on ${getStayPlatformLabel(s)} ↗</a>
           </div>
         </div>
 
