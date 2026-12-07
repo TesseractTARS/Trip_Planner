@@ -106,9 +106,10 @@ function sanitizeDirectUrl(rawUrl, allowedDomains, requiredPathRegex = null) {
 function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDate, travelers }) {
   if (destAirport && /^[A-Z]{3}$/.test(destAirport) && startDate && endDate) {
     return `https://www.kayak.com/flights/${airport}-${destAirport}/${startDate}/${endDate}/${travelers}adults?sort=price_a`;
-  }
+// Builds a direct, date- and passenger-prefilled Google Flights link
+function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDate, travelers }) {
   const destTarget = destAirport && /^[A-Z]{3}$/.test(destAirport) ? destAirport : short;
-  const query = `Flights from ${airport} to ${destTarget} on ${startDate} through ${endDate} for ${travelers} adult${travelers > 1 ? "s" : ""}`;
+  const query = `Round-trip flights from ${airport} to ${destTarget} (${short}) from ${startDate} to ${endDate} for ${travelers} adult${travelers > 1 ? "s" : ""}`;
   return `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`;
 }
 
@@ -124,16 +125,15 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
       u.searchParams.set("adults", String(travelers));
       return { url: u.toString(), verifiedDirect: true };
     }
-    const locationStr = (countryName && countryName.includes(",") ? countryName : city)
-      .replace(/,\s*/g, "--")
-      .replace(/\s+/g, "-");
+    const listingLabel = [stayName, neighborhood, city].filter(Boolean).join(" ");
     const params = new URLSearchParams({
+      query: listingLabel,
       checkin: startDate,
       checkout: endDate,
       adults: String(travelers)
     });
     return {
-      url: `https://www.airbnb.com/s/${encodeURIComponent(locationStr)}/homes?${params.toString()}`,
+      url: `https://www.airbnb.com/s/homes?${params.toString()}`,
       verifiedDirect: false
     };
   }
@@ -576,12 +576,9 @@ async function callGemini(apiKey, model, promptText, useGoogleSearch, timeoutMs 
 
   const bodyObj = {
     contents: [{ role: "user", parts: [{ text: promptText }] }],
-    generationConfig
+    generationConfig,
+    tools: [{ google_search: {} }]
   };
-
-  if (useGoogleSearch) {
-    bodyObj.tools = [{ google_search: {} }];
-  }
 
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
@@ -641,15 +638,12 @@ function getBatchConfigs(region) {
 
 async function runBatchDiscovery(env, payload, batchFocus, batchIdx) {
   const promptText = buildPrompt({ ...payload, batchFocus, seed: payload.seed + batchIdx * 11 });
-  const attempts = [];
-  if (payload.useSearch !== false) {
-    attempts.push({ model: PRIMARY_MODEL, search: true, timeoutMs: 25000 });
-    for (const fb of FALLBACK_MODELS) {
-      attempts.push({ model: fb, search: true, timeoutMs: 22000 });
-    }
-  }
-  attempts.push({ model: "gemini-3.5-flash-lite", search: false, timeoutMs: 18000 });
-  attempts.push({ model: PRIMARY_MODEL, search: false, timeoutMs: 18000 });
+  const attempts = [
+    { model: PRIMARY_MODEL, search: true, timeoutMs: 25000 },
+    ...FALLBACK_MODELS.map((fb) => ({ model: fb, search: true, timeoutMs: 22000 })),
+    { model: "gemini-3.5-flash-lite", search: false, timeoutMs: 18000 },
+    { model: PRIMARY_MODEL, search: false, timeoutMs: 18000 }
+  ];
 
   const errors = [];
   let sawQuota429 = false;
