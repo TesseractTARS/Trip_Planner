@@ -131,10 +131,8 @@
 
   <!-- ==================== TAB 1: OVERVIEW & CHARTS ==================== -->
   <section id="tab-overview" class="tab-panel fade-in space-y-6">
-    <!-- Dynamic KPI Cards -->
     <div id="overview-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-    <!-- Chart 1: Stacked Ground Cost vs Custom Ground Cap -->
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
         <div>
@@ -153,7 +151,6 @@
       </div>
     </div>
 
-    <!-- Chart 2: Estimated Flights from Selected Airport vs Flight Cap -->
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
       <div class="mb-4">
         <h2 class="text-lg font-bold text-slate-900" id="flight-chart-title">Estimated Round-Trip Flights vs. Your Flight Cap</h2>
@@ -164,7 +161,6 @@
       </div>
     </div>
 
-    <!-- Quick Action Banner -->
     <div class="bg-teal-900 text-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
         <h3 class="text-lg font-bold">Not sure where to fly? Let the Matchmaker pick your destination &amp; stay</h3>
@@ -1908,7 +1904,6 @@ function renderMatrix() {
 // ==================== 11. DYNAMIC DATA BOOTSTRAP & EVENT LISTENERS ====================
 async function loadTripData() {
   try {
-    // Automatically loads live daily-refreshed JSON when hosted on GitHub / Cloudflare Pages
     const res = await fetch("./data/trips.json", { cache: "no-cache" });
     if (res.ok) {
       const json = await res.json();
@@ -1919,16 +1914,13 @@ async function loadTripData() {
         return;
       }
     }
-  } catch (_) {
-    // Expected in local preview when ./data/trips.json is not yet present; fall back cleanly.
-  }
+  } catch (_) {}
   DESTINATIONS = FALLBACK_DATA.destinations;
   WYR_QUESTIONS = FALLBACK_DATA.wyrQuestions;
-  DATA_META = { lastUpdated: FALLBACK_DATA.meta.lastUpdated, source: "Built-In Starter Catalog (Add data/trips.json for Daily AI Updates)" };
+  DATA_META = { lastUpdated: FALLBACK_DATA.meta.lastUpdated, source: "Built-In Starter Catalog" };
 }
 
 function wireEvents() {
-  // Visitor customization bar
   document.getElementById("ctrl-airport").addEventListener("change", (e) => { userConfig.airport = e.target.value; rerenderAll(); });
   document.getElementById("ctrl-travelers").addEventListener("change", (e) => { userConfig.travelers = Number(e.target.value) || 2; rerenderAll(); });
   document.getElementById("ctrl-ground-cap").addEventListener("input", (e) => {
@@ -1942,7 +1934,6 @@ function wireEvents() {
     rerenderAll();
   });
 
-  // Navigation & CTA buttons
   document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
   document.querySelectorAll(".mobile-nav-btn").forEach(btn => btn.addEventListener("click", () => switchTab(btn.dataset.mtab)));
   document.getElementById("cta-start-quiz").addEventListener("click", () => switchTab("quiz"));
@@ -1950,7 +1941,6 @@ function wireEvents() {
   document.getElementById("cta-open-itin").addEventListener("click", () => switchTab("itinerary"));
   document.getElementById("summary-jump-quiz").addEventListener("click", () => switchTab("quiz"));
 
-  // Region & Gallery filters
   document.querySelectorAll("#region-filter-bar .pill-btn").forEach(btn => btn.addEventListener("click", () => {
     state.regionFilter = btn.dataset.region;
     document.querySelectorAll("#region-filter-bar .pill-btn").forEach(b => b.classList.remove("active"));
@@ -1973,7 +1963,6 @@ function wireEvents() {
     renderGallery();
   });
 
-  // Quiz & Compare controls
   document.getElementById("quiz-restart-btn").addEventListener("click", () => { state.quizStep = 0; state.quizAnswers = []; renderQuiz(); });
   document.getElementById("btn-load-quiz-matches").addEventListener("click", () => {
     if (state.lastQuizRanked.length > 0) { state.compareIds = state.lastQuizRanked.slice(0, 3).map(x => x.id); renderSummary(); }
@@ -1984,7 +1973,6 @@ function wireEvents() {
     renderSummary();
   });
 
-  // Itinerary & BYO controls
   document.getElementById("itin-dest-select").addEventListener("change", (e) => { state.selectedDestId = e.target.value; state.selectedStayIdx = 0; populateStayDropdown(); renderItinerary(); });
   document.getElementById("itin-stay-select").addEventListener("change", (e) => { state.selectedStayIdx = Number(e.target.value) || 0; renderItinerary(); });
   document.querySelectorAll(".pace-btn").forEach(btn => btn.addEventListener("click", () => { state.itinPace = btn.dataset.pace; renderItinerary(); }));
