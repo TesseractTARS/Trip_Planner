@@ -1,0 +1,1067 @@
+{
+"meta": {
+"lastUpdated": "2026-12-07",
+"airports": ["ORD", "DFW", "JFK", "LAX", "ATL", "MIA", "DEN", "SEA"],
+"maxDestinations": 35
+},
+"destinations": [
+{
+"id": "pv",
+"name": "Puerto Vallarta, Mexico",
+"short": "Puerto Vallarta",
+"region": "Americas",
+"nights": 7,
+"temp": "80°F sunny",
+"lastUpdated": "2026-12-07",
+"nonstopFrom": ["ORD", "DFW", "LAX", "DEN", "SEA", "ATL"],
+"noPassport": false,
+"flightsPerPerson": {
+"ORD": 410,
+"DFW": 385,
+"JFK": 460,
+"LAX": 315,
+"ATL": 405,
+"MIA": 430,
+"DEN": 365,
+"SEA": 375
+},
+"img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
+"foodCost": 420,
+"transportCost": 80,
+"transportMode": "Walk over PVR bridge for Uber ($10) + $0.60 local bus + walkable Zona Romántica",
+"foodNote": "Street tacos, happy-hour beach clubs & Zona Romántica dining keep daily spend low.",
+"summary": "Warm Pacific beaches framed by jungle-covered Sierra Madre mountains, walkable cobblestone streets, and legendary sunset dining in Zona Romántica.",
+"coords": [20.612, -105.235],
+"tags": {
+"warmWater": true,
+"mountain": true,
+"europe": false,
+"cheap": true,
+"privacy": true,
+"easyTransit": true,
+"foodie": true,
+"nightlife": true,
+"city": false,
+"noPassport": false,
+"winter": false
+},
+"transitIntel": {
+"score": 9.0,
+"label": "9.0/10 · Walkable + Bridge Uber / $0.60 Bus",
+"risk": "low",
+"airportToStay": "PVR → Zona Romántica: Uber over pedestrian bridge ($8–$14) or $0.60 Hwy 200 bus.",
+"frequency": "City buses every 5–10 min (5 AM–11 PM); Uber 24/7.",
+"localMoving": "Zona Romántica & Malecón are walkable; $3–$6 Ubers; water taxis from Los Muertos Pier.",
+"missWarning": "Skip the airport timeshare corridor and cross the 3-minute pedestrian bridge for Uber."
+},
+"doorToDoor": {
+"arrivalSteps": [
+"Exit PVR arrivals (skip the timeshare corridor) and cross the pedestrian bridge over Hwy 200 (3 min).",
+"Request Uber ($8–$14, 20 min) directly to your Zona Romántica hotel or rental."
+],
+"groceries": "OXXO & local frutarias within a 3–5 min walk; La Comer & Ley supermarkets are a $4 Uber.",
+"diningAccess": "Zona Romántica & Malecón offer 100+ taco stands and oceanfront restaurants within a 2–8 min walk.",
+"quickHops": [
+{ "to": "PVR Airport ↔ Zona Romántica", "mode": "Uber (over bridge)", "time": "20 min", "cost2": "$12 OW" },
+{ "to": "Los Muertos → Yelapa", "mode": "Water taxi panga", "time": "45 min", "cost2": "$40 RT" },
+{ "to": "Sayulita Surf Town", "mode": "Compostela bus", "time": "1 hr", "cost2": "$10 RT" },
+{ "to": "La Comer Grocery", "mode": "Uber / $0.60 bus", "time": "10 min", "cost2": "$8 RT" }
+],
+"dayLegs": {
+"arrive": { "route": "Cross PVR bridge → Uber ($12) to Zona Romántica", "cost": 12 },
+"depart": { "route": "Uber directly to PVR departures curb", "cost": 12 },
+"walk": { "route": "100% walkable Zona Romántica, Los Muertos & Malecón", "cost": 0 },
+"metro": { "route": "Short Uber ($4–$6) or $0.60 city bus", "cost": 10 },
+"daytrip": { "route": "Water taxi from Los Muertos Pier or Sayulita bus", "cost": 34 }
+}
+},
+"attractions": [
+{ "kw": "yelapa|snork|los arcos|catamaran|boat", "label": "Los Arcos / Yelapa Boat & Snorkel (~$40/pp)", "cost": 80 },
+{ "kw": "botanical", "label": "Vallarta Botanical Gardens Entry (~$17/pp)", "cost": 34 },
+{ "kw": "zip|canopy", "label": "Sierra Madre Canopy Adventure (~$65/pp)", "cost": 130 }
+],
+"stays": [
+{
+"type": "hotel",
+"name": "Hotel Tropicana (Beachfront Zona Romántica)",
+"rating": "4.2★ (4,362)",
+"cost": 595,
+"priceType": "Est. 7-night total w/ tax",
+"highlight": "Direct Playa Los Muertos beachfront, free beach cabanas & pool",
+"url": "https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta",
+"img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "airbnb",
+"name": "Romantic Zone Studio (Rooftop Pool & Jacuzzi)",
+"rating": "5.0★ (Superhost)",
+"cost": 992,
+"priceType": "Est. 7-night total (all fees incl.)",
+"highlight": "Rooftop jacuzzi 2 blocks from Los Muertos Beach in walkable Zona Romántica",
+"url": "https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes",
+"img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "resort",
+"name": "Plaza Pelicanos Club — All-Inclusive",
+"rating": "4.1★ (6,050)",
+"cost": 1473,
+"priceType": "Est. 7-night All-Inclusive total",
+"highlight": "All meals, drinks, pools & beach club included under $1,500",
+"url": "https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta",
+"img": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80"
+}
+],
+"itineraries": {
+"relaxing": [
+["Arrive PVR → Zona Romántica", "Cross bridge for Uber; check in and grab street tacos.", "Sunset stroll on Playa Los Muertos Pier."],
+["Beach Club & Pool Day", "Lazy morning under palm umbrellas on Los Muertos.", "Malecón boardwalk sunset walk."],
+["Vallarta Botanical Gardens", "Scenic ride south to jungle orchid trails & river swimming hole.", "Quiet sunset cocktails."],
+["Water Taxi to Las Ánimas", "Easy boat from Los Muertos Pier to calm Las Ánimas beach.", "Slow Olas Altas evening."],
+["Sayulita Chill Day", "Local bus to laid-back surf town Sayulita for fish tacos.", "Mezcal nightcap in Zona Romántica."],
+["Conchas Chinas Tidepools", "Short Uber to tranquil turquoise coves.", "Farewell beachfront sunset dinner."],
+["Departure", "Chilaquiles breakfast; Uber to PVR.", "Fly home."]
+],
+"mixed": [
+["Arrive PVR → Check-In", "Quick Uber straight to Zona Romántica.", "Waterfront seafood dinner."],
+["Malecón & Old Town", "Church of Guadalupe, Isla Cuale market & taco crawl.", "Mirador de la Cruz sunset."],
+["Los Arcos + Yelapa Boat Day", "Catamaran snorkeling at Los Arcos & boat-only Yelapa waterfall.", "Relaxed evening tacos."],
+["Zona Romántica Beach & Pool", "Beach club swim & rooftop jacuzzi afternoon.", "Zona Romántica bar hop."],
+["Sayulita Surf Day", "Morning bus to Sayulita for surfing & beach bars.", "Return for sunset pier walk."],
+["Colomitos Cove Hike", "45-min coastal jungle hike from Boca de Tomatlán to Colomitos.", "Water taxi back + farewell dinner."],
+["Departure", "Morning beach walk; Uber to PVR.", "Fly home."]
+],
+"attractions": [
+["Arrive PVR → Malecón", "Boardwalk sculptures & evening pier fireworks.", "Taco crawl."],
+["Whale Watching + Los Arcos", "Morning Banderas Bay boat + Los Arcos snorkel.", "Mirador de la Cruz climb."],
+["Yelapa & Majahuitas", "Full-day boat to Majahuitas cove + Yelapa Waterfall hike.", "Zona Romántica nightlife."],
+["Sierra Madre Canopy Zip-Line", "Mountain canopy zip-line & suspension bridge adventure.", "Mariscos & micheladas."],
+["Sayulita + San Pancho", "Explore both Riviera Nayarit surf towns in one day.", "Late-night churros."],
+["5-Beach Coastal Trek", "Hike from Boca de Tomatlán across 5 hidden coves.", "Water taxi back + farewell feast."],
+["Departure", "Final swim; Uber to PVR.", "Fly home."]
+]
+}
+},
+{
+"id": "cdmx",
+"name": "Mexico City, Mexico",
+"short": "Mexico City",
+"region": "Americas",
+"nights": 7,
+"temp": "75°F sunny",
+"lastUpdated": "2026-12-07",
+"nonstopFrom": ["ORD", "DFW", "JFK", "LAX", "ATL", "MIA", "DEN"],
+"noPassport": false,
+"flightsPerPerson": {
+"ORD": 360,
+"DFW": 325,
+"JFK": 390,
+"LAX": 310,
+"ATL": 350,
+"MIA": 330,
+"DEN": 345,
+"SEA": 410
+},
+"img": "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80",
+"foodCost": 350,
+"transportCost": 90,
+"transportMode": "24/7 Airport Uber + $0.30 Metro & walkable Condesa/Roma Norte",
+"foodNote": "World-class tacos, bakeries & sit-down dining at ~50% US city prices.",
+"summary": "Tree-lined boulevards, world-class tacos, ancient pyramids, and buzzing rooftop cafes in one of the planet's greatest food capitals.",
+"coords": [19.4326, -99.1332],
+"tags": {
+"warmWater": false,
+"mountain": false,
+"europe": false,
+"cheap": true,
+"privacy": true,
+"easyTransit": true,
+"foodie": true,
+"nightlife": true,
+"city": true,
+"noPassport": false,
+"winter": false
+},
+"transitIntel": {
+"score": 9.5,
+"label": "9.5/10 · 24/7 Uber + Ultra-Cheap Metro",
+"risk": "low",
+"airportToStay": "MEX → Roma/Condesa: Uber/DiDi $10–$18 (25–45 min).",
+"frequency": "Uber/DiDi 24/7 at T1/T2; Metro runs 5 AM–midnight.",
+"localMoving": "Walkable Roma/Condesa + $3–$7 Ubers + $0.30 Metro.",
+"missWarning": "Very low risk—allow 60+ min during 5–8 PM weekday rush hour."
+},
+"doorToDoor": {
+"arrivalSteps": [
+"Exit MEX T1/T2 arrivals and ignore taxi touts.",
+"Request Uber or DiDi right to your terminal gate ($10–$18, 25–45 min) to Condesa/Roma Norte."
+],
+"groceries": "Walmart Express, La Comer & Mercado Medellín are a 5-min flat walk.",
+"diningAccess": "Hundreds of taquerías, bakeries & restaurants within 2–10 min on foot.",
+"quickHops": [
+{ "to": "MEX Airport ↔ Condesa", "mode": "Uber / DiDi (24/7)", "time": "30 min", "cost2": "$14 OW" },
+{ "to": "Centro Histórico", "mode": "Metro / Uber", "time": "20 min", "cost2": "$1–$10 RT" },
+{ "to": "Coyoacán / Frida Kahlo", "mode": "Uber", "time": "25 min", "cost2": "$14 RT" },
+{ "to": "Xochimilco Canals", "mode": "Uber", "time": "40 min", "cost2": "$24 RT" }
+],
+"dayLegs": {
+"arrive": { "route": "Uber/DiDi from MEX to Condesa/Roma", "cost": 16 },
+"depart": { "route": "Uber/DiDi back to MEX Airport", "cost": 16 },
+"walk": { "route": "Walkable Condesa, Roma Norte & Parque México", "cost": 6 },
+"metro": { "route": "CDMX Metro ($0.30) or short Uber across barrios", "cost": 12 },
+"daytrip": { "route": "Uber or shuttle to Teotihuacán / Xochimilco", "cost": 26 }
+}
+},
+"attractions": [
+{ "kw": "frida|coyoac", "label": "Frida Kahlo Casa Azul Entry (~$18/pp)", "cost": 36 },
+{ "kw": "teotihuac", "label": "Teotihuacán Pyramids Entry (~$6/pp)", "cost": 12 },
+{ "kw": "chapultepec|castle|anthropology", "label": "Chapultepec Castle / Anthropology Museum (~$6/pp)", "cost": 12 },
+{ "kw": "xochimilco|trajinera", "label": "Xochimilco Trajinera Boat Share", "cost": 45 },
+{ "kw": "lucha", "label": "Arena México Lucha Libre Tickets (~$18/pp)", "cost": 36 }
+],
+"stays": [
+{
+"type": "hotel",
+"name": "Condesa Suites Hotel (Kitchenettes)",
+"rating": "4.4★ (298)",
+"cost": 345,
+"priceType": "Est. 7-night total w/ tax",
+"highlight": "Walkable Colonia Condesa suites with kitchenettes",
+"url": "https://www.google.com/travel/hotels?q=Condesa+Suites+Hotel+Mexico+City",
+"img": "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "hotel",
+"name": "Hotel Geneve Mexico City (Historic 5★)",
+"rating": "4.5★ (8,023)",
+"cost": 600,
+"priceType": "Est. 7-night total w/ tax",
+"highlight": "Refined 1907 landmark hotel 4 blocks from Roma Norte",
+"url": "https://www.google.com/travel/hotels?q=Hotel+Geneve+Mexico+City",
+"img": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "airbnb",
+"name": "Sunny Roma Norte Balcony Loft",
+"rating": "4.92★ (190)",
+"cost": 720,
+"priceType": "Est. 7-night total (all fees incl.)",
+"highlight": "Tree-lined street steps from cafes & Parque México",
+"url": "https://www.airbnb.com/s/Roma-Norte--Mexico-City/homes",
+"img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+}
+],
+"itineraries": {
+"relaxing": [
+["Arrive MEX → Condesa", "Quick Uber in; stroll tree-lined Parque México.", "Tacos al pastor & mezcal in Roma Norte."],
+["Chapultepec Park & Castle", "Chapultepec Castle views; afternoon coffee on Av. Ámsterdam.", "Neighborhood cantina dinner."],
+["Coyoacán & Churros", "Uber to cobbled Coyoacán plazas & artisan market.", "Quiet Roma wine bar."],
+["Roma Norte Galleries", "Slow brunch, indie bookstores & boutique browsing.", "Sunset drinks overlooking Reforma."],
+["Xochimilco Canals", "Afternoon trajinera boat float through historic canals.", "Casual Condesa dinner."],
+["Polanco Parks & Museums", "Parque Lincoln & free Museo Soumaya.", "Farewell Mexican tasting dinner."],
+["Departure", "Chilaquiles & café de olla; Uber to MEX.", "Fly home."]
+],
+"mixed": [
+["Arrive → Condesa", "Golden-hour walk through Parque España & Roma Norte.", "Taco & mezcal crawl."],
+["Teotihuacán Pyramids", "Morning trip to the Sun & Moon Pyramids.", "Afternoon rest & cantina dinner."],
+["Centro Histórico", "Zócalo, Templo Mayor & Palacio de Bellas Artes.", "Lucha Libre wrestling night!"],
+["Coyoacán + Frida Kahlo", "Pre-booked Casa Azul + Coyoacán market tostadas.", "Roma Norte cocktail bars."],
+["Anthropology Museum", "Museum of Anthropology & Chapultepec Castle.", "Polanco dinner."],
+["Xochimilco + San Ángel", "San Ángel art market + Xochimilco boats.", "Farewell feast."],
+["Departure", "Coffee walk in Condesa; Uber to MEX.", "Fly home."]
+],
+"attractions": [
+["Arrive → Historic Core", "Zócalo, Cathedral, Bellas Artes & Alameda Central.", "Street food tour."],
+["Teotihuacán Sunrise", "Dawn visit to the pyramids + archaeological zone.", "Evening Lucha Libre."],
+["Chapultepec Marathon", "Anthropology Museum, Castle & Modern Art.", "Roma Norte nightlife."],
+["Coyoacán + Xochimilco", "Frida Kahlo Museum + floating gardens.", "Late tacos."],
+["Puebla & Cholula Day Trip", "Great Pyramid of Cholula & colonial Puebla.", "Return to CDMX."],
+["Soumaya + San Ángel", "Modern art museums + cobbled San Ángel plazas.", "Farewell tasting dinner."],
+["Departure", "Final bakery stop; Uber to MEX.", "Fly home."]
+]
+}
+},
+{
+"id": "atitlan",
+"name": "Lake Atitlán, Guatemala",
+"short": "Lake Atitlán",
+"region": "Americas",
+"nights": 7,
+"temp": "74°F sunny",
+"lastUpdated": "2026-12-07",
+"nonstopFrom": ["DFW", "MIA", "LAX", "ATL"],
+"noPassport": false,
+"flightsPerPerson": {
+"ORD": 465,
+"DFW": 450,
+"JFK": 470,
+"LAX": 415,
+"ATL": 430,
+"MIA": 355,
+"DEN": 480,
+"SEA": 510
+},
+"img": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80",
+"foodCost": 280,
+"transportCost": 180,
+"transportMode": "Pre-booked GUA tourist shuttle (~$150 RT for 2) + public lancha boats",
+"foodNote": "Very affordable lakeside comedor meals, coffee roasters & fresh market fruit.",
+"summary": "A jaw-dropping highland crater lake ringed by three towering volcanoes and Mayan villages connected only by water taxi.",
+"coords": [14.7418, -91.1568],
+"tags": {
+"warmWater": false,
+"mountain": true,
+"europe": false,
+"cheap": true,
+"privacy": true,
+"easyTransit": false,
+"foodie": true,
+"nightlife": false,
+"city": false,
+"noPassport": false,
+"winter": false
+},
+"transitIntel": {
+"score": 6.5,
+"label": "6.5/10 · Pre-Book Shuttle + Boat Cutoff",
+"risk": "high",
+"airportToStay": "GUA → Panajachel: Shared tourist shuttle $32–$40/pp OW (3.5–4.5 hrs).",
+"frequency": "Shuttles depart GUA 5 AM–4 PM (reserve ahead); public lanchas stop ~7:30 PM.",
+"localMoving": "Public lancha water taxis between villages (~$2–$4 cash) + $1.50 tuk-tuks.",
+"missWarning": "Last shared shuttles leave GUA around 4 PM & last lake boats stop ~7:30 PM."
+},
+"doorToDoor": {
+"arrivalSteps": [
+"Exit GUA Arrivals → board pre-booked tourist shuttle to Panajachel ($32–$40/pp, 3.5–4.5 hrs).",
+"Shuttle drops at Calle Santander → 5-min walk or $1.50 tuk-tuk to your cabin or dock."
+],
+"groceries": "Despensa Familiar supermarket & Municipal Market are a 7-min walk in Panajachel.",
+"diningAccess": "Calle Santander & lakeside comedors are 3–7 min on foot; return from other villages before 7:30 PM.",
+"quickHops": [
+{ "to": "GUA Airport ↔ Panajachel", "mode": "Pre-booked shuttle", "time": "4 hrs", "cost2": "$75 OW" },
+{ "to": "San Juan / San Marcos", "mode": "Public lancha boat", "time": "20–30 min", "cost2": "$12 RT" },
+{ "to": "Despensa Familiar Grocery", "mode": "Walk", "time": "7 min", "cost2": "$0" },
+{ "to": "Antigua Colonial Day Trip", "mode": "Tourist shuttle", "time": "2.5 hrs", "cost2": "$45 RT" }
+],
+"dayLegs": {
+"arrive": { "route": "Pre-booked GUA airport shuttle to Panajachel", "cost": 80 },
+"depart": { "route": "Pre-booked shuttle from Panajachel back to GUA", "cost": 76 },
+"walk": { "route": "Walkable lakeside village & Calle Santander", "cost": 4 },
+"boat": { "route": "Public lancha water taxi across Lake Atitlán", "cost": 14 },
+"daytrip": { "route": "Round-trip tourist shuttle to Antigua / Chichi / Indian Nose", "cost": 44 }
+}
+},
+"attractions": [
+{ "kw": "indian nose|sunrise", "label": "Indian Nose Guided Sunrise Hike (~$22/pp)", "cost": 44 },
+{ "kw": "nature reserve|zip", "label": "Atitlán Nature Reserve + Bridges (~$16/pp)", "cost": 32 },
+{ "kw": "kayak|tzankujil", "label": "Tandem Kayak Rental + Cerro Tzankujil", "cost": 26 },
+{ "kw": "coffee|cacao|weaving|san juan", "label": "San Juan Weaving/Cacao + Mirador", "cost": 18 }
+],
+"stays": [
+{
+"type": "airbnb",
+"name": "Níspero II Private Studio in Cabin (Panajachel)",
+"rating": "4.95★ (217)",
+"cost": 408,
+"priceType": "Est. 7-night total (all fees incl.)",
+"highlight": "Walkable Panajachel cabin, private balcony & garden",
+"url": "https://www.airbnb.com/s/Panajachel--Guatemala/homes",
+"img": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "airbnb",
+"name": "Casa Jazmin Lakefront Eco-House (Santa Cruz)",
+"rating": "4.93★ (80)",
+"cost": 824,
+"priceType": "Est. 7-night total (all fees incl.)",
+"highlight": "Direct lakefront, volcano views, private garden & fire pit",
+"url": "https://www.airbnb.com/s/Santa-Cruz-La-Laguna--Guatemala/homes",
+"img": "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "hotel",
+"name": "Reserva Natural Atitlán Eco-Lodging",
+"rating": "4.6★ (2,301)",
+"cost": 1090,
+"priceType": "Est. 7-night total w/ tax",
+"highlight": "Private beach, suspension bridges, waterfalls & volcano views",
+"url": "https://www.google.com/travel/hotels?q=Reserva+Natural+Atitlan",
+"img": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+}
+],
+"itineraries": {
+"relaxing": [
+["Arrive GUA → Panajachel", "Pre-booked tourist shuttle to Panajachel; stock up on fruit & coffee.", "Sunset views over Volcán San Pedro."],
+["Slow Lakeside Morning", "Sleep in with Guatemalan coffee; stroll Calle Santander stalls.", "Relaxed lakeside comedor dinner."],
+["San Marcos Dock & Hammocks", "Short lancha to San Marcos; lounge on Cerro Tzankujil wooden platform.", "Acoustic cafe & sunset boat back."],
+["Santa Cruz Panoramic Deck", "Boat to Santa Cruz la Laguna; read on a cliffside terrace.", "Quiet evening dinner at your cabin."],
+["Lakeside Massage & Roastery", "Book a lakeside massage & visit a neighborhood roaster.", "Golden-hour waterfront walk."],
+["San Juan Textile Village", "Easy boat to colorful San Juan; sample handmade chocolate & weaving.", "Farewell sunset dinner."],
+["Departure to GUA", "Final lakeside breakfast & midday tourist shuttle.", "Fly home."]
+],
+"mixed": [
+["Arrive GUA → Lake Atitlán", "Shared shuttle to Panajachel; stretch legs on Calle Santander.", "Casual street tacos & local beer."],
+["San Juan & San Pedro Hop", "Morning lancha to San Juan murals, weaving & Mirador overlook.", "Lunch in San Pedro; sunset return boat."],
+["Kayaking & Swimming", "Rent a tandem kayak along the calm morning shoreline.", "Relaxed afternoon reading & sunset drinks."],
+["Chichicastenango Market", "Half-day shuttle to Guatemala's vibrant highland market.", "Back to Panajachel for lakeside dinner."],
+["Indian Nose Sunrise + Nap", "Early guided hike for panoramic volcano sunrise; afternoon nap.", "Celebration lakeside dinner."],
+["Santa Cruz Ridge Trail", "Scenic lakeside footpath from Santa Cruz to Jaibalito.", "Cliffside lunch; sunset lancha back."],
+["Departure to GUA", "Slow breakfast; midday shuttle to GUA.", "Fly home."]
+],
+"attractions": [
+["Arrive GUA → Panajachel", "Transfer straight to Lake Atitlán; sunset orientation walk.", "Calle Santander food crawl."],
+["Indian Nose Sunrise + San Juan", "Dawn sunrise hike over the lake + San Juan coffee & cacao tours.", "Climb Mirador Kaqasiiwaan."],
+["Full 4-Village Boat Loop", "Lancha circuit hitting Santa Cruz, Jaibalito, San Marcos & San Pedro.", "Live music in San Pedro."],
+["Volcán San Pedro Climb", "Guided 5-hour climb through cloud forest to volcano summit.", "Recovery feast back at cabin."],
+["Antigua Day Excursion", "Shuttle to UNESCO colonial Antigua: Santa Catalina Arch & ruins.", "Courtyard dinner before return."],
+["Atitlán Nature Reserve", "Suspension bridges, zip-lining, butterfly sanctuary & waterfalls.", "Final lakeside sunset dinner."],
+["Departure", "Morning market souvenirs; shuttle to GUA.", "Fly home."]
+]
+}
+},
+{
+"id": "medellin",
+"name": "Medellín & Guatapé, Colombia",
+"short": "Medellín",
+"region": "Americas",
+"nights": 7,
+"temp": "75°F spring",
+"lastUpdated": "2026-12-07",
+"nonstopFrom": ["MIA", "JFK", "ATL"],
+"noPassport": false,
+"flightsPerPerson": {
+"ORD": 415,
+"DFW": 385,
+"JFK": 380,
+"LAX": 445,
+"ATL": 365,
+"MIA": 280,
+"DEN": 440,
+"SEA": 485
+},
+"img": "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=900&q=80",
+"foodCost": 340,
+"transportCost": 140,
+"transportMode": "24/7 Official MDE Airport Taxi ($42) + Medellín Metro/Metrocable & cheap Ubers",
+"foodNote": "Some of the lowest gourmet dining & specialty cafe prices in the Americas.",
+"summary": "Eternal 75°F spring weather nestled in a lush Andean valley with leafy cafes, cable-car views, and colorful Guatapé day trips.",
+"coords": [6.2447, -75.5748],
+"tags": {
+"warmWater": false,
+"mountain": true,
+"europe": false,
+"cheap": true,
+"privacy": true,
+"easyTransit": true,
+"foodie": true,
+"nightlife": true,
+"city": true,
+"noPassport": false,
+"winter": false
+},
+"transitIntel": {
+"score": 8.5,
+"label": "8.5/10 · 24/7 Fixed Airport Taxi + Metro",
+"risk": "low",
+"airportToStay": "MDE → El Poblado: Official white taxi ~$42 flat (45–60 min, 24/7).",
+"frequency": "Official taxis 24/7; Medellín Metro & cable cars 4:30 AM–11 PM.",
+"localMoving": "Uber/DiDi ($2–$6 in town) + clean Metro (~$1.10/ride).",
+"missWarning": "Low risk—use the official white airport taxi line at MDE arrivals."
+},
+"doorToDoor": {
+"arrivalSteps": [
+"Exit MDE arrivals → walk to the official white airport taxi rank (~$42 flat, 45–60 min through Túnel de Oriente) straight to El Poblado."
+],
+"groceries": "Carulla, Éxito & D1 supermarkets are a 5–8 min walk in El Poblado & Laureles.",
+"diningAccess": "Provenza & Manila restaurant strips are walkable; take $3 Ubers uphill at night.",
+"quickHops": [
+{ "to": "MDE Airport ↔ El Poblado", "mode": "Official white taxi (24/7)", "time": "50 min", "cost2": "$42 OW" },
+{ "to": "Comuna 13 / Metrocable", "mode": "Metro + Cable Car", "time": "25 min", "cost2": "$10 RT" },
+{ "to": "Guatapé & El Peñol Rock", "mode": "Guided bus / Terminal Norte", "time": "2 hrs", "cost2": "$32 RT" },
+{ "to": "Carulla Grocery", "mode": "Walk", "time": "6 min", "cost2": "$0" }
+],
+"dayLegs": {
+"arrive": { "route": "Official white MDE airport taxi ($42 flat)", "cost": 42 },
+"depart": { "route": "Official taxi or Uber ($40) back to MDE", "cost": 42 },
+"walk": { "route": "Walkable El Poblado/Provenza + short evening Uber", "cost": 8 },
+"metro": { "route": "Medellín Metro & Metrocable ($1.10/pp)", "cost": 10 },
+"daytrip": { "route": "Bus/tour transport to Guatapé or Coffee Farm", "cost": 28 }
+}
+},
+"attractions": [
+{ "kw": "guatap|peñol", "label": "Piedra del Peñol Climb + Boat (~$15/pp)", "cost": 30 },
+{ "kw": "comuna 13", "label": "Comuna 13 Local Guided Graffiti Tour (~$15/pp)", "cost": 30 },
+{ "kw": "coffee|finca", "label": "Andes Coffee Farm Tour (~$30/pp)", "cost": 60 },
+{ "kw": "botero|antioquia|museum", "label": "Museum of Antioquia (~$6/pp) + Plaza Botero", "cost": 12 }
+],
+"stays": [
+{
+"type": "hotel",
+"name": "The Somos Central Hotel Poblado",
+"rating": "4.7★ (882)",
+"cost": 520,
+"priceType": "Est. 7-night total w/ tax",
+"highlight": "Free breakfast, stylish Poblado rooms next to Carulla market",
+"url": "https://www.google.com/travel/hotels?q=The+Somos+Central+Hotel+Medellin",
+"img": "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "airbnb",
+"name": "Luxury Parque Poblado Balcony Apt (Manila)",
+"rating": "5.0★ (71)",
+"cost": 681,
+"priceType": "Est. 7-night total (all fees incl.)",
+"highlight": "Walkable Manila/El Poblado, king bed & private balcony",
+"url": "https://www.airbnb.com/s/El-Poblado--Medellin/homes",
+"img": "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80"
+}
+],
+"itineraries": {
+"relaxing": [
+["Arrive MDE → El Poblado", "Airport taxi to Manila/El Poblado; grab fresh fruit & coffee.", "Colombian dinner on Manila's leafy strip."],
+["Specialty Coffee & Botanicals", "Morning coffee tasting in Provenza; stroll Jardín Botánico.", "Sunset rooftop drinks in El Poblado."],
+["Parque Arví Cable Car", "Ride the Metrocable over the valley to misty pine forests.", "Picnic lunch & slow balcony afternoon."],
+["Laureles Cafe Crawl", "Short Uber to flat, tree-lined Laureles; café-hop Primer Parque.", "Salsa music & relaxed dinner."],
+["Guatapé Lake Cruise", "Relaxed day trip to colorful Guatapé with reservoir boat ride.", "Empanadas & early rest."],
+["Spa & Provenza Stroll", "Couples massage + boutique browsing in Provenza.", "Farewell 3-course dinner."],
+["Departure", "Tropical fruit breakfast; taxi to MDE.", "Fly home."]
+],
+"mixed": [
+["Arrive MDE → Manila", "Check in; evening stroll & dinner in Provenza.", "Rooftop lounge."],
+["Comuna 13 + Metrocable", "Guided street-art & outdoor escalator tour + cable car.", "Arepas in Laureles."],
+["Guatapé & El Peñol Rock", "Climb 740 steps of El Peñol for 360° lake views + Guatapé.", "Return for dinner."],
+["Hillside Coffee Farm", "Half-day tour of a family coffee finca outside the city.", "Afternoon rest & nice dinner."],
+["Downtown & Botero Plaza", "Metro to Plaza Botero, Museum of Antioquia & Botanical Garden.", "Salsa class in El Poblado."],
+["Envigado & Parque Arví", "Cable car to Parque Arví + traditional bandeja paisa.", "Farewell sunset drinks."],
+["Departure", "Morning coffee; taxi to MDE.", "Fly home."]
+],
+"attractions": [
+["Arrive MDE → Provenza", "Explore Provenza's restaurants & nightlife.", "Rooftop bars."],
+["Comuna 13 + Cable Cars", "Full street-art tour, Line J cable car & Pueblito Paisa sunset.", "Bandeja paisa feast."],
+["Guatapé + El Peñol + Boat", "Climb La Piedra, tour town & boat across reservoir.", "Late tacos."],
+["Valley Paragliding + Museums", "Tandem paragliding in San Félix + Explora Park.", "Laureles dinner."],
+["Coffee Finca + Horseback", "Full-day organic coffee estate & mountain trail ride.", "Salsa club night."],
+["Santa Fe de Antioquia", "Colonial cobblestone day trip + historic suspension bridge.", "Farewell fine dining."],
+["Departure", "Coffee bean run; taxi to MDE.", "Fly home."]
+]
+}
+},
+{
+"id": "sanjuan",
+"name": "San Juan, Puerto Rico (No Passport)",
+"short": "San Juan",
+"region": "Caribbean",
+"nights": 7,
+"temp": "82°F sunny",
+"lastUpdated": "2026-12-07",
+"nonstopFrom": ["ORD", "DFW", "JFK", "ATL", "MIA"],
+"noPassport": true,
+"flightsPerPerson": {
+"ORD": 340,
+"DFW": 365,
+"JFK": 280,
+"LAX": 470,
+"ATL": 295,
+"MIA": 220,
+"DEN": 410,
+"SEA": 495
+},
+"img": "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80",
+"foodCost": 480,
+"transportCost": 130,
+"transportMode": "24/7 Uber ($6–$22) + walkable Old San Juan + guided El Yunque shuttle",
+"foodNote": "U.S.-level prices; SuperMax breakfasts & beachfront kioskos keep spend low.",
+"summary": "Zero-passport Caribbean ease—pastel 500-year-old cobblestone forts, warm beaches, El Yunque rainforest, and 24/7 Uber.",
+"coords": [18.4663, -66.1057],
+"tags": {
+"warmWater": true,
+"mountain": false,
+"europe": false,
+"cheap": false,
+"privacy": true,
+"easyTransit": true,
+"foodie": true,
+"nightlife": true,
+"city": true,
+"noPassport": true,
+"winter": false
+},
+"transitIntel": {
+"score": 9.5,
+"label": "9.5/10 · 24/7 Uber + Walkable Old San Juan",
+"risk": "low",
+"airportToStay": "SJU → Condado/Old San Juan: Uber 24/7 ($15–$25, 18 min).",
+"frequency": "Uber 24/7 with fast pickups across San Juan.",
+"localMoving": "Old San Juan is 100% walkable; $6–$12 Ubers everywhere.",
+"missWarning": "Very low risk—match license plates in the Uber app."
+},
+"doorToDoor": {
+"arrivalSteps": [
+"Exit SJU Ground Transportation → open Uber app ($15–$25, 18 min) straight to your door."
+],
+"groceries": "SuperMax (Old San Juan & Condado) is a 5-min walk.",
+"diningAccess": "Old San Juan, Condado & La Placita dining all walkable or a $7 Uber.",
+"quickHops": [
+{ "to": "SJU Airport ↔ Old San Juan", "mode": "Uber (24/7)", "time": "18 min", "cost2": "$22 OW" },
+{ "to": "Condado ↔ Old San Juan", "mode": "Uber", "time": "10 min", "cost2": "$14 RT" },
+{ "to": "SuperMax Grocery", "mode": "Walk", "time": "5 min", "cost2": "$0" },
+{ "to": "El Yunque Rainforest", "mode": "Guided shuttle", "time": "50 min", "cost2": "$45 RT" }
+],
+"dayLegs": {
+"arrive": { "route": "Uber from SJU Airport to Old San Juan/Condado", "cost": 22 },
+"depart": { "route": "Uber back to SJU Airport", "cost": 22 },
+"walk": { "route": "100% walkable Old San Juan forts & Condado", "cost": 0 },
+"metro": { "route": "Short Uber hops ($7–$10) to Santurce / Piñones", "cost": 16 },
+"daytrip": { "route": "Guided shuttle pickup to El Yunque or Bio Bay", "cost": 45 }
+}
+},
+"attractions": [
+{ "kw": "morro|cristobal|fort", "label": "El Morro & San Cristóbal NPS Pass ($10/pp)", "cost": 20 },
+{ "kw": "yunque", "label": "El Yunque National Forest ($8/pp)", "cost": 16 },
+{ "kw": "bio bay|kayak|fajardo", "label": "Fajardo Bio Bay Kayak (~$60/pp)", "cost": 120 },
+{ "kw": "bacardi|rum", "label": "Casa Bacardí Tour (~$35/pp)", "cost": 70 },
+{ "kw": "culebra|catamaran", "label": "Culebra / Icacos Catamaran (~$95/pp)", "cost": 190 }
+],
+"stays": [
+{
+"type": "hotel",
+"name": "Casa Del Caribe Inn (Condado)",
+"rating": "4.0★ (320)",
+"cost": 740,
+"priceType": "Est. 7-night total w/ tax",
+"highlight": "2-min walk to Condado Beach & short Uber to Old San Juan",
+"url": "https://www.google.com/travel/hotels?q=Casa+Del+Caribe+Inn+San+Juan",
+"img": "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "hotel",
+"name": "The Looking Glass Hotel (Miramar/Santurce)",
+"rating": "4.8★ (224)",
+"cost": 1205,
+"priceType": "Est. 7-night total w/ tax",
+"highlight": "Top-rated boutique stay; $5–$10 Ubers everywhere",
+"url": "https://www.google.com/travel/hotels?q=The+Looking+Glass+Hotel+San+Juan",
+"img": "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80"
+}
+],
+"itineraries": {
+"relaxing": [
+["Arrive SJU (No Passport!)", "Quick Uber to Condado; walk straight to the beach.", "Mofongo & piña coladas in Old San Juan."],
+["Old San Juan Cobblestones", "Slow morning wandering blue-brick streets & cafes.", "Sunset on the lawn at El Morro Fort."],
+["Isla Verde Beach Day", "Lazy swim day on golden Isla Verde beach.", "Seafood at Piñones beachfront kioskos."],
+["El Yunque Rainforest Pools", "Guided trip to waterfall swimming holes.", "Relaxed dinner in Condado."],
+["Condado Lagoon Paddle", "Calm morning paddleboarding spotting sea turtles.", "Evening salsa at La Factoría."],
+["Culebra Flamenco Beach", "Day trip to world-famous white Flamenco Beach.", "Farewell Puerto Rican feast."],
+["Departure", "Morning coffee & mallorca pastry; Uber to SJU.", "Fly home."]
+],
+"mixed": [
+["Arrive → Condado", "Check in; evening dinner at Lote 23 food-truck park.", "La Placita street party."],
+["Old San Juan Forts + Rum", "Tour El Morro, San Cristóbal & Casa Bacardí.", "Old San Juan cocktail bars."],
+["El Yunque + Luquillo Kioskos", "Rainforest waterfall hike + 60 beachfront food stalls.", "Evening rest."],
+["Bioluminescent Bay Kayak", "Afternoon Fajardo beach + glowing night kayak.", "Late return."],
+["Culebra Island Day", "Full day swimming & snorkeling at Flamenco Beach.", "Casual tacos."],
+["Condado Lagoon + Santurce Art", "Morning lagoon paddle + Santurce street murals.", "Farewell dinner."],
+["Departure", "Short Uber to SJU.", "Fly home."]
+],
+"attractions": [
+["Arrive → Old San Juan", "Sunset walk through El Morro & Paseo del Morro.", "La Factoría."],
+["El Yunque + Bio Bay Combo", "Rainforest waterslide hike + night bio bay kayak.", "Late dinner."],
+["Culebra Catamaran Snorkel", "Full-day reef snorkeling & Flamenco Beach.", "La Placita nightlife."],
+["Old San Juan Forts + Food Tour", "Both UNESCO forts + culinary tour.", "Rooftop cocktails."],
+["Toro Verde or Caves", "Inland mountain adventure day.", "Mofongo feast."],
+["Piñones Bike + Isla Verde", "Coastal boardwalk biking + beach club.", "Farewell dinner."],
+["Departure", "Uber to SJU.", "Fly home."]
+]
+}
+},
+{
+"id": "curacao",
+"name": "Willemstad, Curaçao",
+"short": "Curaçao",
+"region": "Caribbean",
+"nights": 7,
+"temp": "83°F dry sun",
+"lastUpdated": "2026-12-07",
+"nonstopFrom": ["MIA", "JFK", "ATL"],
+"noPassport": false,
+"flightsPerPerson": {
+"ORD": 520,
+"DFW": 495,
+"JFK": 445,
+"LAX": 585,
+"ATL": 430,
+"MIA": 350,
+"DEN": 545,
+"SEA": 600
+},
+"img": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80",
+"foodCost": 420,
+"transportCost": 160,
+"transportMode": "Airport taxi + walkable Pietermaai/Punda + 1-day rental car for Westpunt coves",
+"foodNote": "Kitchenette suites + supermarket breakfasts + Pietermaai happy hours keep daily food affordable.",
+"summary": "Dutch-Caribbean pastel waterfronts in Willemstad paired with calm turquoise west-coast snorkeling coves outside the hurricane belt.",
+"coords": [12.1225, -68.8864],
+"tags": {
+"warmWater": true,
+"mountain": false,
+"europe": false,
+"cheap": true,
+"privacy": true,
+"easyTransit": true,
+"foodie": true,
+"nightlife": true,
+"city": false,
+"noPassport": false,
+"winter": false
+},
+"transitIntel": {
+"score": 6.5,
+"label": "6.5/10 · Walkable Town, Car Wins for Beaches",
+"risk": "med",
+"airportToStay": "CUR → Pietermaai/Punda: Official TX-plate taxi $50–$65 OW (20 min). No Uber.",
+"frequency": "Taxis on demand at CUR; public buses to west-coast coves run every 1–2 hrs.",
+"localMoving": "Pietermaai & Punda are walkable; a $35–$45/day rental car beats $100+ beach taxis.",
+"missWarning": "Uber is not legal in Curaçao—rent a car for Westpunt beach days."
+},
+"doorToDoor": {
+"arrivalSteps": [
+"Exit CUR arrivals → take official TX-plate taxi ($50–$65) or pick up a compact rental car right at the airport (20 min to Willemstad)."
+],
+"groceries": "Centrum Supermarket & mini-markets in Punda/Pietermaai (5–10 min walk).",
+"diningAccess": "Pietermaai & Punda have dozens of oceanfront restaurants within a 3–10 min walk.",
+"quickHops": [
+{ "to": "CUR Airport ↔ Willemstad", "mode": "TX-plate Taxi", "time": "20 min", "cost2": "$55 OW" },
+{ "to": "Westpunt Turquoise Coves", "mode": "1-day compact car", "time": "45 min", "cost2": "$45/day" },
+{ "to": "Mambo Beach / Jan Thiel", "mode": "Taxi or Car", "time": "12 min", "cost2": "$30 RT" },
+{ "to": "Centrum Grocery", "mode": "Walk / Car", "time": "8 min", "cost2": "$0" }
+],
+"dayLegs": {
+"arrive": { "route": "TX-plate airport taxi ($55) or CUR car pickup", "cost": 55 },
+"depart": { "route": "TX-plate taxi ($55) or rental drop-off at CUR", "cost": 55 },
+"walk": { "route": "100% walkable Pietermaai, Punda & Queen Emma Bridge", "cost": 0 },
+"metro": { "route": "Short taxi or car to Mambo Beach / Jan Thiel", "cost": 30 },
+"daytrip": { "route": "1-day compact rental car + gas for Westpunt beaches", "cost": 48 }
+}
+},
+"attractions": [
+{ "kw": "klein cura|catamaran", "label": "Klein Curaçao Full-Day Catamaran (~$115/pp)", "cost": 230 },
+{ "kw": "shete boka|christoffel", "label": "Shete Boka / Christoffel Park Entry (~$15/pp)", "cost": 30 },
+{ "kw": "piskad|turtles|knip|mambo", "label": "Beach Entry / Snorkel Gear (~$6/pp)", "cost": 12 }
+],
+"stays": [
+{
+"type": "hotel",
+"name": "Saint Joris Boutique Resort",
+"rating": "5.0★ (67)",
+"cost": 730,
+"priceType": "Est. 7-night total w/ tax",
+"highlight": "5.0★ intimate boutique resort with outdoor pool & free parking",
+"url": "https://www.google.com/travel/hotels?q=Saint+Joris+Boutique+Resort+Curacao",
+"img": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "hotel",
+"name": "Wynwood Boutique Hotel (Pietermaai)",
+"rating": "4.7★ (159)",
+"cost": 860,
+"priceType": "Est. 7-night total w/ tax",
+"highlight": "3-min walk to Playa Marichi, pool & vibrant Pietermaai bars",
+"url": "https://www.google.com/travel/hotels?q=Wynwood+Boutique+Hotel+Curacao",
+"img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+}
+],
+"itineraries": {
+"relaxing": [
+["Arrive CUR → Willemstad", "Airport taxi to Pietermaai; stroll pastel Handelskade waterfront.", "Seaside drinks in Pietermaai."],
+["Queen Emma Bridge & Mambo Beach", "Walk the floating bridge; lazy afternoon at Mambo Beach.", "Sunset dinner overlooking the sea."],
+["Grote Knip Turquoise Cove", "Head to Curaçao's most photographed cliff-framed turquoise cove.", "Quiet dinner back in Willemstad."],
+["Playa Piskadó Turtles", "Swim with wild sea turtles off the pier; slow seafood lunch.", "Poolside cocktails at your hotel."],
+["Scharloo Street Art & Cafes", "Morning walk through UNESCO Scharloo murals & cafes.", "Punda Vibes live music night."],
+["Klein Curaçao Catamaran", "Full-day sail to uninhabited white-sand island & lighthouse.", "Farewell dinner by the water."],
+["Departure", "Morning swim & breakfast; taxi to CUR.", "Fly home."]
+],
+"mixed": [
+["Arrive CUR → Pietermaai", "Check in; walk Queen Emma floating bridge at sunset.", "Pietermaai courtyard dinner."],
+["Westpunt 3-Beach Loop", "Grote Knip, Playa Lagun & sea turtles at Playa Piskadó.", "Relaxed evening."],
+["Tugboat Snorkel & Jan Thiel", "Snorkel the shallow sunken tugboat wreck + Jan Thiel Beach.", "Sunset drinks."],
+["Historic Punda & Otrobanda", "Explore Rif Fort, floating market & Scharloo street art.", "Punda Vibes fireworks (Thurs)."],
+["Klein Curaçao Island Sail", "Full-day catamaran with BBQ lunch to Klein Curaçao.", "Quiet night."],
+["Shete Boka + Cas Abao", "Coastal blowholes at Shete Boka National Park + Cas Abao Beach.", "Farewell feast."],
+["Departure", "Breakfast; taxi to CUR.", "Fly home."]
+],
+"attractions": [
+["Arrive CUR → Handelskade", "UNESCO Punda/Otrobanda walking loop & Rif Fort.", "Pietermaai bars."],
+["Christoffel Peak + Shete Boka", "Dawn hike up Curaçao's highest peak + crashing sea caverns.", "Seafood dinner."],
+["Klein Curaçao Catamaran", "Snorkel reefs, walk to the pink lighthouse & shipwreck.", "Evening cocktails."],
+["Westpunt 4-Cove Safari", "Playa Forti cliff jump, Piskadó turtles, Grote Knip & Cas Abao.", "Live music."],
+["Tugboat + Blue Room Cave", "Boat trip into glowing Blue Room sea cave + tugboat wreck.", "Punda nightlife."],
+["Hato Caves + Liqueur Distillery", "Limestone caves + Landhuis Chobolobo tasting.", "Farewell dinner."],
+["Departure", "Taxi to CUR.", "Fly home."]
+]
+}
+},
+{
+"id": "lisbon",
+"name": "Lisbon & Sintra, Portugal (6 nts)",
+"short": "Lisbon",
+"region": "Europe",
+"nights": 6,
+"temp": "65°F sunny",
+"lastUpdated": "2026-12-07",
+"nonstopFrom": ["JFK", "MIA"],
+"noPassport": false,
+"flightsPerPerson": {
+"ORD": 495,
+"DFW": 520,
+"JFK": 410,
+"LAX": 560,
+"ATL": 505,
+"MIA": 470,
+"DEN": 545,
+"SEA": 575
+},
+"img": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80",
+"foodCost": 425,
+"transportCost": 95,
+"transportMode": "Airport Metro (€2) + cheap Bolt/Uber + €2.25 Sintra/Cascais trains",
+"foodNote": "Western Europe's #1 dining value (~€45 for a 3-course dinner for two).",
+"summary": "Sun-drenched terracotta hills, vintage trams, ocean breezes, and fairytale Sintra palaces just a €2.25 train ride away.",
+"coords": [38.7251, -9.1498],
+"tags": {
+"warmWater": false,
+"mountain": true,
+"europe": true,
+"cheap": true,
+"privacy": true,
+"easyTransit": true,
+"foodie": true,
+"nightlife": true,
+"city": true,
+"noPassport": false,
+"winter": false
+},
+"transitIntel": {
+"score": 9.5,
+"label": "9.5/10 · Metro + Cheap Bolt + Trains",
+"risk": "low",
+"airportToStay": "LIS → Baixa/Alfama: Red Line Metro (€2.35, 25 min) or Bolt (<€12).",
+"frequency": "Metro 6:30 AM–1 AM every 6–9 min; Bolt/Uber 24/7.",
+"localMoving": "Navegante 24h pass covers trams/metro; Sintra & Cascais trains €2.25 OW.",
+"missWarning": "Very low risk—Bolt is often 20–30% cheaper than Uber in Lisbon."
+},
+"doorToDoor": {
+"arrivalSteps": [
+"Exit LIS Arrivals → Red Line Metro (€2.35, 25 min) or Bolt/Uber (€10–€14) straight to Baixa/Alfama."
+],
+"groceries": "Pingo Doce & Continente Bom Dia are a 3–6 min walk across Baixa & Chiado.",
+"diningAccess": "Pastelarias, tascas & Time Out Market are 2–10 min on foot; €4–€6 Bolt up hills.",
+"quickHops": [
+{ "to": "LIS Airport ↔ Baixa", "mode": "Bolt / Red Line Metro", "time": "25 min", "cost2": "$12 OW" },
+{ "to": "Sintra Palaces", "mode": "CP Train (Rossio)", "time": "40 min", "cost2": "$10 RT" },
+{ "to": "Cascais Coast", "mode": "CP Train (Cais do Sodré)", "time": "40 min", "cost2": "$10 RT" },
+{ "to": "Pingo Doce Grocery", "mode": "Walk", "time": "4 min", "cost2": "$0" }
+],
+"dayLegs": {
+"arrive": { "route": "Bolt (€12) or Red Line Metro from LIS", "cost": 13 },
+"depart": { "route": "Bolt or Metro back to LIS", "cost": 13 },
+"walk": { "route": "Walkable Baixa, Alfama & Chiado", "cost": 6 },
+"metro": { "route": "Navegante pass / Tram 15E to Belém", "cost": 12 },
+"daytrip": { "route": "CP Train to Sintra or Cascais + local bus", "cost": 24 }
+}
+},
+"attractions": [
+{ "kw": "sintra|pena|regaleira", "label": "Pena Palace (€20) + Regaleira (€20/pp)", "cost": 86 },
+{ "kw": "jerónimos|belém|tower", "label": "Jerónimos Monastery / Belém Tower (~€12/pp)", "cost": 26 },
+{ "kw": "castelo|são jorge|castle", "label": "Castelo de São Jorge (€15/pp)", "cost": 33 },
+{ "kw": "tile|fado", "label": "National Tile Museum / Fado (~€10/pp)", "cost": 22 }
+],
+"stays": [
+{
+"type": "airbnb",
+"name": "Design Flat w/ Private Garden (Av. Liberdade)",
+"rating": "4.9★ (405)",
+"cost": 887,
+"priceType": "Est. 6-night total (all fees incl.)",
+"highlight": "Central Santo António, private garden & balcony, 5-min walk to Metro",
+"url": "https://www.airbnb.com/s/Lisbon--Portugal/homes",
+"img": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "hotel",
+"name": "Hotel Portugal Boutique (Rossio, Free Breakfast)",
+"rating": "4.7★ (1,277)",
+"cost": 895,
+"priceType": "Est. 6-night total w/ tax",
+"highlight": "Historic tile boutique steps from Rossio Square & Sintra train",
+"url": "https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon",
+"img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "hotel",
+"name": "Lisboa Pessoa Hotel (Rooftop Views & Pool)",
+"rating": "4.7★ (1,576)",
+"cost": 1380,
+"priceType": "Est. 6-night total w/ tax",
+"highlight": "Rooftop terrace overlooking Lisbon, indoor spa pool & Chiado walkability",
+"url": "https://www.google.com/travel/hotels?q=Lisboa+Pessoa+Hotel",
+"img": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
+}
+],
+"itineraries": {
+"relaxing": [
+["Land → Garden Flat", "€2 Metro in; pastéis de nata & espresso.", "Grilled sardines & Vinho Verde in Bairro Alto."],
+["Alfama Miradouros & Fado", "Slow morning wandering Alfama's terraced viewpoints.", "Intimate Fado dinner."],
+["Sintra Fairytale Palaces", "€5 RT train to Sintra; Quinta da Regaleira gardens.", "Sunset return to Lisbon."],
+["Cascais Seaside Walk", "40-min coastal train to breezy Cascais & cliffs.", "Seafood lunch by the Atlantic."],
+["LX Factory & Riverfront", "Lazy brunch at LX Factory bookshops & rooftop bar.", "Evening wine in your neighborhood."],
+["Belém Pastries & Park", "Tram to Belém Tower & warm tarts at Pastéis de Belém.", "Farewell petiscos feast."],
+["Departure", "Final espresso; €2 Metro to LIS.", "Fly home."]
+],
+"mixed": [
+["Land → Baixa & Chiado", "Metro in; walk Praça do Comércio & Miradouro views.", "Time Out Market dinner."],
+["Alfama + Tram 28 + Castle", "São Jorge Castle, vintage Tram 28 & Moorish lanes.", "Fado & wine night."],
+["Sintra Full-Day Castles", "Train to Pena Palace, Moorish Castle & Regaleira.", "Return for tapas."],
+["Belém + LX Factory", "Jerónimos Monastery, Belém Tower & LX Factory.", "Bairro Alto rooftops."],
+["Cascais & Cabo da Roca", "Coastal train to Cascais + bus to Cabo da Roca cliffs.", "Sunset dinner."],
+["Tile Museum & Príncipe Real", "National Tile Museum + Príncipe Real garden kiosks.", "Farewell seafood cataplana."],
+["Departure", "€2 Metro to LIS.", "Fly home."]
+],
+"attractions": [
+["Land → Landmarks", "Santa Justa Lift, Carmo ruins & Alfama sunset.", "Bairro Alto bar crawl."],
+["Sintra 3-Palace Marathon", "8 AM train: Pena Palace, Moorish Castle & Regaleira.", "Late petiscos."],
+["Belém + Cristo Rei Ferry", "Jerónimos Monastery, Belém Tower & Tagus ferry.", "LX Factory night."],
+["Óbidos & Nazaré Tour", "Medieval walled Óbidos & Nazaré cliffs.", "Return to Lisbon."],
+["Cascais + Cabo da Roca", "Coastal train + bike to Guincho Beach + western cliff.", "Fado dinner."],
+["Alfama + Tile Museum", "Morning castle; afternoon Tile Museum & waterfront.", "Farewell feast."],
+["Departure", "Metro to LIS.", "Fly home."]
+]
+}
+},
+{
+"id": "athens",
+"name": "Athens & Coast, Greece (6 nts)",
+"short": "Athens",
+"region": "Europe",
+"nights": 6,
+"temp": "62°F crisp sun",
+"lastUpdated": "2026-12-07",
+"nonstopFrom": ["JFK", "ORD", "ATL"],
+"noPassport": false,
+"flightsPerPerson": {
+"ORD": 510,
+"DFW": 545,
+"JFK": 440,
+"LAX": 585,
+"ATL": 515,
+"MIA": 530,
+"DEN": 565,
+"SEA": 595
+},
+"img": "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=80",
+"foodCost": 470,
+"transportCost": 130,
+"transportMode": "Airport Metro (€9 pp) + 24/7 X95 Bus (€5.50) + walkable Plaka & island ferries",
+"foodNote": "3-course mid-range Greek dinner for two averages ~€50; casual souvlaki & meze cost far less.",
+"summary": "Ancient marble ruins glowing above lively Plaka tavernas, rooftop Acropolis views, and easy island ferries in crisp sunny spring weather.",
+"coords": [37.9838, 23.7278],
+"tags": {
+"warmWater": false,
+"mountain": true,
+"europe": true,
+"cheap": true,
+"privacy": true,
+"easyTransit": true,
+"foodie": true,
+"nightlife": true,
+"city": true,
+"noPassport": false,
+"winter": false
+},
+"transitIntel": {
+"score": 9.5,
+"label": "9.5/10 · 24/7 Bus + Direct Airport Metro",
+"risk": "low",
+"airportToStay": "ATH → Syntagma/Plaka: Metro Line 3 (€9, 33 min) or 24/7 X95 Bus (€5.50).",
+"frequency": "Metro every 30 min (6:30 AM–11:30 PM); X95 Express Bus runs 24/7.",
+"localMoving": "Plaka, Monastiraki & Acropolis are walkable; €1.20 metro/tram.",
+"missWarning": "Zero-stress transit—use the 24/7 X95 bus for pre-7 AM return flights."
+},
+"doorToDoor": {
+"arrivalSteps": [
+"Inside ATH terminal, board Metro Line 3 (€9/pp, 33 min, tap credit card) to Syntagma or Monastiraki, then walk 5 min to Plaka/Koukaki."
+],
+"groceries": "Sklavenitis, AB Vassilopoulos & bakeries are a 3–6 min walk across Plaka & Koukaki.",
+"diningAccess": "Tavernas, gyros spots & Acropolis-view rooftops are 1–8 min on foot.",
+"quickHops": [
+{ "to": "ATH Airport ↔ Plaka", "mode": "Metro L3 / 24h X95 Bus", "time": "33–55 min", "cost2": "$12–$20 OW" },
+{ "to": "Piraeus Island Ferries", "mode": "Metro Line 1 or 3", "time": "20 min", "cost2": "$5 RT" },
+{ "to": "Cape Sounion Sunset", "mode": "KTEL Coastal Bus", "time": "1.5 hrs", "cost2": "$28 RT" },
+{ "to": "Sklavenitis Grocery", "mode": "Walk", "time": "4 min", "cost2": "$0" }
+],
+"dayLegs": {
+"arrive": { "route": "Metro Line 3 (€9/pp) or 24/7 X95 Bus to Syntagma", "cost": 19 },
+"depart": { "route": "Metro Line 3 or 24/7 X95 Bus back to ATH", "cost": 19 },
+"walk": { "route": "100% walkable Acropolis, Plaka, Monastiraki & Psyrri", "cost": 0 },
+"metro": { "route": "Athens Metro/Tram (€1.20/ride) to Riviera or Piraeus", "cost": 6 },
+"daytrip": { "route": "Piraeus ferry to Hydra/Aegina or KTEL bus to Cape Sounion", "cost": 44 }
+}
+},
+"attractions": [
+{ "kw": "acropolis museum", "label": "Acropolis Museum Official Ticket (€20/pp)", "cost": 44 },
+{ "kw": "acropolis|parthenon|agora", "label": "Acropolis & Slopes Official Ticket (€25/pp)", "cost": 56 },
+{ "kw": "sounion|poseidon", "label": "Temple of Poseidon at Cape Sounion (€10/pp)", "cost": 22 }
+],
+"stays": [
+{
+"type": "airbnb",
+"name": "Bright & Chic Acropolis-View Loft",
+"rating": "4.99★ (476)",
+"cost": 742,
+"priceType": "Est. 6-night total (all fees incl.)",
+"highlight": "Direct Acropolis views & sunny private patio dining area",
+"url": "https://www.airbnb.com/s/Plaka--Athens--Greece/homes",
+"img": "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=80"
+},
+{
+"type": "hotel",
+"name": "Coco-Mat Athens BC (5★ Acropolis Views)",
+"rating": "4.6★ (1,862)",
+"cost": 910,
+"priceType": "Est. 6-night total w/ tax",
+"highlight": "5-star design hotel near Acropolis Museum & walkable Plaka",
+"url": "https://www.google.com/travel/hotels?q=Coco-Mat+Athens+BC",
+"img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+}
+],
+"itineraries": {
+"relaxing": [
+["Land → Acropolis Loft", "Direct €9 Airport Metro; unwind on your patio.", "Meze & wine in Plaka."],
+["Anafiotika & Slow Plaka", "Wander whitewashed Cycladic alleys below the Parthenon.", "Golden hour rooftop drinks."],
+["Acropolis + Museum", "Morning Parthenon visit without summer crowds; lunch in Koukaki.", "Wine bar."],
+["Hydra Island Ferry Day", "1.5-hr ferry from Piraeus to car-free Hydra Island.", "Evening ferry back."],
+["Cape Sounion Sunset", "Scenic coastal bus to Temple of Poseidon at sunset.", "Seafood taverna."],
+["Central Market & Gardens", "Browse olive oil & honey stalls; National Garden stroll.", "Farewell Greek feast in Psyrri."],
+["Departure", "Patio espresso; Airport Metro to ATH.", "Fly home."]
+],
+"mixed": [
+["Land → Plaka & Sunset", "Airport Metro in; Monastiraki & Philopappos Hill sunset.", "Plaka taverna."],
+["Acropolis & Ancient Agora", "8 AM Parthenon entry + Ancient Agora + Acropolis Museum.", "Psyrri cocktail bars."],
+["Nafplio Coastal Day Trip", "2-hr bus to Greece's prettiest seaside Venetian town.", "Return to Athens."],
+["Delphi Mountain Oracle", "Day coach to cliffside ruins of Delphi.", "Gyros & wine on your patio."],
+["Athens Riviera & Sounion", "Tram to Vouliagmeni thermal lake + Poseidon Temple sunset.", "Koukaki dinner."],
+["Lycabettus Hill & Plaka", "Climb Mount Lycabettus for 360° city-to-sea views.", "Farewell Parthenon-view dinner."],
+["Departure", "Metro to ATH.", "Fly home."]
+],
+"attractions": [
+["Land → Ancient Core", "Temple of Olympian Zeus, Panathenaic Stadium & Philopappos.", "Plaka meze crawl."],
+["Full Acropolis + Museums", "Acropolis, Ancient Agora & Acropolis Museum.", "Monastiraki rooftop."],
+["Delphi & Arachova Full Day", "Full-day mountain excursion to UNESCO Delphi.", "Psyrri nightlife."],
+["Nafplio + Mycenae + Epidaurus", "Guided Peloponnese circuit covering 3 ancient wonders.", "Return to Athens."],
+["Saronic 3-Island Cruise", "Full-day boat hitting Hydra, Poros & Aegina.", "Late souvlaki feast."],
+["Cape Sounion + Lycabettus", "Morning Lycabettus funicular + Poseidon Temple.", "Farewell dinner."],
+["Departure", "Metro to ATH.", "Fly home."]
+]
+}
+}
+]
+}
