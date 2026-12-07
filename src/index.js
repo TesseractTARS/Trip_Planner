@@ -12,12 +12,17 @@ function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region, s
       ? `Focus on the ${region} region.`
       : "Include a mix of Americas, Caribbean, and Europe destinations.";
 
+  const targetGroundMin = Math.round(groundCap * 0.78);
+  const targetGroundMax = Math.round(groundCap * 0.96);
+  const targetFlightMin = Math.round(flightCap * 0.72);
+  const targetFlightMax = Math.round(flightCap * 0.96);
+
   return `
 Provide travel pricing estimates and top-rated stays (Airbnbs, boutique hotels, and resorts) for a ${travelers}-adult trip (${rooms} room${rooms > 1 ? "s" : ""}) departing from ${airport}.
 ${dateWindow}
-Strict budget ceilings (DO NOT exceed):
-- Total all-in ground cost ceiling (lodging + food + local transit + attraction tickets): $${groundCap} total for the trip. Aim to maximize value and quality right around 75%–98% of $${groundCap} (getting the best possible stays/properties within that cap rather than cheap throwaway options when budget allows).
-- Total round-trip flight cost ceiling for all ${travelers} traveler${travelers > 1 ? "s" : ""} from ${airport}: $${flightCap} total (so roughly $${Math.round(flightCap / travelers)}/person max). Aim close to the cap when needed for better non-stop or convenient flight times without exceeding $${flightCap}.
+Budget ceiling & value-maximization rules:
+- Ground ceiling: $${groundCap} total for the trip (lodging + food + local transit + attraction tickets). NEVER exceed $${groundCap}. Because the user set a $${groundCap} ceiling to get the best experience possible within budget, aim for each destination's all-in ground total to land around $${targetGroundMin}–$${targetGroundMax} (roughly 78%–96% of $${groundCap}) by picking upscale/well-located stays, stronger dining/excursion budgets, and complete multi-night pricing for ${tripNights} nights.
+- Flight ceiling: $${flightCap} total round-trip for all ${travelers} traveler${travelers > 1 ? "s" : ""} from ${airport} (roughly $${Math.round(flightCap / travelers)}/person max). NEVER exceed $${flightCap}. Aim toward $${targetFlightMin}–$${targetFlightMax} total when helpful for better direct/convenient flights while staying <= $${flightCap}.
 ${regionClause}
 Variation seed: ${seed} (choose varied cities/countries and distinct stays when seed > 0).
 
@@ -40,7 +45,7 @@ Return ONLY valid JSON matching this exact structure (use double quotes everywhe
       "temp": "78°F sunny",
       "nonstopFrom": ["${airport}"],
       "noPassport": false,
-      "flightsPerPerson": { "${airport}": ${Math.min(Math.round(flightCap / travelers), Math.max(180, Math.round((flightCap / travelers) * 0.88)))}, "DFW": 385, "ORD": 410, "JFK": 450, "LAX": 360, "ATL": 395, "MIA": 340, "DEN": 390, "SEA": 420 },
+      "flightsPerPerson": { "${airport}": ${Math.min(Math.round(flightCap / travelers), Math.max(180, Math.round((flightCap * 0.86) / travelers)))}, "DFW": 385, "ORD": 410, "JFK": 450, "LAX": 360, "ATL": 395, "MIA": 340, "DEN": 390, "SEA": 420 },
       "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
       "foodCost": ${Math.round(groundCap * 0.22)},
       "transportCost": ${Math.round(groundCap * 0.08)},
@@ -93,7 +98,7 @@ Return ONLY valid JSON matching this exact structure (use double quotes everywhe
           "type": "airbnb",
           "name": "Airbnb or rental style stay in neighborhood",
           "rating": "4.9★ (140)",
-          "cost": ${Math.max(250, Math.round((groundCap * 0.52) / rooms))},
+          "cost": ${Math.max(250, Math.round((groundCap * 0.54) / rooms))},
           "priceType": "Est. ${tripNights}-night total (all fees incl.)",
           "highlight": "Key amenities & location perk",
           "url": "https://www.airbnb.com/s/City--Country/homes",
@@ -142,7 +147,7 @@ Return ONLY valid JSON matching this exact structure (use double quotes everywhe
     }
   ]
 }
-Provide 5 varied destinations in "destinations". Keep every destination's all-in ground cost <= $${groundCap} and total flights <= $${flightCap} for ${travelers} adult${travelers > 1 ? "s" : ""} and ${rooms} room${rooms > 1 ? "s" : ""}.
+Provide 5 varied destinations in "destinations". Keep every destination's all-in ground cost <= $${groundCap} (ideally near $${targetGroundMin}–$${targetGroundMax}) and total flights <= $${flightCap} for ${travelers} adult${travelers > 1 ? "s" : ""} and ${rooms} room${rooms > 1 ? "s" : ""}.
 `.trim();
 }
 
