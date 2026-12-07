@@ -1,4 +1,87 @@
-// ... existing code ...
+const PRIMARY_MODEL = "gemini-3.5-flash-lite";
+const FALLBACK_MODEL = "gemini-3.8-flash";
+const SECONDARY_FALLBACK_MODEL = "gemini-4-hydrogen";
+
+const CURATED_IMAGES = {
+  Americas: [
+    "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80"
+  ],
+  Caribbean: [
+    "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80"
+  ],
+  Europe: [
+    "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80"
+  ],
+  Global: [
+    "https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=900&q=80"
+  ]
+};
+
+const STAY_IMAGES = {
+  airbnb: [
+    "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+  ],
+  hotel: [
+    "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80"
+  ],
+  resort: [
+    "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80",
+    "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?auto=format&fit=crop&w=900&q=80"
+  ]
+};
+
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+// Maps the user's ground cap to a real hospitality & experience tier
+function getBudgetTier(groundCap, nights, rooms) {
+  const perNightPerRoom = groundCap / Math.max(1, nights) / Math.max(1, rooms);
+  if (perNightPerRoom < 175) {
+    return {
+      name: "Smart Value",
+      stayGuidance: "highly rated budget-friendly Airbnbs, charming 3-star boutique hotels, and value all-inclusives",
+      activityGuidance: "free beaches/plazas, street food markets, walking tours, and 1-2 standout affordable excursions"
+    };
+  }
+  if (perNightPerRoom < 320) {
+    return {
+      name: "Mid-Range & Boutique",
+      stayGuidance: "stylish design Airbnbs with terraces/pools, top-rated 4-star boutique hotels, and solid 4-star all-inclusive resorts",
+      activityGuidance: "popular paid landmarks, guided food tours, catamaran/snorkel day trips, and lively sit-down dining"
+    };
+  }
+  if (perNightPerRoom < 520) {
+    return {
+      name: "Upscale & Resort",
+      stayGuidance: "ocean-view/penthouse Airbnbs, luxury 4.5-5 star boutique hotels, and premium adults-only all-inclusive resorts",
+      activityGuidance: "skip-the-line VIP museum entries, sunset yacht sails, fine-dining tastings, spa sessions, and private day tours"
+    };
+  }
+  return {
+    name: "Luxury & Bucket-List",
+    stayGuidance: "private villas/penthouses with pools, iconic 5-star luxury hotels, and top-tier all-inclusive beachfront resorts",
+    activityGuidance: "bucket-list splurge experiences (helicopter/hot-air balloon tours, private boat charters, Michelin/tasting-menu dining, VIP private guides)"
+  };
+}
+
 function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region, startDate, endDate, nights, excludeCities, batchFocus }) {
   const rooms = Math.max(1, Math.ceil(travelers / 2));
   const tripNights = Math.max(2, Math.min(21, Number(nights) || 7));
@@ -29,7 +112,7 @@ You are an expert live travel researcher. Search the web for current, realistic 
 - Detected Budget Tier: ${tier.name}
 
 GOAL:
-Find 4 REAL destinations that travelers can fly to from ${airport} on ${startDate}–${endDate} within the $${flightCap} total flight cap AND enjoy an amazing ${tripNights}-night trip within the $${groundCap} ground cap.
+Find 4 REAL destinations that travelers can fly to from ${airport} on ${startDate}-${endDate} within the $${flightCap} total flight cap AND enjoy an amazing ${tripNights}-night trip within the $${groundCap} ground cap.
 ${regionClause}
 ${excludeClause}
 
@@ -70,7 +153,7 @@ Return ONLY a raw, valid JSON object (no markdown fences, no commentary before o
       "transportCost": 140,
       "transportMode": "Airport transfer + local transit/rideshare summary",
       "foodNote": "Dining style & daily food estimate matching ${tier.name} tier.",
-      "summary": "2 vivid sentences explaining why this city shines for ${startDate}–${endDate} at this budget tier.",
+      "summary": "2 vivid sentences explaining why this city shines for ${startDate}-${endDate} at this budget tier.",
       "coords": [20.6120, -105.2350],
       "tags": {
         "warmWater": true,
@@ -119,7 +202,93 @@ Return ONLY a raw, valid JSON object (no markdown fences, no commentary before o
         { "kw": "show|spa|rooftop|sunset", "label": "Evening Cultural Show or Spa (~$55/pp)", "cost": 110 }
       ],
       "stays": [
-// ... existing code ...
+        {
+          "type": "airbnb",
+          "name": "Real-Style Airbnb / Villa Name (Neighborhood)",
+          "rating": "4.9★ (180)",
+          "cost": 1150,
+          "allInclusive": false,
+          "priceType": "Est. ${tripNights}-night total (${rooms} rm, fees incl.)",
+          "highlight": "Key terrace, pool, view, or neighborhood perk"
+        },
+        {
+          "type": "hotel",
+          "name": "Real Boutique / Luxury Hotel Name (Neighborhood)",
+          "rating": "4.7★ (920)",
+          "cost": 1250,
+          "allInclusive": false,
+          "priceType": "Est. ${tripNights}-night total (${rooms} rm w/ tax)",
+          "highlight": "Key design, rooftop, spa, or walkable perk"
+        },
+        {
+          "type": "resort",
+          "name": "Real All-Inclusive or Resort Name (Beach/Zone)",
+          "rating": "4.6★ (2,140)",
+          "cost": 1580,
+          "allInclusive": true,
+          "priceType": "Est. ${tripNights}-night All-Inclusive total (${rooms} rm)",
+          "highlight": "Meals, drinks, pools & beachfront/resort perks"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          ["Day 1 Title", "Daytime plan", "Evening plan"],
+          ["Day 2 Title", "Daytime plan", "Evening plan"],
+          ["Day 3 Title", "Daytime plan", "Evening plan"],
+          ["Day 4 Title", "Daytime plan", "Evening plan"],
+          ["Day 5 Title", "Daytime plan", "Evening plan"],
+          ["Day 6 Title", "Daytime plan", "Evening plan"],
+          ["Day 7 Title", "Daytime plan", "Evening plan"]
+        ],
+        "mixed": [
+          ["Day 1 Title", "Daytime plan", "Evening plan"],
+          ["Day 2 Title", "Daytime plan", "Evening plan"],
+          ["Day 3 Title", "Daytime plan", "Evening plan"],
+          ["Day 4 Title", "Daytime plan", "Evening plan"],
+          ["Day 5 Title", "Daytime plan", "Evening plan"],
+          ["Day 6 Title", "Daytime plan", "Evening plan"],
+          ["Day 7 Title", "Daytime plan", "Evening plan"]
+        ],
+        "attractions": [
+          ["Day 1 Title", "Daytime plan", "Evening plan"],
+          ["Day 2 Title", "Daytime plan", "Evening plan"],
+          ["Day 3 Title", "Daytime plan", "Evening plan"],
+          ["Day 4 Title", "Daytime plan", "Evening plan"],
+          ["Day 5 Title", "Daytime plan", "Evening plan"],
+          ["Day 6 Title", "Daytime plan", "Evening plan"],
+          ["Day 7 Title", "Daytime plan", "Evening plan"]
+        ]
+      }
+    }
+  ]
+}
+Keep day descriptions concise (1 sentence each) and provide exactly ${Math.min(tripNights, 7)} day arrays per itinerary pace.
+`.trim();
+}
+
+// Safely extracts and repairs valid JSON even if a model adds markdown fences or trailing commas
+function extractAndRepairJson(rawText) {
+  if (!rawText) return null;
+  let cleaned = String(rawText)
+    .replace(/^```json\s*/i, "")
+    .replace(/^```\s*/i, "")
+    .replace(/```\s*$/i, "")
+    .trim();
+
+  const start = cleaned.indexOf("{");
+  const end = cleaned.lastIndexOf("}");
+  if (start === -1 || end === -1 || end <= start) return null;
+
+  cleaned = cleaned.slice(start, end + 1).replace(/,\s*([}\]])/g, "$1");
+  try {
+    return JSON.parse(cleaned);
+  } catch (_) {
+    // Strip control characters inside strings and retry
+    const sanitized = cleaned.replace(/[\u0000-\u0019]+/g, " ");
+    return JSON.parse(sanitized);
+  }
+}
+
 function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) {
   const rooms = Math.max(1, Math.ceil(payload.travelers / 2));
   const rawList = Array.isArray(parsed.destinations) ? parsed.destinations : [];
@@ -137,7 +306,129 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
 
       const regionPool = CURATED_IMAGES[region] || CURATED_IMAGES.Global;
       const destImg = regionPool[(idx + batchIdx + payload.seed) % regionPool.length];
-// ... existing code ...
+
+      // Normalize 3 stays with real live-search verification links
+      const rawStays = Array.isArray(d.stays) ? d.stays : [];
+      const stays = rawStays.slice(0, 3).map((s, sIdx) => {
+        const rawType = String(s.type || "hotel").toLowerCase();
+        const type = rawType === "airbnb" || rawType === "resort" ? rawType : "hotel";
+        const stayName = String(s.name || `${short} Stay ${sIdx + 1}`).trim();
+        const isAI = Boolean(s.allInclusive) || (type === "resort" && /all[- ]inclusive/i.test(stayName));
+        const imgPool = STAY_IMAGES[type] || STAY_IMAGES.hotel;
+
+        let searchUrl = `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${stayName} ${name}`)}`;
+        if (type === "airbnb") {
+          searchUrl = `https://www.airbnb.com/s/${encodeURIComponent(name)}/homes?checkin=${encodeURIComponent(payload.startDate)}&checkout=${encodeURIComponent(payload.endDate)}&adults=${payload.travelers}`;
+        } else if (type === "resort") {
+          searchUrl = `https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(`${stayName} ${short}`)}&startDate=${encodeURIComponent(payload.startDate)}&endDate=${encodeURIComponent(payload.endDate)}&adults=${payload.travelers}`;
+        }
+
+        return {
+          type,
+          name: stayName,
+          rating: String(s.rating || "4.7★"),
+          cost: Math.max(150, Math.round(Number(s.cost) || Math.round(payload.groundCap * 0.5))),
+          allInclusive: isAI,
+          priceType: String(s.priceType || `Est. ${nights}-night total (${rooms} rm)`),
+          highlight: String(s.highlight || "Top-rated stay matched to your budget tier."),
+          url: searchUrl,
+          img: imgPool[(idx + batchIdx + sIdx) % imgPool.length]
+        };
+      });
+
+      const coords =
+        Array.isArray(d.coords) && d.coords.length === 2 && !Number.isNaN(Number(d.coords[0])) && !Number.isNaN(Number(d.coords[1]))
+          ? [Number(d.coords[0]), Number(d.coords[1])]
+          : [20.0 + idx * 4, -80.0 + idx * 10];
+
+      const flightTotal = Math.max(
+        120 * payload.travelers,
+        Math.round(Number(d.flightTotal) || Math.round(payload.flightCap * 0.8))
+      );
+
+      const safeItin = (arr) =>
+        Array.isArray(arr) && arr.length > 0
+          ? arr.map((day, dIdx) =>
+              Array.isArray(day) && day.length >= 3
+                ? [String(day[0]), String(day[1]), String(day[2])]
+                : [`Day ${dIdx + 1} in ${short}`, "Explore top local sights.", "Local dining & evening stroll."]
+            )
+          : [[`Day 1 in ${short}`, "Arrive & check into your stay.", "Welcome dinner."]];
+
+      const itineraries = {
+        relaxing: safeItin(d.itineraries?.relaxing),
+        mixed: safeItin(d.itineraries?.mixed),
+        attractions: safeItin(d.itineraries?.attractions)
+      };
+
+      return {
+        id,
+        name,
+        short,
+        region,
+        nights,
+        temp: String(d.temp || "75°F pleasant"),
+        nonstopFrom: Array.isArray(d.nonstopFrom) ? d.nonstopFrom : [payload.airport],
+        noPassport: Boolean(d.noPassport),
+        flightTotal,
+        flightNote: String(d.flightNote || `Round-trip est. from ${payload.airport} for ${payload.travelers} adults`),
+        img: destImg,
+        foodCost: Math.max(100, Math.round(Number(d.foodCost) || Math.round(payload.groundCap * 0.2))),
+        transportCost: Math.max(40, Math.round(Number(d.transportCost) || Math.round(payload.groundCap * 0.08))),
+        transportMode: String(d.transportMode || "Airport transfer + walkable core / rideshare"),
+        foodNote: String(d.foodNote || "Local dining tailored to your budget tier."),
+        summary: String(d.summary || `Top-rated destination from ${payload.airport} for ${payload.startDate} to ${payload.endDate}.`),
+        coords,
+        tags: d.tags && typeof d.tags === "object" ? d.tags : { easyTransit: true, foodie: true },
+        transitIntel: d.transitIntel || {
+          score: 8.5,
+          label: "8.5/10 · Walkable + Rideshare",
+          risk: "low",
+          airportToStay: "Direct airport transfer or rideshare available.",
+          frequency: "Available throughout the day.",
+          localMoving: "Walkable core + local transit/rideshare.",
+          missWarning: "Confirm transfer times in advance."
+        },
+        doorToDoor: d.doorToDoor || {
+          arrivalSteps: ["Exit airport arrivals and take rideshare or express transit to your stay."],
+          groceries: "Local markets and supermarkets nearby.",
+          diningAccess: "Restaurants and cafes within walking distance.",
+          quickHops: [{ to: "Airport ↔ Stay", mode: "Transfer/Rideshare", time: "25 min", cost2: "$25 OW" }],
+          dayLegs: {
+            arrive: { route: "Airport to stay transfer", cost: 25 },
+            depart: { route: "Stay to airport transfer", cost: 25 },
+            walk: { route: "Walkable neighborhood", cost: 0 },
+            metro: { route: "Local rideshare/transit", cost: 15 },
+            daytrip: { route: "Excursion transfer", cost: 40 }
+          }
+        },
+        attractions: Array.isArray(d.attractions)
+          ? d.attractions.map((a) => ({
+              kw: String(a.kw || "tour|museum|boat"),
+              label: String(a.label || "Local Highlight"),
+              cost: Math.max(0, Math.round(Number(a.cost) || 0))
+            }))
+          : [],
+        stays,
+        itineraries
+      };
+    });
+
+  return {
+    meta: {
+      lastUpdated: new Date().toISOString().slice(0, 10),
+      source: groundingSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI",
+      budgetTier: getBudgetTier(payload.groundCap, payload.nights, rooms).name,
+      startDate: payload.startDate,
+      endDate: payload.endDate,
+      nights: payload.nights,
+      grounded: groundingSources.length > 0,
+      sources: groundingSources.slice(0, 6)
+    },
+    destinations: normalized
+  };
+}
+
 async function callGemini(apiKey, model, promptText, useGoogleSearch) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const bodyObj = {
@@ -348,4 +639,23 @@ async function handleDiscover(request, env) {
     { status: 200, headers }
   );
 }
-// ... existing code ...
+
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    if (url.pathname === "/api/discover") {
+      if (request.method === "OPTIONS") {
+        return new Response(null, {
+          status: 204,
+          headers: {
+            "Access-Control-Allow-Origin": "*",
+            "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+            "Access-Control-Allow-Headers": "Content-Type"
+          }
+        });
+      }
+      return handleDiscover(request, env);
+    }
+    return env.ASSETS.fetch(request);
+  }
+};
