@@ -64,26 +64,25 @@ function getBudgetTier(groundCap, nights, rooms) {
     };
   }
   if (perNightPerRoom < 320) {
-async function callGemini(apiKey, model, promptText, useGoogleSearch, timeoutMs = 25000) {
-  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const isGemini4 = model.startsWith("gemini-4");
-  const generationConfig = {
-    temperature: 0.7,
-    maxOutputTokens: 8192,
-    thinkingConfig: {
-      thinkingLevel: isGemini4 ? "LOW" : "LOW"
-    }
-  };
-
-  // Avoid setting responseMimeType alongside google_search, which can suppress live grounding
-  if (!useGoogleSearch) {
-    generationConfig.responseMimeType = "application/json";
+    return {
+      name: "Mid-Range & Boutique",
+      stayGuidance: "well-located Airbnbs with balconies/kitchens, stylish boutique hotels, and mid-tier beachfront resorts",
+      activityGuidance: "guided food/neighborhood tours, boat/snorkel excursions, landmark tickets, and scenic day trips"
+    };
   }
-
-  const bodyObj = {
-    contents: [{ role: "user", parts: [{ text: promptText }] }],
-    generationConfig
+  if (perNightPerRoom < 520) {
+    return {
+      name: "Upscale & Resort",
+      stayGuidance: "rooftop/terrace Airbnbs, 4-star design hotels, and upscale resort/spa stays",
+      activityGuidance: "private/semi-private boat charters, chef tastings, spa sessions, and VIP museum/landmark passes"
+    };
+  }
+  return {
+    name: "Luxury & Bucket-List",
+    stayGuidance: "luxury villas/penthouses, 5-star hotels, and premier all-inclusive or luxury resorts",
+    activityGuidance: "bucket-list private tours, fine dining experiences, luxury spas, and premier excursions"
   };
+}
 
 function sanitizeDirectUrl(rawUrl, allowedDomains, requiredPathRegex = null) {
   if (!rawUrl || typeof rawUrl !== "string") return "";
@@ -116,7 +115,6 @@ function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDat
 // Builds a direct booking link for exact properties (Booking.com / Expedia / Airbnb)
 function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, rooms, directUrl, fallbackRoomUrl }) {
   if (type === "airbnb") {
-    // Prefer a real verified Airbnb room listing URL returned by Google Search grounding
     const candidateUrl = directUrl || fallbackRoomUrl || "";
     const verifiedAirbnb = sanitizeDirectUrl(candidateUrl, ["airbnb.com"], /^\/rooms\/\d+/);
     if (verifiedAirbnb) {
@@ -126,7 +124,6 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
       u.searchParams.set("adults", String(travelers));
       return { url: u.toString(), verifiedDirect: true };
     }
-    // Canonical Airbnb location path (reliably loads live bookable stays for exact dates & adults)
     const locationStr = (countryName && countryName.includes(",") ? countryName : city)
       .replace(/,\s*/g, "--")
       .replace(/\s+/g, "-");
@@ -141,7 +138,6 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
     };
   }
 
-  // For hotels/resorts, use a real direct listing page if Google Search grounding returned one
   const trustedDirect = sanitizeDirectUrl(directUrl, [
     "booking.com",
     "expedia.com",
@@ -150,7 +146,6 @@ function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName,
   ]);
   if (trustedDirect) return { url: trustedDirect, verifiedDirect: true };
 
-  // Booking.com exact-property search pins the named hotel/resort to the #1 spot with live dates & Book button
   const bookingParams = new URLSearchParams({
     ss: `${stayName}, ${city}`,
     checkin: startDate,
@@ -384,7 +379,6 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
   const rawList = Array.isArray(parsed.destinations) ? parsed.destinations : [];
   const validRegions = new Set(["Americas", "Caribbean", "Europe", "Global"]);
 
-  // Pool any real airbnb.com/rooms/<id> URLs returned in Google Search grounding
   const groundedRoomUrls = (groundingSources || [])
     .map((s) => sanitizeDirectUrl(s.url, ["airbnb.com"], /^\/rooms\/\d+/))
     .filter(Boolean);
@@ -414,7 +408,6 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
         travelers: payload.travelers
       });
 
-      // Normalize 3 stays with verified direct or date-prefilled booking/listing links
       const rawStays = Array.isArray(d.stays) ? d.stays : [];
       const stays = rawStays.slice(0, 3).map((s, sIdx) => {
         const rawType = String(s.type || "hotel").toLowerCase();
@@ -470,7 +463,6 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
           ? [Number(d.coords[0]), Number(d.coords[1])]
           : [20.0 + idx * 4, -80.0 + idx * 10];
 
-      // Compute realistic per-person fare and multiply cleanly by travelers so totals are never half-priced
       const regionalFloorPP = region === "Global" ? 680 : region === "Europe" ? 520 : 240;
       let rawPP = Number(d.flightPerPerson);
       if (!rawPP || Number.isNaN(rawPP) || rawPP < 80) {
@@ -567,11 +559,14 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
   };
 }
 
-async function callGemini(apiKey, model, promptText, useGoogleSearch) {
+async function callGemini(apiKey, model, promptText, useGoogleSearch, timeoutMs = 25000) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
   const generationConfig = {
-    temperature: 0.75,
-    maxOutputTokens: 16384
+    temperature: 0.7,
+    maxOutputTokens: 16384,
+    thinkingConfig: {
+      thinkingLevel: "LOW"
+    }
   };
 
   // Avoid setting responseMimeType alongside google_search, which can suppress live grounding
@@ -588,11 +583,19 @@ async function callGemini(apiKey, model, promptText, useGoogleSearch) {
     bodyObj.tools = [{ google_search: {} }];
   }
 
-  return fetch(endpoint, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(bodyObj)
-  });
+  const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+  const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
+
+  try {
+    return await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(bodyObj),
+      signal: controller ? controller.signal : undefined
+    });
+  } finally {
+    if (timer) clearTimeout(timer);
+  }
 }
 
 function getBatchConfigs(region) {
@@ -641,7 +644,9 @@ async function runBatchDiscovery(env, payload, batchFocus, batchIdx) {
   const attempts = [];
   if (payload.useSearch !== false) {
     attempts.push({ model: PRIMARY_MODEL, search: true, timeoutMs: 25000 });
-    attempts.push({ model: "gemini-3.5-flash-lite", search: true, timeoutMs: 20000 });
+    for (const fb of FALLBACK_MODELS) {
+      attempts.push({ model: fb, search: true, timeoutMs: 22000 });
+    }
   }
   attempts.push({ model: "gemini-3.5-flash-lite", search: false, timeoutMs: 18000 });
   attempts.push({ model: PRIMARY_MODEL, search: false, timeoutMs: 18000 });
@@ -734,7 +739,6 @@ async function handleDiscover(request, env) {
   const batchConfigs = getBatchConfigs(payload.region);
   const rooms = Math.max(1, Math.ceil(payload.travelers / 2));
 
-  // Single-batch progressive streaming endpoint
   const hasBatchIdx = body.batchIdx !== undefined && body.batchIdx !== null && body.batchIdx !== "";
   if (hasBatchIdx) {
     const idx = Math.max(0, Math.min(batchConfigs.length - 1, Number(body.batchIdx) || 0));
@@ -743,7 +747,7 @@ async function handleDiscover(request, env) {
       return new Response(
         JSON.stringify({
           error: single.sawQuota429
-            ? "Gemini API quota exceeded (HTTP 429). Wait ~60s or enable Pay-As-You-Go in Google AI Studio."
+            ? "Gemini API quota exceeded (HTTP 429). Wait ~60s or check billing in Google AI Studio."
             : `Batch ${idx + 1} search failed`,
           quotaExceeded: single.sawQuota429,
           details: single.errors.slice(0, 2).join(" | ")
@@ -770,7 +774,6 @@ async function handleDiscover(request, env) {
     );
   }
 
-  // Fallback: run all 4 parallel regional batches at once if no batchIdx is provided
   const batchResults = await Promise.all(
     batchConfigs.map((focus, idx) => runBatchDiscovery(env, payload, focus, idx))
   );
