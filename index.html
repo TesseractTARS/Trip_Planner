@@ -97,6 +97,11 @@
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="last-updated-text">Updated Daily</span>
         </span>
+
+        <button type="button" id="btn-shuffle-dynamic" title="Discover fresh cities & stays for your current filters" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold transition shadow-sm cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
+          <span>Discover New</span>
+        </button>
       </div>
     </div>
 
@@ -701,6 +706,197 @@ const FALLBACK_DATA = {
       }
     }
   ],
+  dynamicPool: [
+    {
+      id: "cartagena", name: "Cartagena, Colombia", short: "Cartagena", region: "Americas", nights: 7,
+      temp: "84°F sunny", nonstopFrom: ["MIA", "ATL", "JFK"], noPassport: false,
+      flightsPerPerson: { ORD: 425, DFW: 395, JFK: 375, LAX: 475, ATL: 350, MIA: 255, DEN: 455, SEA: 515 },
+      img: "https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80",
+      foodCost: 370, transportCost: 110,
+      transportMode: "15-min CTG airport Uber ($6–$10) + walkable Walled City & Getsemaní",
+      foodNote: "Ceviche bars, rooftop cocktails & Getsemaní street eats stay very budget-friendly.",
+      summary: "Bougainvillea-draped colonial walls, sunset ramparts, salsa courtyards, and quick boat hops to Rosario coral islands.",
+      coords: [10.4236, -75.5478],
+      tags: { warmWater: true, mountain: false, europe: false, cheap: true, privacy: true, easyTransit: true, foodie: true, nightlife: true, city: true, noPassport: false, winter: false },
+      transitIntel: { score: 9.0, label: "9.0/10 · 15-Min Airport Uber + Walkable Old Town", risk: "low", airportToStay: "CTG → Walled City/Getsemaní: Uber $6–$11 (15 min).", frequency: "Uber & taxis 24/7 right outside CTG.", localMoving: "Walled City & Getsemaní are compact and walkable; $3–$5 Ubers.", missWarning: "Agree on boat transfer times before heading to nearby islands." },
+      doorToDoor: {
+        arrivalSteps: ["Exit CTG arrivals → request Uber ($6–$11, 15 min) straight into Getsemaní or Walled City."],
+        groceries: "Carulla & local neighborhood markets are a 5–8 min walk.",
+        diningAccess: "Plaza de la Trinidad & Calle del Arsenal are packed with restaurants within 2–7 min on foot.",
+        quickHops: [
+          { to: "CTG Airport ↔ Walled City", mode: "Uber", time: "15 min", cost2: "$9 OW" },
+          { to: "Rosario Islands Boat", mode: "Speedboat transfer", time: "50 min", cost2: "$65 RT" },
+          { to: "Bocagrande Beach", mode: "Uber", time: "12 min", cost2: "$8 RT" },
+          { to: "Carulla Market", mode: "Walk", time: "6 min", cost2: "$0" }
+        ],
+        dayLegs: { arrive: { route: "Uber from CTG to Getsemaní/Walled City", cost: 9 }, depart: { route: "Uber back to CTG Airport", cost: 9 }, walk: { route: "100% walkable Walled City & Getsemaní murals", cost: 0 }, metro: { route: "Short Ubers ($4–$6) to Bocagrande or piers", cost: 10 }, daytrip: { route: "Speedboat shuttle to Rosario Islands", cost: 65 } }
+      },
+      attractions: [
+        { kw: "rosario|island|snorkel|boat", label: "Rosario Islands Day Boat (~$35/pp)", cost: 70 },
+        { kw: "castle|san felipe|fort", label: "Castillo San Felipe Entry (~$8/pp)", cost: 16 },
+        { kw: "mud|totumo|volcano", label: "Totumo Mud Volcano Trip (~$25/pp)", cost: 50 }
+      ],
+      stays: [
+        { type: "hotel", name: "Hotel Casa La Factoría (Getsemaní)", rating: "4.7★ (510)", cost: 560, priceType: "Est. 7-night total w/ tax", highlight: "Courtyard pool steps from Getsemaní's lively plazas", url: "https://www.google.com/travel/hotels?q=Hotel+Casa+La+Factoria+Cartagena", img: "https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80" },
+        { type: "airbnb", name: "Colonial Courtyard Loft (Walled City)", rating: "4.93★ (142)", cost: 790, priceType: "Est. 7-night total (all fees incl.)", highlight: "High beams, plunge pool & shaded terrace inside the walls", url: "https://www.airbnb.com/s/Walled-City--Cartagena/homes", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" }
+      ],
+      itineraries: {
+        relaxing: [
+          ["Arrive CTG → Walled City", "15-min Uber in; unpack and sip fresh tropical juice.", "Sunset atop Café del Mar ramparts."],
+          ["Getsemaní Slow Morning", "Coffee & pastries around Plaza de la Trinidad.", "Courtyard pool afternoon & seafood dinner."],
+          ["Rosario Islands Beach Escape", "Easy morning boat to calm coral coves.", "Relaxed evening inside the walls."],
+          ["Artisan Shops & Plazas", "Wander shaded plazas and craft boutiques.", "Rooftop cocktails at sunset."],
+          ["Bocagrande Beach & Spa", "Poolside or beach lounger + evening massage.", "Casual ceviche dinner."],
+          ["Horse-Drawn / Sunset Stroll", "Golden-hour walk along the sea wall.", "Farewell Colombian dinner."],
+          ["Departure", "Quick 15-min Uber to CTG.", "Fly home."]
+        ],
+        mixed: [
+          ["Arrive → Getsemaní", "Stroll colorful umbrella streets & murals.", "Plaza de la Trinidad street food."],
+          ["Castillo San Felipe & Old Town", "Morning fortress climb + Cathedral & plazas.", "Sunset rampart drinks."],
+          ["Rosario Islands Day Trip", "Boat out to crystal water & reef snorkeling.", "Return for seafood dinner."],
+          ["Totumo Mud Volcano", "Half-day excursion to the mineral mud crater.", "Salsa night in Getsemaní."],
+          ["Manga & Waterfront Walk", "Bayfront breeze & historic mansions.", "Tapas & cocktails."],
+          ["Market & Craft Crawl", "Local fruit & artisan market finds.", "Farewell tasting menu."],
+          ["Departure", "Uber to CTG.", "Fly home."]
+        ],
+        attractions: [
+          ["Arrive → Fort & Ramparts", "San Felipe Castle & full historic circuit.", "Nightlife in Getsemaní."],
+          ["Rosario Islands Snorkel Loop", "Full-day island & reef boat tour.", "Evening ceviche crawl."],
+          ["Totumo Volcano + Beach", "Mud crater soak + coastal afternoon.", "Live music."],
+          ["Historic Museums & Plazas", "Gold/naval spots & colonial churches.", "Rooftop nightcap."],
+          ["Baru / Beach Club Day", "Island beach day trip.", "Sunset dinner."],
+          ["Sunset Sail & Old Town", "Bay sail at dusk + street food.", "Farewell night."],
+          ["Departure", "Uber to CTG.", "Fly home."]
+        ]
+      }
+    },
+    {
+      id: "seville", name: "Seville & Córdoba, Spain (6 nts)", short: "Seville", region: "Europe", nights: 6,
+      temp: "68°F sunny", nonstopFrom: ["JFK", "MIA"], noPassport: false,
+      flightsPerPerson: { ORD: 515, DFW: 535, JFK: 425, LAX: 580, ATL: 520, MIA: 485, DEN: 560, SEA: 590 },
+      img: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80",
+      foodCost: 410, transportCost: 90,
+      transportMode: "Airport EA bus (€6) + walkable Santa Cruz/Triana + €15 AVE train to Córdoba",
+      foodNote: "Generous Andalusian tapas & cañas keep dining lively and affordable.",
+      summary: "Orange-blossom courtyards, Moorish tile palaces, flamenco nights, and 45-minute high-speed trains to Córdoba.",
+      coords: [37.3891, -5.9845],
+      tags: { warmWater: false, mountain: false, europe: true, cheap: true, privacy: true, easyTransit: true, foodie: true, nightlife: true, city: true, noPassport: false, winter: false },
+      transitIntel: { score: 9.5, label: "9.5/10 · Direct Airport Bus + High-Speed Rail", risk: "low", airportToStay: "SVQ → Center: EA Airport Bus (€6, 35 min) or taxi ~€25.", frequency: "EA bus every 20–30 min; AVE trains hourly to Córdoba.", localMoving: "Flat walkable center + €1.40 tram + €5–$8 Uber/Bolt.", missWarning: "Book Alcázar & Mezquita tickets ahead for peak spring hours." },
+      doorToDoor: {
+        arrivalSteps: ["Exit SVQ arrivals → board EA Airport Bus (€6, tap card) to Prado de San Sebastián or Plaza de Armas (35 min)."],
+        groceries: "Mercadona, Día & neighborhood fruit shops are within a 4–7 min walk.",
+        diningAccess: "Santa Cruz, Arenal & Triana tapas bars are 2–10 min on foot.",
+        quickHops: [
+          { to: "SVQ Airport ↔ Center", "mode: "EA Bus / Taxi", "time": "35 min", "cost2": "$13 OW" },
+          { to: "Córdoba Mosque-Cathedral", "mode: "AVE High-Speed Train", "time": "45 min", "cost2": "$34 RT" },
+          { to: "Triana Tapas Quarter", "mode: "Walk across bridge", "time": "10 min", "cost2": "$0" },
+          { to: "Mercadona Grocery", "mode: "Walk", "time": "5 min", "cost2": "$0" }
+        ],
+        dayLegs: { arrive: { route: "EA Airport Bus (€6/pp) to Seville center", cost: 13 }, depart: { route: "EA Airport Bus or taxi back to SVQ", cost: 13 }, walk: { route: "100% walkable Santa Cruz, Arenal & Triana", cost: 0 }, metro: { route: "Tram/bus or short taxi hop", cost: 8 }, daytrip: { route: "45-min high-speed train to Córdoba", cost: 34 } }
+      },
+      attractions: [
+        { kw: "alcázar|palace|cathedral", label: "Real Alcázar & Cathedral Tickets (~$22/pp)", cost: 44 },
+        { kw: "córdoba|mezquita|train", label: "Córdoba Train & Mezquita Entry (~$28/pp)", cost: 56 },
+        { kw: "flamenco", label: "Intimate Flamenco Show (~$28/pp)", cost: 56 }
+      ],
+      stays: [
+        { type: "hotel", name: "Hotel Casa 1800 Sevilla (Santa Cruz)", rating: "4.8★ (1,940)", cost: 840, priceType: "Est. 6-night total w/ tax", highlight: "Rooftop plunge pool facing the cathedral & free afternoon tea", url: "https://www.google.com/travel/hotels?q=Hotel+Casa+1800+Sevilla", img: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80" },
+        { type: "airbnb", name: "Patio Apartment near Plaza del Salvador", rating: "4.94★ (215)", cost: 710, priceType: "Est. 6-night total (all fees incl.)", highlight: "Bright central apartment steps from tapas & orange squares", url: "https://www.airbnb.com/s/Seville--Spain/homes", img: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" }
+      ],
+      itineraries: {
+        relaxing: [
+          ["Arrive SVQ → Seville", "Airport bus in; stroll shady plazas & orange trees.", "Slow tapas & sherry in Santa Cruz."],
+          ["Maria Luisa Park & Plaza", "Leisurely walk around Plaza de España & gardens.", "Sunset drinks overlooking the river."],
+          ["Triana Ceramics & Walk", "Cross the river to Triana for pottery & riverside lunch.", "Quiet evening stroll."],
+          ["Córdoba Day Trip", "45-min train to Córdoba's flower patios & Roman bridge.", "Return to Seville for dinner."],
+          ["Rooftop & Hammam", "Afternoon rooftop sun & optional Arab bath soak.", "Evening tapas."],
+          ["Flamenco & Farewell", "Intimate flamenco performance.", "Farewell Andalusian dinner."],
+          ["Departure", "Morning coffee; EA bus to SVQ.", "Fly home."]
+        ],
+        mixed: [
+          ["Arrive → Old Town", "Settle in; walk Cathedral exterior & riverfront.", "Tapas crawl."],
+          ["Real Alcázar + Cathedral", "Morning palaces & gardens + Giralda tower.", "Flamenco night."],
+          ["Córdoba Mosque-Cathedral", "Fast train to Córdoba + historic Jewish quarter.", "Return for dinner."],
+          ["Plaza de España + Triana", "Plaza de España tiles + Triana market & tapas.", "Evening wine."],
+          ["Setas de Sevilla + Alfalfa", "Panoramic wooden Setas walkway + Alfalfa squares.", "Dinner in Arenal."],
+          ["Art & Gardens", "Fine Arts Museum & shaded courtyards.", "Farewell feast."],
+          ["Departure", "EA bus to SVQ.", "Fly home."]
+        ],
+        attractions: [
+          ["Arrive → Historic Center", "Cathedral, Archivo de Indias & Santa Cruz.", "Tapas & flamenco."],
+          ["Alcázar + Setas + Triana", "Full palace gardens, Setas & Triana district.", "Late tapas."],
+          ["Córdoba Full Day", "Mezquita-Cathedral, Alcázar de los Reyes & patios.", "Return to Seville."],
+          ["Itálica Roman Ruins", "Quick trip to Roman amphitheater & mosaics.", "Evening drinks."],
+          ["Flamenco & Museums", "Cultural tour + evening tablao show.", "Farewell dinner."],
+          ["Plaza de España & Park", "Rowboat at Plaza de España + historic sights.", "Final night."],
+          ["Departure", "EA bus to SVQ.", "Fly home."]
+        ]
+      }
+    },
+    {
+      id: "montego", name: "Montego Bay & Negril, Jamaica", short: "Montego Bay", region: "Caribbean", nights: 7,
+      temp: "84°F sunny", nonstopFrom: ["ORD", "DFW", "JFK", "ATL", "MIA", "DEN"], noPassport: false,
+      flightsPerPerson: { ORD: 365, DFW: 380, JFK: 320, LAX: 490, ATL: 310, MIA: 235, DEN: 425, SEA: 525 },
+      img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+      foodCost: 410, transportCost: 145,
+      transportMode: "Pre-arranged MBJ transfer + Negril Seven Mile Beach & Rick's Cafe hops",
+      foodNote: "Jerk chicken spots, patties & beachside grills deliver big flavor on a sensible budget.",
+      summary: "Seven Mile Beach powder sand, turquoise Caribbean water, lush blue-hole waterfalls, and iconic cliff sunsets.",
+      coords: [18.4762, -77.8939],
+      tags: { warmWater: true, mountain: false, europe: false, cheap: true, privacy: true, easyTransit: true, foodie: true, nightlife: true, city: false, noPassport: false, winter: false },
+      transitIntel: { score: 8.0, label: "8.0/10 · Pre-Booked MBJ Transfer + Beach Hops", risk: "low", airportToStay: "MBJ → Hip Strip/Negril: Pre-booked shuttle/driver $25–$65 (15–80 min).", frequency: "Licensed transfers 24/7; route taxis for short hops.", localMoving: "Hip Strip & Seven Mile Beach are walkable; pre-arranged drivers for day trips.", missWarning: "Use only JUTA / Knutsford / pre-booked transfers rather than unlicensed taxis." },
+      doorToDoor: {
+        arrivalSteps: ["Clear MBJ customs → meet your licensed transfer driver or Knutsford coach outside arrivals."],
+        groceries: "MegaMart & local fruit stands are easy stops near town.",
+        diningAccess: "Beachfront grills, jerk shacks & resort dining are steps from the sand.",
+        quickHops: [
+          { to: "MBJ Airport ↔ Hip Strip", mode: "Licensed transfer", "time": "15 min", "cost2": "$25 OW" },
+          { to: "Negril Seven Mile Beach", mode: "Coach / Private car", "time": "75 min", "cost2": "$70 RT" },
+          { to: "Blue Hole / Dunn's Falls", "mode: "Guided transfer", "time": "90 min", "cost2": "$80 RT" },
+          { to: "Grocery & Patties", mode: "Walk / Route taxi", "time": "10 min", "cost2": "$6 RT" }
+        ],
+        dayLegs: { arrive: { route: "Licensed MBJ airport transfer", cost: 28 }, depart: { route: "Licensed return transfer to MBJ", cost: 28 }, walk: { route: "Walkable beach & Hip Strip", cost: 0 }, metro: { route: "Short transfer / route taxi hops", cost: 16 }, daytrip: { route: "Day transfer to Negril or waterfall pools", cost: 73 } }
+      },
+      attractions: [
+        { kw: "blue hole|falls|waterfall", label: "River Falls / Blue Hole Entry (~$25/pp)", cost: 50 },
+        { kw: "catamaran|snorkel|reef", label: "Reef Snorkel & Sunset Cruise (~$55/pp)", cost: 110 },
+        { kw: "rick|cliff|negril", label: "West End Cliff Sunset & Cove (~$12/pp)", cost: 24 }
+      ],
+      stays: [
+        { type: "hotel", name: "S Hotel Montego Bay — Boutique All-Inclusive", rating: "4.6★ (1,820)", cost: 1290, priceType: "Est. 7-night All-Inclusive total", highlight: "Hip Strip plunge pool, beach club & dining included", url: "https://www.google.com/travel/hotels?q=S+Hotel+Montego+Bay", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" },
+        { type: "airbnb", name: "Ocean-Breeze Villa Suite (Montego Bay)", rating: "4.9★ (94)", cost: 760, priceType: "Est. 7-night total (all fees incl.)", highlight: "Tropical garden, balcony & quick access to beaches", url: "https://www.airbnb.com/s/Montego-Bay--Jamaica/homes", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" }
+      ],
+      itineraries: {
+        relaxing: [
+          ["Arrive MBJ → Beachfront", "Easy transfer in; sink toes into warm sand.", "Sunset cocktails & jerk chicken."],
+          ["Seven Mile Beach Lounge", "Slow morning swim and beach umbrella relaxation.", "Casual beach grill dinner."],
+          ["Pool & Spa Afternoon", "Read by the water and enjoy a calm afternoon.", "Early night under the stars."],
+          ["West End Cliff Sunset", "Scenic afternoon at West End cliffs.", "Seafood dinner."],
+          ["Coral Cove Swim", "Calm morning snorkel in clear water.", "Relaxed evening."],
+          ["Market & Waterfront Walk", "Pick up local coffee and crafts.", "Farewell dinner."],
+          ["Departure", "Transfer back to MBJ.", "Fly home."]
+        ],
+        mixed: [
+          ["Arrive → Hip Strip", "Settle in; ocean breeze walk.", "Jerk dinner."],
+          ["Reef Snorkel & Sunset Sail", "Morning coral snorkel + afternoon sail.", "Beach bar evening."],
+          ["Negril Beach & Cliffs", "White sand morning + cliff sunset.", "Return for dinner."],
+          ["Waterfall & Jungle Pools", "Morning dip in clear river pools.", "Relaxed evening."],
+          ["Beach Club & Kayaks", "Paddleboard and swim day.", "Live music night."],
+          ["Local Food Crawl", "Patties, festivals & fresh seafood.", "Farewell dinner."],
+          ["Departure", "Transfer to MBJ.", "Fly home."]
+        ],
+        attractions: [
+          ["Arrive → Coastal Tour", "Shoreline orientation & sunset view.", "Evening grill."],
+          ["Waterfall + Blue Hole Day", "Full waterfall & river adventure.", "Dinner out."],
+          ["Catamaran Reef Excursion", "Snorkel stop + coastal cruise.", "Nightlife."],
+          ["Negril Full Day", "Seven Mile Beach + cliffside coves.", "Late dinner."],
+          ["Mountain & River Trail", "Scenic inland excursion.", "Casual dinner."],
+          ["Water Sports & Sunset", "Kayak, snorkel & farewell meal.", "Farewell night."],
+          ["Departure", "Transfer to MBJ.", "Fly home."]
+        ]
+      }
+    }
+  ],
   wyrQuestions: [
     { q: "Wake up to your dream view—which one wins?", a: { title: "Turquoise Ocean & Warm Sand", desc: "Swimming in 80°F water, beach clubs, coastal coves & boat days.", icon: "waves", weights: { warmWater: 5, winter: -3 } }, b: { title: "Volcanoes, Snowy Peaks or Historic Skylines", desc: "Dramatic mountains, hot springs, cobblestone hills & epic vistas.", icon: "mountain", weights: { mountain: 4, city: 2 } } },
     { q: "Ideal afternoon temperature?", a: { title: "75°F–88°F Warm Tropics & Shorts", desc: "Sunscreen, cold drinks on a balcony, poolside heat & warm nights.", icon: "sun", weights: { europe: -3, winter: -4, warmWater: 2 } }, b: { title: "35°F–65°F Crisp Spring or Snowy Mountains", desc: "Walking historic European cities without sweating, or cozy hot tubs.", icon: "cloud-sun", weights: { europe: 4, winter: 3 } } },
@@ -717,8 +913,17 @@ const FALLBACK_DATA = {
 
 // ==================== 2. GLOBAL APP STATE & DYNAMIC USER CONFIG ====================
 let DESTINATIONS = [];
+let DYNAMIC_POOL = [];
 let WYR_QUESTIONS = [];
 let DATA_META = { lastUpdated: "2026-12-07", source: "Built-In Starter Catalog" };
+
+const userConfig = {
+  airport: "DFW",
+  travelers: 2,
+  groundCap: 1500,
+  flightCap: 2100,
+  discoverySeed: 0
+};
 
 const userConfig = {
   airport: "DFW",
@@ -779,6 +984,64 @@ function getScaledStayCost(s) {
   return Math.round((Number(s.cost) || 0) * getRoomsNeeded());
 }
 
+function getDynamicStays(d) {
+  const baseStays = Array.isArray(d.stays) ? [...d.stays] : [];
+  const rooms = getRoomsNeeded();
+  const seed = userConfig.discoverySeed;
+  const nightCount = d.nights || 7;
+  const archetypes = [
+    {
+      type: "airbnb",
+      suffix: "Panoramic Terrace Loft",
+      rating: "4.95★ (180)",
+      mult: 1.05,
+      priceType: `Est. ${nightCount}-night total (all fees incl.)`,
+      highlight: `Full kitchen, balcony & flexible space for ${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""}`,
+      url: `https://www.airbnb.com/s/${encodeURIComponent(d.name)}/homes`,
+      img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      type: "hotel",
+      suffix: "Boutique Central Hotel",
+      rating: "4.7★ (890)",
+      mult: 0.96,
+      priceType: `Est. ${nightCount}-night total w/ tax`,
+      highlight: `Prime walkable location near dining & transit (${rooms} room${rooms > 1 ? "s" : ""})`,
+      url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(d.short + " boutique hotel")}`,
+      img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      type: "resort",
+      suffix: "Coastal Escape & Pool Club",
+      rating: "4.8★ (640)",
+      mult: 1.24,
+      priceType: `Est. ${nightCount}-night total w/ tax`,
+      highlight: "Poolside lounging, on-site dining & resort amenities",
+      url: `https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(d.short + " resort")}`,
+      img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+    }
+  ];
+
+  if (seed > 0) {
+    const picked = archetypes[(seed - 1) % archetypes.length];
+    const anchorCost = (baseStays[0] && Number(baseStays[0].cost)) || 750;
+    const synthCost = Math.max(260, Math.round(anchorCost * picked.mult));
+    const synthStay = {
+      type: picked.type,
+      name: `${d.short} ${picked.suffix} #${seed}`,
+      rating: picked.rating,
+      cost: synthCost,
+      priceType: picked.priceType,
+      highlight: picked.highlight,
+      url: picked.url,
+      img: picked.img
+    };
+    const rotated = baseStays.map((s, idx) => baseStays[(idx + seed) % baseStays.length]);
+    return [synthStay, ...rotated.slice(0, 2)];
+  }
+  return baseStays;
+}
+
 function getScaledFood(d) {
   return Math.round(((Number(d.foodCost) || 350) / 2) * userConfig.travelers);
 }
@@ -824,7 +1087,8 @@ function getDestAttractionsCost(dest, pace = "mixed") {
 }
 
 function getDestTotal(d, stayIdx = 0) {
-  const s = d.stays[stayIdx] || d.stays[0];
+  const stays = getDynamicStays(d);
+  const s = stays[stayIdx] || stays[0];
   const isAI = s.type === "resort" && /all-inclusive/i.test(s.name) && !/room-only/i.test(s.name);
   const food = isAI ? 0 : getScaledFood(d);
   return getScaledStayCost(s) + food + getScaledTransport(d) + getDestAttractionsCost(d, "mixed");
@@ -872,7 +1136,14 @@ function rerenderAll() {
   populateDropdowns();
   populateStayDropdown();
   populateByoDropdowns();
-  switchTab(state.activeTab);
+  if (state.activeTab === "overview") renderOverview();
+  if (state.activeTab === "gallery") renderGallery();
+  if (state.activeTab === "quiz") renderQuiz();
+  if (state.activeTab === "summary") renderSummary();
+  if (state.activeTab === "itinerary") renderItinerary();
+  if (state.activeTab === "builder") renderBuilder();
+  if (state.activeTab === "matrix") renderMatrix();
+  if (window.lucide) lucide.createIcons();
 }
 
 function renderOverview() {
@@ -880,7 +1151,7 @@ function renderOverview() {
   const underBoth = DESTINATIONS.filter(d => getDestTotal(d) <= userConfig.groundCap && getFlightCost(d) <= userConfig.flightCap);
   const cheapestGround = [...DESTINATIONS].sort((a, b) => getDestTotal(a) - getDestTotal(b))[0];
   const cheapestFlight = [...DESTINATIONS].sort((a, b) => getFlightCost(a) - getFlightCost(b))[0];
-  const totalStays = DESTINATIONS.reduce((sum, d) => sum + d.stays.length, 0);
+  const totalStays = DESTINATIONS.reduce((sum, d) => sum + getDynamicStays(d).length, 0);
 
   document.getElementById("overview-kpis").innerHTML = `
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
@@ -899,9 +1170,9 @@ function renderOverview() {
       <p class="text-xs text-slate-600 mt-1">${cheapestGround.short}: stay, food, transit &amp; tickets (${getRoomsNeeded()} room${getRoomsNeeded() > 1 ? 's' : ''}).</p>
     </div>
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Curated Stays Tracked</p>
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Active Stays &amp; Cities</p>
       <p class="text-3xl font-extrabold text-slate-900 mt-1">${totalStays} Stays</p>
-      <p class="text-xs text-slate-600 mt-1">Catalog refreshed: <strong>${DATA_META.lastUpdated}</strong>.</p>
+      <p class="text-xs text-slate-600 mt-1">${DESTINATIONS.length} cities · Refreshed <strong>${DATA_META.lastUpdated}</strong>.</p>
     </div>
   `;
 
@@ -919,7 +1190,7 @@ function renderOverview() {
     data: {
       labels: sorted.map(d => d.short + (d.nights === 6 ? " (6n)" : "")),
       datasets: [
-        { label: `Best Stay (${getRoomsNeeded()} rm)`, data: sorted.map(d => getScaledStayCost(d.stays[0])), backgroundColor: "#0D7A7A", borderRadius: 4 },
+        { label: `Best Stay (${getRoomsNeeded()} rm)`, data: sorted.map(d => getScaledStayCost(getDynamicStays(d)[0])), backgroundColor: "#0D7A7A", borderRadius: 4 },
         { label: "Est. Food & Drinks", data: sorted.map(d => getScaledFood(d)), backgroundColor: "#4E6E8E", borderRadius: 4 },
         { label: "Safest Transport", data: sorted.map(d => getScaledTransport(d)), backgroundColor: "#C85A32", borderRadius: 4 },
         { label: "Attractions (Mixed)", data: sorted.map(d => getDestAttractionsCost(d, "mixed")), backgroundColor: "#D97706", borderRadius: 4 }
@@ -989,12 +1260,107 @@ function populateDropdowns() {
 
 function populateStayDropdown() {
   const d = DESTINATIONS.find(x => x.id === state.selectedDestId) || DESTINATIONS[0];
+  const stays = getDynamicStays(d);
   const staySel = document.getElementById("itin-stay-select");
-  staySel.innerHTML = d.stays.map((s, idx) =>
+  staySel.innerHTML = stays.map((s, idx) =>
     `<option value="${idx}">${s.name} ($${getScaledStayCost(s).toLocaleString()})</option>`
   ).join("");
-  if (state.selectedStayIdx >= d.stays.length) state.selectedStayIdx = 0;
+  if (state.selectedStayIdx >= stays.length) state.selectedStayIdx = 0;
   staySel.value = String(state.selectedStayIdx);
+}
+
+function renderGallery() {
+  const container = document.getElementById("gallery-grid");
+  let cards = [];
+
+  DESTINATIONS.forEach(d => {
+    if (state.galleryDest !== "all" && d.id !== state.galleryDest) return;
+    const ti = d.transitIntel;
+    const fl = getFlightCost(d);
+    const stays = getDynamicStays(d);
+    stays.forEach((s, idx) => {
+      if (state.galleryFilter !== "all" && s.type !== state.galleryFilter) return;
+      const numRating = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 0;
+      if (state.galleryTopOnly && numRating < 4.7) return;
+      const typeLabel = s.type === "airbnb" ? "Airbnb / Rental" : (s.type === "resort" ? "All-Inclusive" : "Boutique Hotel");
+      const badgeCls = s.type === "resort" ? "bg-slate-900/85" : (s.type === "airbnb" ? "bg-teal-800/90" : "bg-sky-800/90");
+      cards.push(`
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
+          <div class="relative h-44 bg-slate-200 overflow-hidden">
+            <img src="${s.img || d.img}" alt="${s.name}" onerror="this.onerror=null;this.src='${placeholderImg(d.short)}'" class="w-full h-full object-cover">
+            <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold ${badgeCls} text-white">${typeLabel}</span>
+            <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full text-xs font-bold bg-white/90 text-slate-900">${d.short}</span>
+          </div>
+          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">${s.rating} · ${userConfig.airport} Flights ~$${fl.toLocaleString()}</span>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mt-0.5">${s.name}</h3>
+              <p class="text-xs text-slate-600 mt-1.5">${s.highlight}</p>
+              ${ti ? `<div class="mt-2 p-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700"><span class="font-bold ${ti.risk === 'high' ? 'text-rose-700' : (ti.risk === 'med' ? 'text-amber-700' : 'text-emerald-700')}">${ti.label}</span><br>${ti.airportToStay}</div>` : ""}
+            </div>
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <div>
+                <p class="text-base font-extrabold text-slate-900">$${getScaledStayCost(s).toLocaleString()}</p>
+                <p class="text-[11px] text-slate-500">${getRoomsNeeded()} room${getRoomsNeeded() > 1 ? 's' : ''} · ${s.priceType}</p>
+              </div>
+              <div class="flex gap-1.5">
+                <button type="button" data-open-dest="${d.id}" data-open-stay="${idx}" class="open-itin-btn px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold hover:bg-teal-100 transition">Itinerary</button>
+                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-teal-700 transition">Check Price ↗</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      `);
+    });
+  });
+
+  container.innerHTML = cards.length ? cards.join("") : '<p class="text-sm text-slate-500 col-span-full py-8 text-center">No stays match that filter—try selecting "All Types".</p>';
+  container.querySelectorAll(".open-itin-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      state.selectedDestId = btn.dataset.openDest;
+      state.selectedStayIdx = Number(btn.dataset.openStay) || 0;
+      document.getElementById("itin-dest-select").value = state.selectedDestId;
+      populateStayDropdown();
+      switchTab("itinerary");
+    });
+  });
+}
+
+// ==================== 6. WOULD YOU RATHER MATCHMAKER ====================
+function getStayTraits(dest, stay) {
+  const txt = (stay.name + " " + stay.highlight + " " + stay.priceType).toLowerCase();
+  const stays = getDynamicStays(dest);
+  const minCost = Math.min(...stays.map(x => x.cost));
+  return {
+    scenicView: /view|ocean|volcano|piton|acropolis|lakefront|rooftop|balcony|terrace|sunset/i.test(txt),
+    highPrivacy: /private|cabin|villa|bungalow|eco-house|loft|suite/i.test(txt) || stay.type === "airbnb",
+    budgetSaver: stay.cost <= minCost + 120 || stay.cost <= 700,
+    kitchenAirbnb: stay.type === "airbnb" || /kitchen|kitchenette|apartment|studio/i.test(txt),
+    hotelPerks: stay.type === "hotel" || stay.type === "resort" || /breakfast|boutique|hacienda|5★/i.test(txt),
+    poolWater: /pool|jacuzzi|hot tub|beach|lakefront|waterfront/i.test(txt),
+    walkableHub: /walk|centro|plaka|rossio|trastevere|condesa|roma|old montreal|old town|romántica/i.test(txt)
+  };
+}
+
+function getBestMatchedStayForDest(dest, stayPrefs) {
+  const stays = getDynamicStays(dest);
+  if (!stayPrefs || Object.keys(stayPrefs).length === 0) return { stay: stays[0], stayIdx: 0, badges: [] };
+  let bestIdx = 0, bestScore = -999, bestBadges = [];
+  const lblMap = { scenicView: "Scenic Views", highPrivacy: "High Privacy", budgetSaver: "Budget Saver", kitchenAirbnb: "Kitchen / Airbnb", hotelPerks: "Boutique Perks", poolWater: "Pool / Water", walkableHub: "Walkable Hub" };
+
+  stays.forEach((s, idx) => {
+    const tr = getStayTraits(dest, s);
+    let sc = 0;
+    const matchedLabels = [];
+    Object.keys(stayPrefs).forEach(k => {
+      if (tr[k] && stayPrefs[k] > 0) { sc += stayPrefs[k] * 3; if (lblMap[k]) matchedLabels.push(lblMap[k]); }
+    });
+    if (getDestTotal(dest, idx) <= userConfig.groundCap) sc += 5;
+    const rNum = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 4.5;
+    sc += (rNum - 4.4) * 6;
+    if (sc > bestScore) { bestScore = sc; bestIdx = idx; bestBadges = [...new Set(matchedLabels)].slice(0, 3); }
+  });
+  return { stay: stays[bestIdx], stayIdx: bestIdx, badges: bestBadges };
 }
 
 function renderGallery() {
@@ -1285,7 +1651,8 @@ function renderSummary() {
     if (!d) return "";
     const matchObj = state.lastQuizRanked.find(x => x.id === d.id);
     const stayIdx = (matchObj && typeof matchObj.stayIdx === "number") ? matchObj.stayIdx : 0;
-    const s = d.stays[stayIdx] || d.stays[0];
+    const stays = getDynamicStays(d);
+    const s = stays[stayIdx] || stays[0];
     const tot = getDestTotal(d, stayIdx);
     const fl = getFlightCost(d);
     const ti = d.transitIntel;
@@ -1302,7 +1669,7 @@ function renderSummary() {
           <div class="p-4 space-y-3 text-xs">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">${d.name}</h3>
-              <p class="text-slate-500">${d.temp} · ${d.nights} nights · ${d.stays.length} stays</p>
+              <p class="text-slate-500">${d.temp} · ${d.nights} nights · ${stays.length} stays</p>
               <p class="text-slate-700 mt-2 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">${d.summary || ''}</p>
             </div>
             <div class="grid grid-cols-2 gap-2 text-center">
@@ -1345,7 +1712,8 @@ function renderSummary() {
 // ==================== 8. PRE-MADE ITINERARIES & MAP ====================
 function renderItinerary() {
   const d = DESTINATIONS.find(x => x.id === state.selectedDestId) || DESTINATIONS[0];
-  const s = d.stays[state.selectedStayIdx] || d.stays[0];
+  const stays = getDynamicStays(d);
+  const s = stays[state.selectedStayIdx] || stays[0];
   const out = document.getElementById("itinerary-output");
 
   document.querySelectorAll(".pace-btn").forEach(btn => {
@@ -1618,9 +1986,10 @@ function populateByoDropdowns() {
   dSel.value = state.byoDestId;
 
   const d = DESTINATIONS.find(x => x.id === state.byoDestId) || DESTINATIONS[0];
+  const stays = getDynamicStays(d);
   const sSel = document.getElementById("byo-stay-select");
-  sSel.innerHTML = d.stays.map((s, idx) => `<option value="${idx}">${s.name} ($${getScaledStayCost(s).toLocaleString()})</option>`).join("");
-  if (state.byoStayIdx >= d.stays.length) state.byoStayIdx = 0;
+  sSel.innerHTML = stays.map((s, idx) => `<option value="${idx}">${s.name} ($${getScaledStayCost(s).toLocaleString()})</option>`).join("");
+  if (state.byoStayIdx >= stays.length) state.byoStayIdx = 0;
   sSel.value = String(state.byoStayIdx);
 }
 
@@ -1690,7 +2059,8 @@ function renderItinMap(dest, stay) {
 
 function renderBuilder() {
   const d = DESTINATIONS.find(x => x.id === state.byoDestId) || DESTINATIONS[0];
-  const s = d.stays[state.byoStayIdx] || d.stays[0];
+  const stays = getDynamicStays(d);
+  const s = stays[state.byoStayIdx] || stays[0];
   const plan = getByoPlan(d.id, d.nights);
   if (state.byoDayIdx >= d.nights) state.byoDayIdx = 0;
   const activeSlots = plan[state.byoDayIdx] || [];
@@ -1847,7 +2217,7 @@ function renderMatrix() {
 
   const sorted = [...DESTINATIONS].sort((a, b) => {
     if (state.matrixSort === "flight") return getFlightCost(a) - getFlightCost(b);
-    if (state.matrixSort === "stay") return getScaledStayCost(a.stays[0]) - getScaledStayCost(b.stays[0]);
+    if (state.matrixSort === "stay") return getScaledStayCost(getDynamicStays(a)[0]) - getScaledStayCost(getDynamicStays(b)[0]);
     if (state.matrixSort === "transport") return getScaledTransport(a) - getScaledTransport(b);
     if (state.matrixSort === "attractions") return getDestAttractionsCost(a, "mixed") - getDestAttractionsCost(b, "mixed");
     if (state.matrixSort === "reliability") return (b.transitIntel?.score || 0) - (a.transitIntel?.score || 0);
@@ -1855,7 +2225,7 @@ function renderMatrix() {
   });
 
   document.getElementById("matrix-tbody").innerHTML = sorted.map(d => {
-    const s = d.stays[0], tot = getDestTotal(d), fl = getFlightCost(d), ti = d.transitIntel;
+    const s = getDynamicStays(d)[0], tot = getDestTotal(d), fl = getFlightCost(d), ti = d.transitIntel;
     const badge = ti ? (ti.risk === "high" ? "bg-rose-100 text-rose-800" : (ti.risk === "med" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800")) : "bg-slate-100 text-slate-700";
     return `
       <tr class="hover:bg-slate-50">
@@ -1878,7 +2248,7 @@ function renderMatrix() {
   }).join("");
 
   document.getElementById("matrix-mobile-cards").innerHTML = sorted.map(d => {
-    const s = d.stays[0], tot = getDestTotal(d), fl = getFlightCost(d), ti = d.transitIntel;
+    const s = getDynamicStays(d)[0], tot = getDestTotal(d), fl = getFlightCost(d), ti = d.transitIntel;
     const badge = ti ? (ti.risk === "high" ? "bg-rose-100 text-rose-800" : (ti.risk === "med" ? "bg-amber-100 text-amber-800" : "bg-emerald-100 text-emerald-800")) : "bg-slate-100 text-slate-700";
     return `
       <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs">
@@ -1902,30 +2272,80 @@ function renderMatrix() {
 }
 
 // ==================== 11. DYNAMIC DATA BOOTSTRAP & EVENT LISTENERS ====================
+function composeDynamicDestinations(baseList, poolList) {
+  const seen = new Set();
+  const merged = [];
+  for (const item of [...baseList, ...(poolList || [])]) {
+    if (item && item.id && !seen.has(item.id)) {
+      seen.add(item.id);
+      merged.push(item);
+    }
+  }
+  const seed = userConfig.discoverySeed;
+  const scoreForUser = (d) => {
+    const fitsFlight = getFlightCost(d) <= userConfig.flightCap ? 10 : 0;
+    const fitsGround = getDestTotal(d) <= userConfig.groundCap ? 10 : 0;
+    const nonstopBonus = isNonstopFromSelected(d) ? 4 : 0;
+    const hashShift = ((d.id.charCodeAt(0) + seed * 7) % 11);
+    return fitsFlight + fitsGround + nonstopBonus + hashShift;
+  };
+  return merged.sort((a, b) => scoreForUser(b) - scoreForUser(a));
+}
+
 async function loadTripData() {
+  let baseList = FALLBACK_DATA.destinations;
+  let poolList = FALLBACK_DATA.dynamicPool || [];
+  let questions = FALLBACK_DATA.wyrQuestions;
+  let meta = { lastUpdated: FALLBACK_DATA.meta.lastUpdated, source: "Built-In Dynamic Catalog" };
+
   try {
     const res = await fetch("./data/trips.json", { cache: "no-cache" });
     if (res.ok) {
       const json = await res.json();
       if (Array.isArray(json.destinations) && json.destinations.length > 0) {
-        DESTINATIONS = json.destinations;
-        WYR_QUESTIONS = (Array.isArray(json.wyrQuestions) && json.wyrQuestions.length) ? json.wyrQuestions : FALLBACK_DATA.wyrQuestions;
-        DATA_META = { lastUpdated: (json.meta && json.meta.lastUpdated) || "Today", source: "Live ./data/trips.json Feed" };
-        return;
+        baseList = json.destinations;
+        if (Array.isArray(json.dynamicPool) && json.dynamicPool.length > 0) poolList = json.dynamicPool;
+        if (Array.isArray(json.wyrQuestions) && json.wyrQuestions.length > 0) questions = json.wyrQuestions;
+        meta = { lastUpdated: (json.meta && json.meta.lastUpdated) || "Today", source: "Live ./data/trips.json + Dynamic Pool" };
       }
     }
   } catch (_) {}
-  DESTINATIONS = FALLBACK_DATA.destinations;
-  WYR_QUESTIONS = FALLBACK_DATA.wyrQuestions;
-  DATA_META = { lastUpdated: FALLBACK_DATA.meta.lastUpdated, source: "Built-In Starter Catalog" };
+
+  WYR_QUESTIONS = questions;
+  DATA_META = meta;
+  DESTINATIONS = composeDynamicDestinations(baseList, poolList);
+  DYNAMIC_POOL = poolList;
+}
+
+function applyDynamicFilterSort() {
+  const currentSelected = state.selectedDestId;
+  const currentByo = state.byoDestId;
+  const allBase = DESTINATIONS;
+  DESTINATIONS = composeDynamicDestinations(allBase, []);
+  if (!DESTINATIONS.some(d => d.id === currentSelected)) state.selectedDestId = DESTINATIONS[0].id;
+  if (!DESTINATIONS.some(d => d.id === currentByo)) state.byoDestId = DESTINATIONS[0].id;
 }
 
 function wireEvents() {
-  document.getElementById("ctrl-airport").addEventListener("change", (e) => { userConfig.airport = e.target.value; rerenderAll(); });
-  document.getElementById("ctrl-travelers").addEventListener("change", (e) => { userConfig.travelers = Number(e.target.value) || 2; rerenderAll(); });
+  document.getElementById("ctrl-airport").addEventListener("change", (e) => { userConfig.airport = e.target.value; applyDynamicFilterSort(); rerenderAll(); });
+  document.getElementById("ctrl-travelers").addEventListener("change", (e) => { userConfig.travelers = Number(e.target.value) || 2; applyDynamicFilterSort(); rerenderAll(); });
   document.getElementById("ctrl-ground-cap").addEventListener("input", (e) => {
     userConfig.groundCap = Number(e.target.value) || 1500;
     document.getElementById("ctrl-ground-val").textContent = "$" + userConfig.groundCap.toLocaleString();
+    applyDynamicFilterSort();
+    rerenderAll();
+  });
+  document.getElementById("ctrl-flight-cap").addEventListener("input", (e) => {
+    userConfig.flightCap = Number(e.target.value) || 2100;
+    document.getElementById("ctrl-flight-val").textContent = "$" + userConfig.flightCap.toLocaleString();
+    applyDynamicFilterSort();
+    rerenderAll();
+  });
+  document.getElementById("btn-shuffle-dynamic").addEventListener("click", () => {
+    userConfig.discoverySeed += 1;
+    applyDynamicFilterSort();
+    state.selectedDestId = DESTINATIONS[0].id;
+    state.byoDestId = DESTINATIONS[0].id;
     rerenderAll();
   });
   document.getElementById("ctrl-flight-cap").addEventListener("input", (e) => {
