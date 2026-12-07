@@ -6,6 +6,7 @@
 
 const PRIMARY_MODEL = "gemini-2.5-flash";
 const FALLBACK_MODEL = "gemini-2.5-flash-lite";
+const SECONDARY_FALLBACK_MODEL = "gemini-3.5-flash-lite";
 
 const CURATED_IMAGES = {
   Americas: [
@@ -83,8 +84,8 @@ function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region, s
 
   const excludeClause =
     Array.isArray(excludeCities) && excludeCities.length > 0
-      ? `CRITICAL: Do NOT repeat ANY of these cities: ${excludeCities.join(", ")}. Pick 5 completely different cities.`
-      : "Pick 5 distinct, exciting, real-world destinations.";
+      ? `CRITICAL: Do NOT repeat ANY of these cities: ${excludeCities.join(", ")}. Pick 4 completely different cities.`
+      : "Pick 4 distinct, exciting, real-world destinations.";
 
   const targetGroundLow = Math.round(groundCap * 0.72);
   const targetGroundHigh = Math.round(groundCap * 0.97);
@@ -99,7 +100,7 @@ You are an expert live travel researcher. Search the web for current, realistic 
 - Detected Budget Tier: ${tier.name}
 
 GOAL:
-Find 5 REAL destinations around the world that travelers can fly to from ${airport} on ${startDate}–${endDate} within the $${flightCap} total flight cap AND enjoy an amazing ${tripNights}-night trip within the $${groundCap} ground cap.
+Find 4 REAL destinations around the world that travelers can fly to from ${airport} on ${startDate}–${endDate} within the $${flightCap} total flight cap AND enjoy an amazing ${tripNights}-night trip within the $${groundCap} ground cap.
 ${regionClause}
 ${excludeClause}
 
@@ -214,19 +215,19 @@ Return ONLY a raw, valid JSON object (no markdown fences, no commentary before o
       ],
       "itineraries": {
         "relaxing": [
-          ["Day 1 Title", "Daytime plan", "Evening plan"]
+          ["Day 1 Title", "Short daytime plan (max 10 words)", "Short evening plan (max 8 words)"]
         ],
         "mixed": [
-          ["Day 1 Title", "Daytime plan", "Evening plan"]
+          ["Day 1 Title", "Short daytime plan (max 10 words)", "Short evening plan (max 8 words)"]
         ],
         "attractions": [
-          ["Day 1 Title", "Daytime plan", "Evening plan"]
+          ["Day 1 Title", "Short daytime plan (max 10 words)", "Short evening plan (max 8 words)"]
         ]
       }
     }
   ]
 }
-Ensure each itinerary ("relaxing", "mixed", "attractions") has ${Math.min(tripNights, 7)} day arrays.
+Keep itinerary strings concise (under 12 words each) so the JSON stays compact. Ensure each itinerary ("relaxing", "mixed", "attractions") has ${Math.min(tripNights, 7)} day arrays.
 `.trim();
 }
 
@@ -408,12 +409,16 @@ async function callGemini(apiKey, model, promptText, useGoogleSearch) {
     contents: [{ role: "user", parts: [{ text: promptText }] }],
     generationConfig: {
       temperature: 0.7,
-      maxOutputTokens: 8192
+      maxOutputTokens: 16384
     }
   };
 
+  // Disable thinking tokens on 2.5 models so responses stay fast and never truncate JSON
+  if (model.startsWith("gemini-2.5")) {
+    bodyObj.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+  }
+
   if (useGoogleSearch) {
-    // Google Search grounding works best without forcing responseMimeType on some model revisions
     bodyObj.tools = [{ google_search: {} }];
   } else {
     bodyObj.generationConfig.responseMimeType = "application/json";
@@ -471,15 +476,17 @@ async function handleDiscover(request, env) {
   const promptText = buildPrompt(payload);
 
   // Strategy: 1) gemini-2.5-flash WITH Google Search Grounding
-  //           2) gemini-2.5-flash JSON mode (if grounding hits rate limit/tool error)
-  //           3) gemini-2.5-flash-lite JSON mode (last-resort fast fallback)
+  //           2) gemini-2.5-flash JSON mode
+  //           3) gemini-2.5-flash-lite JSON mode
+  //           4) gemini-3.5-flash-lite JSON mode
   const attempts = [
     { model: PRIMARY_MODEL, search: true },
     { model: PRIMARY_MODEL, search: false },
-    { model: FALLBACK_MODEL, search: false }
+    { model: FALLBACK_MODEL, search: false },
+    { model: SECONDARY_FALLBACK_MODEL, search: false }
   ];
 
-  let lastError = "Unknown error";
+  const attemptErrors = [];
 
   for (let i = 0; i < attempts.length; i++) {
     const { model, search } = attempts[i];
@@ -487,8 +494,8 @@ async function handleDiscover(request, env) {
       const res = await callGemini(env.GEMINI_API_KEY, model, promptText, search);
       if (!res.ok) {
         const errText = await res.text();
-        lastError = `${model} (search=${search}) HTTP ${res.status}: ${errText.slice(0, 300)}`;
-        await sleep(400);
+        attemptErrors.push(`${model}(search=${search}) HTTP ${res.status}: ${errText.slice(0, 180)}`);
+        await sleep(300);
         continue;
       }
 
@@ -499,7 +506,7 @@ async function handleDiscover(request, env) {
 
       const parsed = extractAndRepairJson(combinedText);
       if (!parsed || !Array.isArray(parsed.destinations) || parsed.destinations.length === 0) {
-        lastError = `${model} returned empty destinations array`;
+        attemptErrors.push(`${model}(search=${search}) returned empty destinations`);
         continue;
       }
 
@@ -513,13 +520,16 @@ async function handleDiscover(request, env) {
       const normalized = normalizeDestinations(parsed, payload, sources);
       return new Response(JSON.stringify(normalized), { status: 200, headers });
     } catch (err) {
-      lastError = `${model} (search=${search}) error: ${String(err)}`;
-      await sleep(300);
+      attemptErrors.push(`${model}(search=${search}) error: ${String(err)}`);
+      await sleep(250);
     }
   }
 
   return new Response(
-    JSON.stringify({ error: "All Gemini live search attempts failed", details: lastError }),
+    JSON.stringify({
+      error: "All Gemini live search attempts failed",
+      details: attemptErrors.join(" | ")
+    }),
     { status: 502, headers }
   );
 }
