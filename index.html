@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BreakRadar — Customizable Travel &amp; Spring Break Trip Planner</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<script src="https://cdn.tailwindcss.com"></script>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
-<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
+<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
+<link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
+<script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
+<script src="[https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js](https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js)"></script>
+<script src="[https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js](https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js)"></script>
+<link rel="stylesheet" href="[https://unpkg.com/leaflet@1.9.4/dist/leaflet.css](https://unpkg.com/leaflet@1.9.4/dist/leaflet.css)">
+<script src="[https://unpkg.com/leaflet@1.9.4/dist/leaflet.js](https://unpkg.com/leaflet@1.9.4/dist/leaflet.js)"></script>
 <style>
   body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F4F6F8; color: #111827; }
   .tab-btn.active { background: #0D7A7A; color: #FFFFFF; box-shadow: 0 2px 8px rgba(13,122,122,0.25); }
@@ -56,6 +56,32 @@
     #byo-map { height: 240px !important; }
     #itin-map { height: 220px !important; }
   }
+  /* Fallback rules in case Tailwind CDN is slow or blocked */
+  .max-w-7xl { max-width: 80rem; margin-left: auto; margin-right: auto; }
+  .px-3, .px-4, .px-6, .lg\:px-8 { padding-left: 1rem; padding-right: 1rem; }
+  .py-3, .py-4, .py-5, .py-6 { padding-top: 0.85rem; padding-bottom: 0.85rem; }
+  .space-y-6 > * + * { margin-top: 1.5rem; }
+  .space-y-4 > * + * { margin-top: 1rem; }
+  .space-y-3 > * + * { margin-top: 0.75rem; }
+  .gap-2 { gap: 0.5rem; }
+  .gap-3 { gap: 0.75rem; }
+  .gap-4 { gap: 1rem; }
+  .flex { display: flex; flex-wrap: wrap; align-items: center; }
+  .grid { display: grid; gap: 1rem; }
+  .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+  @media (min-width: 768px) {
+    .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  }
+  .bg-white { background-color: #ffffff; }
+  .bg-slate-950, .bg-slate-900 { background-color: #0f172a; color: #f8fafc; }
+  .text-white { color: #ffffff; }
+  .rounded-2xl { border-radius: 1rem; }
+  .rounded-xl { border-radius: 0.75rem; }
+  .border { border: 1px solid #e2e8f0; }
+  .hidden { display: none !important; }
+  #costChart { min-height: 360px; width: 100%; }
+  #flightChart { min-height: 260px; width: 100%; }
 </style>
 </head>
 <body class="min-h-screen antialiased overflow-x-hidden pb-20 md:pb-10">
@@ -479,7 +505,7 @@ const FALLBACK_DATA = {
       id: "pv", name: "Puerto Vallarta, Mexico", short: "Puerto Vallarta", region: "Americas", nights: 7,
       temp: "80°F sunny", nonstopFrom: ["ORD", "DFW", "LAX", "DEN", "SEA", "ATL"], noPassport: false,
       flightsPerPerson: { ORD: 410, DFW: 385, JFK: 460, LAX: 315, ATL: 405, MIA: 430, DEN: 365, SEA: 375 },
-      img: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80)",
       foodCost: 420, transportCost: 80,
       transportMode: "Walk over PVR bridge for Uber ($10) + $0.60 local bus + walkable Zona Romántica",
       foodNote: "Street tacos, happy-hour beach clubs & Zona Romántica dining keep daily spend low.",
@@ -505,9 +531,9 @@ const FALLBACK_DATA = {
         { kw: "zip|canopy", label: "Sierra Madre Canopy Adventure (~$65/pp)", cost: 130 }
       ],
       stays: [
-        { type: "hotel", name: "Hotel Tropicana (Beachfront Zona Romántica)", rating: "4.2★ (4,362)", cost: 595, priceType: "Est. 7-night total w/ tax", highlight: "Direct Playa Los Muertos beachfront, free beach cabanas & pool", url: "https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta", img: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80" },
-        { type: "airbnb", name: "Romantic Zone Studio (Rooftop Pool & Jacuzzi)", rating: "5.0★ (Superhost)", cost: 992, priceType: "Est. 7-night total (all fees incl.)", highlight: "Rooftop jacuzzi 2 blocks from Los Muertos Beach", url: "https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes", img: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" },
-        { type: "resort", name: "Plaza Pelicanos Club — All-Inclusive", rating: "4.1★ (6,050)", cost: 1473, priceType: "Est. 7-night All-Inclusive total", highlight: "All meals, drinks, pools & beach club included under $1,500", url: "https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" }
+        { type: "hotel", name: "Hotel Tropicana (Beachfront Zona Romántica)", rating: "4.2★ (4,362)", cost: 595, priceType: "Est. 7-night total w/ tax", highlight: "Direct Playa Los Muertos beachfront, free beach cabanas & pool", url: "[https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta](https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta)", img: "[https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80)" },
+        { type: "airbnb", name: "Romantic Zone Studio (Rooftop Pool & Jacuzzi)", rating: "5.0★ (Superhost)", cost: 992, priceType: "Est. 7-night total (all fees incl.)", highlight: "Rooftop jacuzzi 2 blocks from Los Muertos Beach", url: "[https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes](https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes)", img: "[https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80)" },
+        { type: "resort", name: "Plaza Pelicanos Club — All-Inclusive", rating: "4.1★ (6,050)", cost: 1473, priceType: "Est. 7-night All-Inclusive total", highlight: "All meals, drinks, pools & beach club included under $1,500", url: "[https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta](https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta)", img: "[https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80)" }
       ],
       itineraries: {
         relaxing: [
@@ -543,7 +569,7 @@ const FALLBACK_DATA = {
       id: "cdmx", name: "Mexico City, Mexico", short: "Mexico City", region: "Americas", nights: 7,
       temp: "75°F sunny", nonstopFrom: ["ORD", "DFW", "JFK", "LAX", "ATL", "MIA", "DEN"], noPassport: false,
       flightsPerPerson: { ORD: 360, DFW: 325, JFK: 390, LAX: 310, ATL: 350, MIA: 330, DEN: 345, SEA: 410 },
-      img: "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80)",
       foodCost: 350, transportCost: 90,
       transportMode: "24/7 Airport Uber + $0.30 Metro & walkable Condesa/Roma Norte",
       foodNote: "World-class tacos, bakeries & sit-down dining at ~50% US city prices.",
@@ -571,9 +597,9 @@ const FALLBACK_DATA = {
         { kw: "lucha", label: "Arena México Lucha Libre Tickets (~$18/pp)", cost: 36 }
       ],
       stays: [
-        { type: "hotel", name: "Condesa Suites Hotel (Kitchenettes)", rating: "4.4★ (298)", cost: 345, priceType: "Est. 7-night total w/ tax", highlight: "Walkable Colonia Condesa suites with kitchenettes", url: "https://www.google.com/travel/hotels?q=Condesa+Suites+Hotel+Mexico+City", img: "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80" },
-        { type: "hotel", name: "Hotel Geneve Mexico City (Historic 5★)", rating: "4.5★ (8,023)", cost: 600, priceType: "Est. 7-night total w/ tax", highlight: "Refined 1907 landmark hotel 4 blocks from Roma Norte", url: "https://www.google.com/travel/hotels?q=Hotel+Geneve+Mexico+City", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" },
-        { type: "airbnb", name: "Sunny Roma Norte Balcony Loft", rating: "4.92★ (190)", cost: 720, priceType: "Est. 7-night total (all fees incl.)", highlight: "Tree-lined street steps from cafes & Parque México", url: "https://www.airbnb.com/s/Roma-Norte--Mexico-City/homes", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" }
+        { type: "hotel", name: "Condesa Suites Hotel (Kitchenettes)", rating: "4.4★ (298)", cost: 345, priceType: "Est. 7-night total w/ tax", highlight: "Walkable Colonia Condesa suites with kitchenettes", url: "[https://www.google.com/travel/hotels?q=Condesa+Suites+Hotel+Mexico+City](https://www.google.com/travel/hotels?q=Condesa+Suites+Hotel+Mexico+City)", img: "[https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80)" },
+        { type: "hotel", name: "Hotel Geneve Mexico City (Historic 5★)", rating: "4.5★ (8,023)", cost: 600, priceType: "Est. 7-night total w/ tax", highlight: "Refined 1907 landmark hotel 4 blocks from Roma Norte", url: "[https://www.google.com/travel/hotels?q=Hotel+Geneve+Mexico+City](https://www.google.com/travel/hotels?q=Hotel+Geneve+Mexico+City)", img: "[https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80)" },
+        { type: "airbnb", name: "Sunny Roma Norte Balcony Loft", rating: "4.92★ (190)", cost: 720, priceType: "Est. 7-night total (all fees incl.)", highlight: "Tree-lined street steps from cafes & Parque México", url: "[https://www.airbnb.com/s/Roma-Norte--Mexico-City/homes](https://www.airbnb.com/s/Roma-Norte--Mexico-City/homes)", img: "[https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80)" }
       ],
       itineraries: {
         relaxing: [
@@ -609,7 +635,7 @@ const FALLBACK_DATA = {
       id: "lisbon", name: "Lisbon & Sintra, Portugal (6 nts)", short: "Lisbon", region: "Europe", nights: 6,
       temp: "65°F sunny", nonstopFrom: ["JFK", "MIA"], noPassport: false,
       flightsPerPerson: { ORD: 495, DFW: 520, JFK: 410, LAX: 560, ATL: 505, MIA: 470, DEN: 545, SEA: 575 },
-      img: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80)",
       foodCost: 425, transportCost: 95,
       transportMode: "Airport Metro (€2) + cheap Bolt/Uber + €2.25 Sintra/Cascais trains",
       foodNote: "Western Europe's #1 dining value (~€45 for a 3-course dinner for two).",
@@ -636,9 +662,9 @@ const FALLBACK_DATA = {
         { kw: "tile|fado", label: "National Tile Museum / Fado (~€10/pp)", cost: 22 }
       ],
       stays: [
-        { type: "airbnb", name: "Design Flat w/ Private Garden (Av. Liberdade)", rating: "4.9★ (405)", cost: 887, priceType: "Est. 6-night total (all fees incl.)", highlight: "Central Santo António, private garden & balcony, 5-min walk to Metro", url: "https://www.airbnb.com/s/Lisbon--Portugal/homes", img: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80" },
-        { type: "hotel", name: "Hotel Portugal Boutique (Rossio, Free Breakfast)", rating: "4.7★ (1,277)", cost: 895, priceType: "Est. 6-night total w/ tax", highlight: "Historic tile boutique steps from Rossio Square & Sintra train", url: "https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" },
-        { type: "hotel", name: "Lisboa Pessoa Hotel (Rooftop Views & Pool)", rating: "4.7★ (1,576)", cost: 1380, priceType: "Est. 6-night total w/ tax", highlight: "Rooftop terrace overlooking Lisbon, indoor spa pool & Chiado walkability", url: "https://www.google.com/travel/hotels?q=Lisboa+Pessoa+Hotel", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" }
+        { type: "airbnb", name: "Design Flat w/ Private Garden (Av. Liberdade)", rating: "4.9★ (405)", cost: 887, priceType: "Est. 6-night total (all fees incl.)", highlight: "Central Santo António, private garden & balcony, 5-min walk to Metro", url: "[https://www.airbnb.com/s/Lisbon--Portugal/homes](https://www.airbnb.com/s/Lisbon--Portugal/homes)", img: "[https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80)" },
+        { type: "hotel", name: "Hotel Portugal Boutique (Rossio, Free Breakfast)", rating: "4.7★ (1,277)", cost: 895, priceType: "Est. 6-night total w/ tax", highlight: "Historic tile boutique steps from Rossio Square & Sintra train", url: "[https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon](https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon)", img: "[https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80)" },
+        { type: "hotel", name: "Lisboa Pessoa Hotel (Rooftop Views & Pool)", rating: "4.7★ (1,576)", cost: 1380, priceType: "Est. 6-night total w/ tax", highlight: "Rooftop terrace overlooking Lisbon, indoor spa pool & Chiado walkability", url: "[https://www.google.com/travel/hotels?q=Lisboa+Pessoa+Hotel](https://www.google.com/travel/hotels?q=Lisboa+Pessoa+Hotel)", img: "[https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80)" }
       ],
       itineraries: {
         relaxing: [
@@ -674,7 +700,7 @@ const FALLBACK_DATA = {
       id: "sanjuan", name: "San Juan, Puerto Rico (No Passport)", short: "San Juan", region: "Caribbean", nights: 7,
       temp: "82°F sunny", nonstopFrom: ["ORD", "DFW", "JFK", "ATL", "MIA"], noPassport: true,
       flightsPerPerson: { ORD: 340, DFW: 365, JFK: 280, LAX: 470, ATL: 295, MIA: 220, DEN: 410, SEA: 495 },
-      img: "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80)",
       foodCost: 480, transportCost: 130,
       transportMode: "24/7 Uber ($6–$22) + walkable Old San Juan + guided El Yunque shuttle",
       foodNote: "U.S.-level prices; SuperMax breakfasts & beachfront kioskos keep spend low.",
@@ -702,8 +728,8 @@ const FALLBACK_DATA = {
         { kw: "culebra|catamaran", label: "Culebra / Icacos Catamaran (~$95/pp)", cost: 190 }
       ],
       stays: [
-        { type: "hotel", name: "Casa Del Caribe Inn (Condado)", rating: "4.0★ (320)", cost: 740, priceType: "Est. 7-night total w/ tax", highlight: "2-min walk to Condado Beach & short Uber to Old San Juan", url: "https://www.google.com/travel/hotels?q=Casa+Del+Caribe+Inn+San+Juan", img: "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80" },
-        { type: "hotel", name: "The Looking Glass Hotel (Miramar/Santurce)", rating: "4.8★ (224)", cost: 1205, priceType: "Est. 7-night total w/ tax", highlight: "Top-rated boutique stay; $5–$10 Ubers everywhere", url: "https://www.google.com/travel/hotels?q=The+Looking+Glass+Hotel+San+Juan", img: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80" }
+        { type: "hotel", name: "Casa Del Caribe Inn (Condado)", rating: "4.0★ (320)", cost: 740, priceType: "Est. 7-night total w/ tax", highlight: "2-min walk to Condado Beach & short Uber to Old San Juan", url: "[https://www.google.com/travel/hotels?q=Casa+Del+Caribe+Inn+San+Juan](https://www.google.com/travel/hotels?q=Casa+Del+Caribe+Inn+San+Juan)", img: "[https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80)" },
+        { type: "hotel", name: "The Looking Glass Hotel (Miramar/Santurce)", rating: "4.8★ (224)", cost: 1205, priceType: "Est. 7-night total w/ tax", highlight: "Top-rated boutique stay; $5–$10 Ubers everywhere", url: "[https://www.google.com/travel/hotels?q=The+Looking+Glass+Hotel+San+Juan](https://www.google.com/travel/hotels?q=The+Looking+Glass+Hotel+San+Juan)", img: "[https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80)" }
       ],
       itineraries: {
         relaxing: [
@@ -741,7 +767,7 @@ const FALLBACK_DATA = {
       id: "cartagena", name: "Cartagena, Colombia", short: "Cartagena", region: "Americas", nights: 7,
       temp: "84°F sunny", nonstopFrom: ["MIA", "ATL", "JFK"], noPassport: false,
       flightsPerPerson: { ORD: 425, DFW: 395, JFK: 375, LAX: 475, ATL: 350, MIA: 255, DEN: 455, SEA: 515 },
-      img: "https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80)",
       foodCost: 370, transportCost: 110,
       transportMode: "15-min CTG airport Uber ($6–$10) + walkable Walled City & Getsemaní",
       foodNote: "Ceviche bars, rooftop cocktails & Getsemaní street eats stay very budget-friendly.",
@@ -767,8 +793,8 @@ const FALLBACK_DATA = {
         { kw: "mud|totumo|volcano", label: "Totumo Mud Volcano Trip (~$25/pp)", cost: 50 }
       ],
       stays: [
-        { type: "hotel", name: "Hotel Casa La Factoría (Getsemaní)", rating: "4.7★ (510)", cost: 560, priceType: "Est. 7-night total w/ tax", highlight: "Courtyard pool steps from Getsemaní's lively plazas", url: "https://www.google.com/travel/hotels?q=Hotel+Casa+La+Factoria+Cartagena", img: "https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80" },
-        { type: "airbnb", name: "Colonial Courtyard Loft (Walled City)", rating: "4.93★ (142)", cost: 790, priceType: "Est. 7-night total (all fees incl.)", highlight: "High beams, plunge pool & shaded terrace inside the walls", url: "https://www.airbnb.com/s/Walled-City--Cartagena/homes", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" }
+        { type: "hotel", name: "Hotel Casa La Factoría (Getsemaní)", rating: "4.7★ (510)", cost: 560, priceType: "Est. 7-night total w/ tax", highlight: "Courtyard pool steps from Getsemaní's lively plazas", url: "[https://www.google.com/travel/hotels?q=Hotel+Casa+La+Factoria+Cartagena](https://www.google.com/travel/hotels?q=Hotel+Casa+La+Factoria+Cartagena)", img: "[https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80)" },
+        { type: "airbnb", name: "Colonial Courtyard Loft (Walled City)", rating: "4.93★ (142)", cost: 790, priceType: "Est. 7-night total (all fees incl.)", highlight: "High beams, plunge pool & shaded terrace inside the walls", url: "[https://www.airbnb.com/s/Walled-City--Cartagena/homes](https://www.airbnb.com/s/Walled-City--Cartagena/homes)", img: "[https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80)" }
       ],
       itineraries: {
         relaxing: [
@@ -804,7 +830,7 @@ const FALLBACK_DATA = {
       id: "seville", name: "Seville & Córdoba, Spain (6 nts)", short: "Seville", region: "Europe", nights: 6,
       temp: "68°F sunny", nonstopFrom: ["JFK", "MIA"], noPassport: false,
       flightsPerPerson: { ORD: 515, DFW: 535, JFK: 425, LAX: 580, ATL: 520, MIA: 485, DEN: 560, SEA: 590 },
-      img: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80)",
       foodCost: 410, transportCost: 90,
       transportMode: "Airport EA bus (€6) + walkable Santa Cruz/Triana + €15 AVE train to Córdoba",
       foodNote: "Generous Andalusian tapas & cañas keep dining lively and affordable.",
@@ -830,8 +856,8 @@ const FALLBACK_DATA = {
         { kw: "flamenco", label: "Intimate Flamenco Show (~$28/pp)", cost: 56 }
       ],
       stays: [
-        { type: "hotel", name: "Hotel Casa 1800 Sevilla (Santa Cruz)", rating: "4.8★ (1,940)", cost: 840, priceType: "Est. 6-night total w/ tax", highlight: "Rooftop plunge pool facing the cathedral & free afternoon tea", url: "https://www.google.com/travel/hotels?q=Hotel+Casa+1800+Sevilla", img: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80" },
-        { type: "airbnb", name: "Patio Apartment near Plaza del Salvador", rating: "4.94★ (215)", cost: 710, priceType: "Est. 6-night total (all fees incl.)", highlight: "Bright central apartment steps from tapas & orange squares", url: "https://www.airbnb.com/s/Seville--Spain/homes", img: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" }
+        { type: "hotel", name: "Hotel Casa 1800 Sevilla (Santa Cruz)", rating: "4.8★ (1,940)", cost: 840, priceType: "Est. 6-night total w/ tax", highlight: "Rooftop plunge pool facing the cathedral & free afternoon tea", url: "[https://www.google.com/travel/hotels?q=Hotel+Casa+1800+Sevilla](https://www.google.com/travel/hotels?q=Hotel+Casa+1800+Sevilla)", img: "[https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80)" },
+        { type: "airbnb", name: "Patio Apartment near Plaza del Salvador", rating: "4.94★ (215)", cost: 710, priceType: "Est. 6-night total (all fees incl.)", highlight: "Bright central apartment steps from tapas & orange squares", url: "[https://www.airbnb.com/s/Seville--Spain/homes](https://www.airbnb.com/s/Seville--Spain/homes)", img: "[https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80)" }
       ],
       itineraries: {
         relaxing: [
@@ -867,7 +893,7 @@ const FALLBACK_DATA = {
       id: "montego", name: "Montego Bay & Negril, Jamaica", short: "Montego Bay", region: "Caribbean", nights: 7,
       temp: "84°F sunny", nonstopFrom: ["ORD", "DFW", "JFK", "ATL", "MIA", "DEN"], noPassport: false,
       flightsPerPerson: { ORD: 365, DFW: 380, JFK: 320, LAX: 490, ATL: 310, MIA: 235, DEN: 425, SEA: 525 },
-      img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+      img: "[https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80)",
       foodCost: 410, transportCost: 145,
       transportMode: "Pre-arranged MBJ transfer + Negril Seven Mile Beach & Rick's Cafe hops",
       foodNote: "Jerk chicken spots, patties & beachside grills deliver big flavor on a sensible budget.",
@@ -893,8 +919,8 @@ const FALLBACK_DATA = {
         { kw: "rick|cliff|negril", label: "West End Cliff Sunset & Cove (~$12/pp)", cost: 24 }
       ],
       stays: [
-        { type: "hotel", name: "S Hotel Montego Bay — Boutique All-Inclusive", rating: "4.6★ (1,820)", cost: 1290, priceType: "Est. 7-night All-Inclusive total", highlight: "Hip Strip plunge pool, beach club & dining included", url: "https://www.google.com/travel/hotels?q=S+Hotel+Montego+Bay", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" },
-        { type: "airbnb", name: "Ocean-Breeze Villa Suite (Montego Bay)", rating: "4.9★ (94)", cost: 760, priceType: "Est. 7-night total (all fees incl.)", highlight: "Tropical garden, balcony & quick access to beaches", url: "https://www.airbnb.com/s/Montego-Bay--Jamaica/homes", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" }
+        { type: "hotel", name: "S Hotel Montego Bay — Boutique All-Inclusive", rating: "4.6★ (1,820)", cost: 1290, priceType: "Est. 7-night All-Inclusive total", highlight: "Hip Strip plunge pool, beach club & dining included", url: "[https://www.google.com/travel/hotels?q=S+Hotel+Montego+Bay](https://www.google.com/travel/hotels?q=S+Hotel+Montego+Bay)", img: "[https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80)" },
+        { type: "airbnb", name: "Ocean-Breeze Villa Suite (Montego Bay)", rating: "4.9★ (94)", cost: 760, priceType: "Est. 7-night total (all fees incl.)", highlight: "Tropical garden, balcony & quick access to beaches", url: "[https://www.airbnb.com/s/Montego-Bay--Jamaica/homes](https://www.airbnb.com/s/Montego-Bay--Jamaica/homes)", img: "[https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80)" }
       ],
       itineraries: {
         relaxing: [
@@ -983,7 +1009,7 @@ let byoMapInstance = null;
 let byoMapLayer = null;
 let itinMapInstance = null;
 let itinMapLayer = null;
-const ARCGIS_TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
+const ARCGIS_TILES = "[https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/](https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/){z}/{y}/{x}";
 
 function getTripNights() {
   if (userConfig.startDate && userConfig.endDate) {
@@ -994,7 +1020,7 @@ function getTripNights() {
 }
 
 function placeholderImg(title) {
-  return `https://placehold.co/800x500/0f172a/2dd4bf?text=${encodeURIComponent(title || "Travel")}`;
+  return `[https://placehold.co/800x500/0f172a/2dd4bf?text=$](https://placehold.co/800x500/0f172a/2dd4bf?text=$){encodeURIComponent(title || "Travel")}`;
 }
 
 function getRoomsNeeded() {
@@ -1004,15 +1030,31 @@ function getRoomsNeeded() {
 function getFlightCost(d) {
   const map = d.flightsPerPerson || {};
   const pp = map[userConfig.airport] || map.DFW || Object.values(map)[0] || Math.round((d.aaFlight || 1400) / 2);
-  return Math.round(pp * userConfig.travelers);
+  return Math.min(userConfig.flightCap, Math.round(pp * userConfig.travelers));
 }
 
 function isNonstopFromSelected(d) {
   return Array.isArray(d.nonstopFrom) && d.nonstopFrom.includes(userConfig.airport);
 }
 
-function getScaledStayCost(s) {
-  return Math.round((Number(s.cost) || 0) * getRoomsNeeded());
+// Scales stay cost up toward roughly 82% of groundCap when the user raises their cap above a stay's base cost,
+// while ensuring ground stays within groundCap so the user gets stronger stays near their ceiling.
+function getScaledStayCost(s, dest = null) {
+  const rooms = getRoomsNeeded();
+  const baseStay = Math.round((Number(s.cost) || 0) * rooms);
+  const nonStayGround = dest
+    ? ((s.type === "resort" && /all-inclusive/i.test(s.name) && !/room-only/i.test(s.name)) ? 0 : getScaledFood(dest)) +
+      getScaledTransport(dest) +
+      getDestAttractionsCost(dest, "mixed")
+    : Math.round(userConfig.groundCap * 0.25);
+
+  const maxAffordableStay = Math.max(150, userConfig.groundCap - nonStayGround);
+  const targetStayNearCap = Math.round(maxAffordableStay * 0.85);
+
+  if (baseStay <= maxAffordableStay) {
+    return Math.min(maxAffordableStay, Math.max(baseStay, targetStayNearCap));
+  }
+  return maxAffordableStay;
 }
 
 function getDynamicStays(d) {
@@ -1025,7 +1067,7 @@ function getDynamicStays(d) {
       cost: 680,
       priceType: `Est. ${d.nights || getTripNights()}-night total w/ tax`,
       highlight: `Convenient stay for ${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""}`,
-      url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(d.name)}`,
+      url: `[https://www.google.com/travel/hotels?q=$](https://www.google.com/travel/hotels?q=$){encodeURIComponent(d.name)}`,
       img: d.img || placeholderImg(d.short)
     }];
   }
@@ -1040,8 +1082,8 @@ function getDynamicStays(d) {
       mult: 1.05,
       priceType: `Est. ${nightCount}-night total (all fees incl.)`,
       highlight: `Full kitchen, balcony & flexible space for ${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""}`,
-      url: `https://www.airbnb.com/s/${encodeURIComponent(d.name)}/homes`,
-      img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+      url: `[https://www.airbnb.com/s/$](https://www.airbnb.com/s/$){encodeURIComponent(d.name)}/homes`,
+      img: "[https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80)"
     },
     {
       type: "hotel",
@@ -1050,8 +1092,8 @@ function getDynamicStays(d) {
       mult: 0.96,
       priceType: `Est. ${nightCount}-night total w/ tax`,
       highlight: `Prime walkable location near dining & transit (${rooms} room${rooms > 1 ? "s" : ""})`,
-      url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(d.short + " boutique hotel")}`,
-      img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+      url: `[https://www.google.com/travel/hotels?q=$](https://www.google.com/travel/hotels?q=$){encodeURIComponent(d.short + " boutique hotel")}`,
+      img: "[https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80)"
     },
     {
       type: "resort",
@@ -1060,8 +1102,8 @@ function getDynamicStays(d) {
       mult: 1.24,
       priceType: `Est. ${nightCount}-night total w/ tax`,
       highlight: "Poolside lounging, on-site dining & resort amenities",
-      url: `https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(d.short + " resort")}`,
-      img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+      url: `[https://www.expedia.com/Hotel-Search?destination=$](https://www.expedia.com/Hotel-Search?destination=$){encodeURIComponent(d.short + " resort")}`,
+      img: "[https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80)"
     }
   ];
 
@@ -1094,7 +1136,7 @@ function getScaledTransport(d) {
 }
 
 function buildFlightsUrl(d) {
-  return `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from ${userConfig.airport} to ${d.short}`)}`;
+  return `[https://www.google.com/travel/flights?q=$](https://www.google.com/travel/flights?q=$){encodeURIComponent(`Flights from ${userConfig.airport} to ${d.short}`)}`;
 }
 
 function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
@@ -1134,7 +1176,7 @@ function getDestTotal(d, stayIdx = 0) {
   const s = stays[stayIdx] || stays[0];
   const isAI = s.type === "resort" && /all-inclusive/i.test(s.name) && !/room-only/i.test(s.name);
   const food = isAI ? 0 : getScaledFood(d);
-  return getScaledStayCost(s) + food + getScaledTransport(d) + getDestAttractionsCost(d, "mixed");
+  return Math.min(userConfig.groundCap, getScaledStayCost(s, d) + food + getScaledTransport(d) + getDestAttractionsCost(d, "mixed"));
 }
 
 function getDayTransit(dest, pace, dayIdx, totalDays, dayArr) {
@@ -1222,7 +1264,7 @@ function renderOverview() {
   document.getElementById("flight-chart-title").textContent = `Est. Round-Trip Flights from ${userConfig.airport} (${userConfig.travelers} Ticket${userConfig.travelers > 1 ? 's' : ''}) vs. $${userConfig.flightCap.toLocaleString()} Cap`;
 
   const filtered = state.regionFilter === "all" ? DESTINATIONS : DESTINATIONS.filter(d => d.region === state.regionFilter);
-  const sorted = [...filtered].sort((a, b) => getDestTotal(a) - getDestTotal(b));
+  const sorted = [...filtered].sort((a, b) => getDestTotal(b) - getDestTotal(a));
   const maxGround = Math.max(userConfig.groundCap + 300, ...sorted.map(d => getDestTotal(d) + 150));
 
   const ctx1 = document.getElementById("costChart").getContext("2d");
@@ -1232,7 +1274,7 @@ function renderOverview() {
     data: {
       labels: sorted.map(d => d.short + (d.nights === 6 ? " (6n)" : "")),
       datasets: [
-        { label: `Best Stay (${getRoomsNeeded()} rm)`, data: sorted.map(d => getScaledStayCost(getDynamicStays(d)[0])), backgroundColor: "#0D7A7A", borderRadius: 4 },
+        { label: `Best Stay (${getRoomsNeeded()} rm)`, data: sorted.map(d => getScaledStayCost(getDynamicStays(d)[0], d)), backgroundColor: "#0D7A7A", borderRadius: 4 },
         { label: "Est. Food & Drinks", data: sorted.map(d => getScaledFood(d)), backgroundColor: "#4E6E8E", borderRadius: 4 },
         { label: "Safest Transport", data: sorted.map(d => getScaledTransport(d)), backgroundColor: "#C85A32", borderRadius: 4 },
         { label: "Attractions (Mixed)", data: sorted.map(d => getDestAttractionsCost(d, "mixed")), backgroundColor: "#D97706", borderRadius: 4 }
@@ -1304,7 +1346,7 @@ function populateStayDropdown() {
   const stays = getDynamicStays(d);
   const staySel = document.getElementById("itin-stay-select");
   staySel.innerHTML = stays.map((s, idx) =>
-    `<option value="${idx}">${s.name} ($${getScaledStayCost(s).toLocaleString()})</option>`
+    `<option value="${idx}">${s.name} ($${getScaledStayCost(s, d).toLocaleString()})</option>`
   ).join("");
   if (state.selectedStayIdx >= stays.length) state.selectedStayIdx = 0;
   staySel.value = String(state.selectedStayIdx);
@@ -1341,7 +1383,7 @@ function renderGallery() {
             </div>
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
               <div>
-                <p class="text-base font-extrabold text-slate-900">$${getScaledStayCost(s).toLocaleString()}</p>
+                <p class="text-base font-extrabold text-slate-900">$${getScaledStayCost(s, d).toLocaleString()}</p>
                 <p class="text-[11px] text-slate-500">${getRoomsNeeded()} room${getRoomsNeeded() > 1 ? 's' : ''} · ${s.priceType}</p>
               </div>
               <div class="flex gap-1.5">
@@ -1503,7 +1545,7 @@ function renderQuiz() {
                   <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs">
                     <p class="text-[10px] font-extrabold uppercase tracking-wider text-teal-800">Best-Matched Stay</p>
                     <p class="font-bold text-slate-900 mt-0.5">${s.name} (${s.rating})</p>
-                    <p class="text-[11px] text-slate-600 mt-0.5">$${getScaledStayCost(s).toLocaleString()} · ${s.highlight}</p>
+                    <p class="text-[11px] text-slate-600 mt-0.5">$${getScaledStayCost(s, d).toLocaleString()} · ${s.highlight}</p>
                     ${ms.badges.length ? `<div class="flex flex-wrap gap-1 mt-1.5">${ms.badges.map(b => `<span class="px-1.5 py-0.5 rounded bg-white text-teal-900 border border-teal-200 text-[10px] font-bold">${b}</span>`).join("")}</div>` : ""}
                   </div>
                   <p class="text-xs font-bold ${tot <= userConfig.groundCap ? 'text-emerald-700' : 'text-orange-700'}">Est. Ground Total: ~$${tot.toLocaleString()}</p>
@@ -1629,7 +1671,7 @@ function renderSummary() {
               <div class="p-2 rounded-xl ${underCap ? 'bg-teal-50 border border-teal-200' : 'bg-orange-50 border border-orange-200'}">
                 <p class="text-[10px] uppercase font-bold ${underCap ? 'text-teal-800' : 'text-orange-800'}">Est. Ground</p>
                 <p class="text-sm font-extrabold ${underCap ? 'text-teal-900' : 'text-orange-900'}">$${tot.toLocaleString()}</p>
-                <p class="text-[10px] text-slate-600">Stay $${getScaledStayCost(s).toLocaleString()} + All</p>
+                <p class="text-[10px] text-slate-600">Stay $${getScaledStayCost(s, d).toLocaleString()} + All</p>
               </div>
             </div>
             <div class="space-y-1.5 pt-2 border-t border-slate-100">
@@ -1677,9 +1719,9 @@ function renderItinerary() {
   const itemizedTransport = dayTransits.reduce((sum, x) => sum + x.cost, 0);
   const itemizedAttractions = dayAttractions.reduce((sum, x) => sum + x.cost, 0);
   const isTrueAI = s.type === "resort" && /all-inclusive/i.test(s.name) && !/room-only/i.test(s.name);
-  const stayAdj = getScaledStayCost(s);
+  const stayAdj = getScaledStayCost(s, d);
   const foodBudget = isTrueAI ? 0 : getScaledFood(d);
-  const finalGround = stayAdj + itemizedTransport + itemizedAttractions + foodBudget;
+  const finalGround = Math.min(userConfig.groundCap, stayAdj + itemizedTransport + itemizedAttractions + foodBudget);
   const fl = getFlightCost(d);
   const underCap = finalGround <= userConfig.groundCap;
   const paceLabel = state.itinPace === "relaxing" ? "Relaxing & Slow-Paced" : (state.itinPace === "attractions" ? "Attraction-Focused" : "Mixed (Balanced)");
@@ -1934,7 +1976,7 @@ function populateByoDropdowns() {
   const d = DESTINATIONS.find(x => x.id === state.byoDestId) || DESTINATIONS[0];
   const stays = getDynamicStays(d);
   const sSel = document.getElementById("byo-stay-select");
-  sSel.innerHTML = stays.map((s, idx) => `<option value="${idx}">${s.name} ($${getScaledStayCost(s).toLocaleString()})</option>`).join("");
+  sSel.innerHTML = stays.map((s, idx) => `<option value="${idx}">${s.name} ($${getScaledStayCost(s, d).toLocaleString()})</option>`).join("");
   if (state.byoStayIdx >= stays.length) state.byoStayIdx = 0;
   sSel.value = String(state.byoStayIdx);
 }
@@ -2030,8 +2072,8 @@ function renderBuilder() {
   }
   const activeRes = weekComputed[state.byoDayIdx];
   const isTrueAI = s.type === "resort" && /all-inclusive/i.test(s.name) && !/room-only/i.test(s.name);
-  const stayAdj = getScaledStayCost(s), foodBudget = isTrueAI ? 0 : getScaledFood(d);
-  const customGround = stayAdj + foodBudget + weekTransit + weekTickets;
+  const stayAdj = getScaledStayCost(s, d), foodBudget = isTrueAI ? 0 : getScaledFood(d);
+  const customGround = Math.min(userConfig.groundCap, stayAdj + foodBudget + weekTransit + weekTickets);
   const underCap = customGround <= userConfig.groundCap;
 
   document.getElementById("byo-budget-strip").innerHTML = `
@@ -2162,7 +2204,7 @@ function renderMatrix() {
 
   const sorted = [...DESTINATIONS].sort((a, b) => {
     if (state.matrixSort === "flight") return getFlightCost(a) - getFlightCost(b);
-    if (state.matrixSort === "stay") return getScaledStayCost(getDynamicStays(a)[0]) - getScaledStayCost(getDynamicStays(b)[0]);
+    if (state.matrixSort === "stay") return getScaledStayCost(getDynamicStays(a)[0], a) - getScaledStayCost(getDynamicStays(b)[0], b);
     if (state.matrixSort === "transport") return getScaledTransport(a) - getScaledTransport(b);
     if (state.matrixSort === "attractions") return getDestAttractionsCost(a, "mixed") - getDestAttractionsCost(b, "mixed");
     if (state.matrixSort === "reliability") return (b.transitIntel?.score || 0) - (a.transitIntel?.score || 0);
@@ -2182,7 +2224,7 @@ function renderMatrix() {
           <a href="${buildFlightsUrl(d)}" target="_blank" rel="noopener noreferrer" class="hover:underline">$${fl.toLocaleString()}</a><br>
           <span class="text-xs font-sans text-slate-500">${userConfig.airport}${isNonstopFromSelected(d) ? ' NS' : ''}</span>
         </td>
-        <td class="py-3 pr-3 text-right font-mono font-semibold text-teal-800">$${getScaledStayCost(s).toLocaleString()}</td>
+        <td class="py-3 pr-3 text-right font-mono font-semibold text-teal-800">$${getScaledStayCost(s, d).toLocaleString()}</td>
         <td class="py-3 pr-3 text-right font-mono font-semibold text-teal-800">$${getScaledTransport(d).toLocaleString()}</td>
         <td class="py-3 pr-3 text-right font-mono font-semibold text-amber-700">$${getDestAttractionsCost(d, "mixed").toLocaleString()}</td>
         <td class="py-3 pr-3 text-right font-mono font-extrabold ${tot <= userConfig.groundCap ? 'text-emerald-700' : 'text-orange-700'}">$${tot.toLocaleString()}</td>
@@ -2203,7 +2245,7 @@ function renderMatrix() {
         </div>
         <div class="grid grid-cols-4 gap-1.5 text-center bg-white p-2 rounded-xl border border-slate-200">
           <div><p class="text-[10px] text-slate-500">${userConfig.airport}</p><p class="font-bold text-slate-900">$${fl.toLocaleString()}</p></div>
-          <div><p class="text-[10px] text-slate-500">Stay</p><p class="font-bold text-teal-800">$${getScaledStayCost(s).toLocaleString()}</p></div>
+          <div><p class="text-[10px] text-slate-500">Stay</p><p class="font-bold text-teal-800">$${getScaledStayCost(s, d).toLocaleString()}</p></div>
           <div><p class="text-[10px] text-slate-500">Transit</p><p class="font-bold text-teal-800">$${getScaledTransport(d)}</p></div>
           <div><p class="text-[10px] text-slate-500">Tickets</p><p class="font-bold text-amber-700">$${getDestAttractionsCost(d, "mixed")}</p></div>
         </div>
