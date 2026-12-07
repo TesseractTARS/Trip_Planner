@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BreakRadar — Customizable Travel &amp; Spring Break Trip Planner</title>
-<link rel="preconnect" href="[https://fonts.googleapis.com](https://fonts.googleapis.com)">
-<link rel="preconnect" href="[https://fonts.gstatic.com](https://fonts.gstatic.com)" crossorigin>
-<link href="[https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap](https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap)" rel="stylesheet">
-<script src="[https://cdn.tailwindcss.com](https://cdn.tailwindcss.com)"></script>
-<script src="[https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js](https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js)"></script>
-<script src="[https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js](https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js)"></script>
-<link rel="stylesheet" href="[https://unpkg.com/leaflet@1.9.4/dist/leaflet.css](https://unpkg.com/leaflet@1.9.4/dist/leaflet.css)">
-<script src="[https://unpkg.com/leaflet@1.9.4/dist/leaflet.js](https://unpkg.com/leaflet@1.9.4/dist/leaflet.js)"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <style>
   body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #F4F6F8; color: #111827; }
   .tab-btn.active { background: #0D7A7A; color: #FFFFFF; box-shadow: 0 2px 8px rgba(13,122,122,0.25); }
@@ -479,7 +479,7 @@ const FALLBACK_DATA = {
       id: "pv", name: "Puerto Vallarta, Mexico", short: "Puerto Vallarta", region: "Americas", nights: 7,
       temp: "80°F sunny", nonstopFrom: ["ORD", "DFW", "LAX", "DEN", "SEA", "ATL"], noPassport: false,
       flightsPerPerson: { ORD: 410, DFW: 385, JFK: 460, LAX: 315, ATL: 405, MIA: 430, DEN: 365, SEA: 375 },
-      img: "[https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80)",
+      img: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
       foodCost: 420, transportCost: 80,
       transportMode: "Walk over PVR bridge for Uber ($10) + $0.60 local bus + walkable Zona Romántica",
       foodNote: "Street tacos, happy-hour beach clubs & Zona Romántica dining keep daily spend low.",
@@ -505,9 +505,9 @@ const FALLBACK_DATA = {
         { kw: "zip|canopy", label: "Sierra Madre Canopy Adventure (~$65/pp)", cost: 130 }
       ],
       stays: [
-        { type: "hotel", name: "Hotel Tropicana (Beachfront Zona Romántica)", rating: "4.2★ (4,362)", cost: 595, priceType: "Est. 7-night total w/ tax", highlight: "Direct Playa Los Muertos beachfront, free beach cabanas & pool", url: "[https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta](https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta)", img: "[https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80)" },
-        { type: "airbnb", name: "Romantic Zone Studio (Rooftop Pool & Jacuzzi)", rating: "5.0★ (Superhost)", cost: 992, priceType: "Est. 7-night total (all fees incl.)", highlight: "Rooftop jacuzzi 2 blocks from Los Muertos Beach", url: "[https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes](https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes)", img: "[https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80)" },
-        { type: "resort", name: "Plaza Pelicanos Club — All-Inclusive", rating: "4.1★ (6,050)", cost: 1473, priceType: "Est. 7-night All-Inclusive total", highlight: "All meals, drinks, pools & beach club included under $1,500", url: "[https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta](https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta)", img: "[https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80)" }
+        { type: "hotel", name: "Hotel Tropicana (Beachfront Zona Romántica)", rating: "4.2★ (4,362)", cost: 595, priceType: "Est. 7-night total w/ tax", highlight: "Direct Playa Los Muertos beachfront, free beach cabanas & pool", url: "https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta", img: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80" },
+        { type: "airbnb", name: "Romantic Zone Studio (Rooftop Pool & Jacuzzi)", rating: "5.0★ (Superhost)", cost: 992, priceType: "Est. 7-night total (all fees incl.)", highlight: "Rooftop jacuzzi 2 blocks from Los Muertos Beach", url: "https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes", img: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" },
+        { type: "resort", name: "Plaza Pelicanos Club — All-Inclusive", rating: "4.1★ (6,050)", cost: 1473, priceType: "Est. 7-night All-Inclusive total", highlight: "All meals, drinks, pools & beach club included under $1,500", url: "https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" }
       ],
       itineraries: {
         relaxing: [
@@ -543,7 +543,7 @@ const FALLBACK_DATA = {
       id: "cdmx", name: "Mexico City, Mexico", short: "Mexico City", region: "Americas", nights: 7,
       temp: "75°F sunny", nonstopFrom: ["ORD", "DFW", "JFK", "LAX", "ATL", "MIA", "DEN"], noPassport: false,
       flightsPerPerson: { ORD: 360, DFW: 325, JFK: 390, LAX: 310, ATL: 350, MIA: 330, DEN: 345, SEA: 410 },
-      img: "[https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80)",
+      img: "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80",
       foodCost: 350, transportCost: 90,
       transportMode: "24/7 Airport Uber + $0.30 Metro & walkable Condesa/Roma Norte",
       foodNote: "World-class tacos, bakeries & sit-down dining at ~50% US city prices.",
@@ -571,9 +571,9 @@ const FALLBACK_DATA = {
         { kw: "lucha", label: "Arena México Lucha Libre Tickets (~$18/pp)", cost: 36 }
       ],
       stays: [
-        { type: "hotel", name: "Condesa Suites Hotel (Kitchenettes)", rating: "4.4★ (298)", cost: 345, priceType: "Est. 7-night total w/ tax", highlight: "Walkable Colonia Condesa suites with kitchenettes", url: "[https://www.google.com/travel/hotels?q=Condesa+Suites+Hotel+Mexico+City](https://www.google.com/travel/hotels?q=Condesa+Suites+Hotel+Mexico+City)", img: "[https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80)" },
-        { type: "hotel", name: "Hotel Geneve Mexico City (Historic 5★)", rating: "4.5★ (8,023)", cost: 600, priceType: "Est. 7-night total w/ tax", highlight: "Refined 1907 landmark hotel 4 blocks from Roma Norte", url: "[https://www.google.com/travel/hotels?q=Hotel+Geneve+Mexico+City](https://www.google.com/travel/hotels?q=Hotel+Geneve+Mexico+City)", img: "[https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80)" },
-        { type: "airbnb", name: "Sunny Roma Norte Balcony Loft", rating: "4.92★ (190)", cost: 720, priceType: "Est. 7-night total (all fees incl.)", highlight: "Tree-lined street steps from cafes & Parque México", url: "[https://www.airbnb.com/s/Roma-Norte--Mexico-City/homes](https://www.airbnb.com/s/Roma-Norte--Mexico-City/homes)", img: "[https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80)" }
+        { type: "hotel", name: "Condesa Suites Hotel (Kitchenettes)", rating: "4.4★ (298)", cost: 345, priceType: "Est. 7-night total w/ tax", highlight: "Walkable Colonia Condesa suites with kitchenettes", url: "https://www.google.com/travel/hotels?q=Condesa+Suites+Hotel+Mexico+City", img: "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80" },
+        { type: "hotel", name: "Hotel Geneve Mexico City (Historic 5★)", rating: "4.5★ (8,023)", cost: 600, priceType: "Est. 7-night total w/ tax", highlight: "Refined 1907 landmark hotel 4 blocks from Roma Norte", url: "https://www.google.com/travel/hotels?q=Hotel+Geneve+Mexico+City", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" },
+        { type: "airbnb", name: "Sunny Roma Norte Balcony Loft", rating: "4.92★ (190)", cost: 720, priceType: "Est. 7-night total (all fees incl.)", highlight: "Tree-lined street steps from cafes & Parque México", url: "https://www.airbnb.com/s/Roma-Norte--Mexico-City/homes", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" }
       ],
       itineraries: {
         relaxing: [
@@ -609,7 +609,7 @@ const FALLBACK_DATA = {
       id: "lisbon", name: "Lisbon & Sintra, Portugal (6 nts)", short: "Lisbon", region: "Europe", nights: 6,
       temp: "65°F sunny", nonstopFrom: ["JFK", "MIA"], noPassport: false,
       flightsPerPerson: { ORD: 495, DFW: 520, JFK: 410, LAX: 560, ATL: 505, MIA: 470, DEN: 545, SEA: 575 },
-      img: "[https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80)",
+      img: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80",
       foodCost: 425, transportCost: 95,
       transportMode: "Airport Metro (€2) + cheap Bolt/Uber + €2.25 Sintra/Cascais trains",
       foodNote: "Western Europe's #1 dining value (~€45 for a 3-course dinner for two).",
@@ -636,9 +636,9 @@ const FALLBACK_DATA = {
         { kw: "tile|fado", label: "National Tile Museum / Fado (~€10/pp)", cost: 22 }
       ],
       stays: [
-        { type: "airbnb", name: "Design Flat w/ Private Garden (Av. Liberdade)", rating: "4.9★ (405)", cost: 887, priceType: "Est. 6-night total (all fees incl.)", highlight: "Central Santo António, private garden & balcony, 5-min walk to Metro", url: "[https://www.airbnb.com/s/Lisbon--Portugal/homes](https://www.airbnb.com/s/Lisbon--Portugal/homes)", img: "[https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80)" },
-        { type: "hotel", name: "Hotel Portugal Boutique (Rossio, Free Breakfast)", rating: "4.7★ (1,277)", cost: 895, priceType: "Est. 6-night total w/ tax", highlight: "Historic tile boutique steps from Rossio Square & Sintra train", url: "[https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon](https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon)", img: "[https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80)" },
-        { type: "hotel", name: "Lisboa Pessoa Hotel (Rooftop Views & Pool)", rating: "4.7★ (1,576)", cost: 1380, priceType: "Est. 6-night total w/ tax", highlight: "Rooftop terrace overlooking Lisbon, indoor spa pool & Chiado walkability", url: "[https://www.google.com/travel/hotels?q=Lisboa+Pessoa+Hotel](https://www.google.com/travel/hotels?q=Lisboa+Pessoa+Hotel)", img: "[https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80)" }
+        { type: "airbnb", name: "Design Flat w/ Private Garden (Av. Liberdade)", rating: "4.9★ (405)", cost: 887, priceType: "Est. 6-night total (all fees incl.)", highlight: "Central Santo António, private garden & balcony, 5-min walk to Metro", url: "https://www.airbnb.com/s/Lisbon--Portugal/homes", img: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80" },
+        { type: "hotel", name: "Hotel Portugal Boutique (Rossio, Free Breakfast)", rating: "4.7★ (1,277)", cost: 895, priceType: "Est. 6-night total w/ tax", highlight: "Historic tile boutique steps from Rossio Square & Sintra train", url: "https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" },
+        { type: "hotel", name: "Lisboa Pessoa Hotel (Rooftop Views & Pool)", rating: "4.7★ (1,576)", cost: 1380, priceType: "Est. 6-night total w/ tax", highlight: "Rooftop terrace overlooking Lisbon, indoor spa pool & Chiado walkability", url: "https://www.google.com/travel/hotels?q=Lisboa+Pessoa+Hotel", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" }
       ],
       itineraries: {
         relaxing: [
@@ -674,7 +674,7 @@ const FALLBACK_DATA = {
       id: "sanjuan", name: "San Juan, Puerto Rico (No Passport)", short: "San Juan", region: "Caribbean", nights: 7,
       temp: "82°F sunny", nonstopFrom: ["ORD", "DFW", "JFK", "ATL", "MIA"], noPassport: true,
       flightsPerPerson: { ORD: 340, DFW: 365, JFK: 280, LAX: 470, ATL: 295, MIA: 220, DEN: 410, SEA: 495 },
-      img: "[https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80)",
+      img: "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80",
       foodCost: 480, transportCost: 130,
       transportMode: "24/7 Uber ($6–$22) + walkable Old San Juan + guided El Yunque shuttle",
       foodNote: "U.S.-level prices; SuperMax breakfasts & beachfront kioskos keep spend low.",
@@ -702,8 +702,8 @@ const FALLBACK_DATA = {
         { kw: "culebra|catamaran", label: "Culebra / Icacos Catamaran (~$95/pp)", cost: 190 }
       ],
       stays: [
-        { type: "hotel", name: "Casa Del Caribe Inn (Condado)", rating: "4.0★ (320)", cost: 740, priceType: "Est. 7-night total w/ tax", highlight: "2-min walk to Condado Beach & short Uber to Old San Juan", url: "[https://www.google.com/travel/hotels?q=Casa+Del+Caribe+Inn+San+Juan](https://www.google.com/travel/hotels?q=Casa+Del+Caribe+Inn+San+Juan)", img: "[https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80)" },
-        { type: "hotel", name: "The Looking Glass Hotel (Miramar/Santurce)", rating: "4.8★ (224)", cost: 1205, priceType: "Est. 7-night total w/ tax", highlight: "Top-rated boutique stay; $5–$10 Ubers everywhere", url: "[https://www.google.com/travel/hotels?q=The+Looking+Glass+Hotel+San+Juan](https://www.google.com/travel/hotels?q=The+Looking+Glass+Hotel+San+Juan)", img: "[https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80)" }
+        { type: "hotel", name: "Casa Del Caribe Inn (Condado)", rating: "4.0★ (320)", cost: 740, priceType: "Est. 7-night total w/ tax", highlight: "2-min walk to Condado Beach & short Uber to Old San Juan", url: "https://www.google.com/travel/hotels?q=Casa+Del+Caribe+Inn+San+Juan", img: "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80" },
+        { type: "hotel", name: "The Looking Glass Hotel (Miramar/Santurce)", rating: "4.8★ (224)", cost: 1205, priceType: "Est. 7-night total w/ tax", highlight: "Top-rated boutique stay; $5–$10 Ubers everywhere", url: "https://www.google.com/travel/hotels?q=The+Looking+Glass+Hotel+San+Juan", img: "https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=900&q=80" }
       ],
       itineraries: {
         relaxing: [
@@ -741,7 +741,7 @@ const FALLBACK_DATA = {
       id: "cartagena", name: "Cartagena, Colombia", short: "Cartagena", region: "Americas", nights: 7,
       temp: "84°F sunny", nonstopFrom: ["MIA", "ATL", "JFK"], noPassport: false,
       flightsPerPerson: { ORD: 425, DFW: 395, JFK: 375, LAX: 475, ATL: 350, MIA: 255, DEN: 455, SEA: 515 },
-      img: "[https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80)",
+      img: "https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80",
       foodCost: 370, transportCost: 110,
       transportMode: "15-min CTG airport Uber ($6–$10) + walkable Walled City & Getsemaní",
       foodNote: "Ceviche bars, rooftop cocktails & Getsemaní street eats stay very budget-friendly.",
@@ -767,8 +767,8 @@ const FALLBACK_DATA = {
         { kw: "mud|totumo|volcano", label: "Totumo Mud Volcano Trip (~$25/pp)", cost: 50 }
       ],
       stays: [
-        { type: "hotel", name: "Hotel Casa La Factoría (Getsemaní)", rating: "4.7★ (510)", cost: 560, priceType: "Est. 7-night total w/ tax", highlight: "Courtyard pool steps from Getsemaní's lively plazas", url: "[https://www.google.com/travel/hotels?q=Hotel+Casa+La+Factoria+Cartagena](https://www.google.com/travel/hotels?q=Hotel+Casa+La+Factoria+Cartagena)", img: "[https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80)" },
-        { type: "airbnb", name: "Colonial Courtyard Loft (Walled City)", rating: "4.93★ (142)", cost: 790, priceType: "Est. 7-night total (all fees incl.)", highlight: "High beams, plunge pool & shaded terrace inside the walls", url: "[https://www.airbnb.com/s/Walled-City--Cartagena/homes](https://www.airbnb.com/s/Walled-City--Cartagena/homes)", img: "[https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80)" }
+        { type: "hotel", name: "Hotel Casa La Factoría (Getsemaní)", rating: "4.7★ (510)", cost: 560, priceType: "Est. 7-night total w/ tax", highlight: "Courtyard pool steps from Getsemaní's lively plazas", url: "https://www.google.com/travel/hotels?q=Hotel+Casa+La+Factoria+Cartagena", img: "https://images.unsplash.com/photo-1583531176951-433855414b37?auto=format&fit=crop&w=900&q=80" },
+        { type: "airbnb", name: "Colonial Courtyard Loft (Walled City)", rating: "4.93★ (142)", cost: 790, priceType: "Est. 7-night total (all fees incl.)", highlight: "High beams, plunge pool & shaded terrace inside the walls", url: "https://www.airbnb.com/s/Walled-City--Cartagena/homes", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" }
       ],
       itineraries: {
         relaxing: [
@@ -804,7 +804,7 @@ const FALLBACK_DATA = {
       id: "seville", name: "Seville & Córdoba, Spain (6 nts)", short: "Seville", region: "Europe", nights: 6,
       temp: "68°F sunny", nonstopFrom: ["JFK", "MIA"], noPassport: false,
       flightsPerPerson: { ORD: 515, DFW: 535, JFK: 425, LAX: 580, ATL: 520, MIA: 485, DEN: 560, SEA: 590 },
-      img: "[https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80)",
+      img: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80",
       foodCost: 410, transportCost: 90,
       transportMode: "Airport EA bus (€6) + walkable Santa Cruz/Triana + €15 AVE train to Córdoba",
       foodNote: "Generous Andalusian tapas & cañas keep dining lively and affordable.",
@@ -830,8 +830,8 @@ const FALLBACK_DATA = {
         { kw: "flamenco", label: "Intimate Flamenco Show (~$28/pp)", cost: 56 }
       ],
       stays: [
-        { type: "hotel", name: "Hotel Casa 1800 Sevilla (Santa Cruz)", rating: "4.8★ (1,940)", cost: 840, priceType: "Est. 6-night total w/ tax", highlight: "Rooftop plunge pool facing the cathedral & free afternoon tea", url: "[https://www.google.com/travel/hotels?q=Hotel+Casa+1800+Sevilla](https://www.google.com/travel/hotels?q=Hotel+Casa+1800+Sevilla)", img: "[https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80)" },
-        { type: "airbnb", name: "Patio Apartment near Plaza del Salvador", rating: "4.94★ (215)", cost: 710, priceType: "Est. 6-night total (all fees incl.)", highlight: "Bright central apartment steps from tapas & orange squares", url: "[https://www.airbnb.com/s/Seville--Spain/homes](https://www.airbnb.com/s/Seville--Spain/homes)", img: "[https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80)" }
+        { type: "hotel", name: "Hotel Casa 1800 Sevilla (Santa Cruz)", rating: "4.8★ (1,940)", cost: 840, priceType: "Est. 6-night total w/ tax", highlight: "Rooftop plunge pool facing the cathedral & free afternoon tea", url: "https://www.google.com/travel/hotels?q=Hotel+Casa+1800+Sevilla", img: "https://images.unsplash.com/photo-1558642452-9d2a7deb7f62?auto=format&fit=crop&w=900&q=80" },
+        { type: "airbnb", name: "Patio Apartment near Plaza del Salvador", rating: "4.94★ (215)", cost: 710, priceType: "Est. 6-night total (all fees incl.)", highlight: "Bright central apartment steps from tapas & orange squares", url: "https://www.airbnb.com/s/Seville--Spain/homes", img: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" }
       ],
       itineraries: {
         relaxing: [
@@ -867,7 +867,7 @@ const FALLBACK_DATA = {
       id: "montego", name: "Montego Bay & Negril, Jamaica", short: "Montego Bay", region: "Caribbean", nights: 7,
       temp: "84°F sunny", nonstopFrom: ["ORD", "DFW", "JFK", "ATL", "MIA", "DEN"], noPassport: false,
       flightsPerPerson: { ORD: 365, DFW: 380, JFK: 320, LAX: 490, ATL: 310, MIA: 235, DEN: 425, SEA: 525 },
-      img: "[https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80)",
+      img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
       foodCost: 410, transportCost: 145,
       transportMode: "Pre-arranged MBJ transfer + Negril Seven Mile Beach & Rick's Cafe hops",
       foodNote: "Jerk chicken spots, patties & beachside grills deliver big flavor on a sensible budget.",
@@ -893,8 +893,8 @@ const FALLBACK_DATA = {
         { kw: "rick|cliff|negril", label: "West End Cliff Sunset & Cove (~$12/pp)", cost: 24 }
       ],
       stays: [
-        { type: "hotel", name: "S Hotel Montego Bay — Boutique All-Inclusive", rating: "4.6★ (1,820)", cost: 1290, priceType: "Est. 7-night All-Inclusive total", highlight: "Hip Strip plunge pool, beach club & dining included", url: "[https://www.google.com/travel/hotels?q=S+Hotel+Montego+Bay](https://www.google.com/travel/hotels?q=S+Hotel+Montego+Bay)", img: "[https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80)" },
-        { type: "airbnb", name: "Ocean-Breeze Villa Suite (Montego Bay)", rating: "4.9★ (94)", cost: 760, priceType: "Est. 7-night total (all fees incl.)", highlight: "Tropical garden, balcony & quick access to beaches", url: "[https://www.airbnb.com/s/Montego-Bay--Jamaica/homes](https://www.airbnb.com/s/Montego-Bay--Jamaica/homes)", img: "[https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80)" }
+        { type: "hotel", name: "S Hotel Montego Bay — Boutique All-Inclusive", rating: "4.6★ (1,820)", cost: 1290, priceType: "Est. 7-night All-Inclusive total", highlight: "Hip Strip plunge pool, beach club & dining included", url: "https://www.google.com/travel/hotels?q=S+Hotel+Montego+Bay", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" },
+        { type: "airbnb", name: "Ocean-Breeze Villa Suite (Montego Bay)", rating: "4.9★ (94)", cost: 760, priceType: "Est. 7-night total (all fees incl.)", highlight: "Tropical garden, balcony & quick access to beaches", url: "https://www.airbnb.com/s/Montego-Bay--Jamaica/homes", img: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80" }
       ],
       itineraries: {
         relaxing: [
@@ -983,7 +983,7 @@ let byoMapInstance = null;
 let byoMapLayer = null;
 let itinMapInstance = null;
 let itinMapLayer = null;
-const ARCGIS_TILES = "[https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/](https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/){z}/{y}/{x}";
+const ARCGIS_TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
 
 function getTripNights() {
   if (userConfig.startDate && userConfig.endDate) {
@@ -994,7 +994,7 @@ function getTripNights() {
 }
 
 function placeholderImg(title) {
-  return `[https://placehold.co/800x500/0f172a/2dd4bf?text=$](https://placehold.co/800x500/0f172a/2dd4bf?text=$){encodeURIComponent(title || "Travel")}`;
+  return `https://placehold.co/800x500/0f172a/2dd4bf?text=${encodeURIComponent(title || "Travel")}`;
 }
 
 function getRoomsNeeded() {
@@ -1025,7 +1025,7 @@ function getDynamicStays(d) {
       cost: 680,
       priceType: `Est. ${d.nights || getTripNights()}-night total w/ tax`,
       highlight: `Convenient stay for ${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""}`,
-      url: `[https://www.google.com/travel/hotels?q=$](https://www.google.com/travel/hotels?q=$){encodeURIComponent(d.name)}`,
+      url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(d.name)}`,
       img: d.img || placeholderImg(d.short)
     }];
   }
@@ -1040,8 +1040,8 @@ function getDynamicStays(d) {
       mult: 1.05,
       priceType: `Est. ${nightCount}-night total (all fees incl.)`,
       highlight: `Full kitchen, balcony & flexible space for ${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""}`,
-      url: `[https://www.airbnb.com/s/$](https://www.airbnb.com/s/$){encodeURIComponent(d.name)}/homes`,
-      img: "[https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80)"
+      url: `https://www.airbnb.com/s/${encodeURIComponent(d.name)}/homes`,
+      img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
     },
     {
       type: "hotel",
@@ -1050,8 +1050,8 @@ function getDynamicStays(d) {
       mult: 0.96,
       priceType: `Est. ${nightCount}-night total w/ tax`,
       highlight: `Prime walkable location near dining & transit (${rooms} room${rooms > 1 ? "s" : ""})`,
-      url: `[https://www.google.com/travel/hotels?q=$](https://www.google.com/travel/hotels?q=$){encodeURIComponent(d.short + " boutique hotel")}`,
-      img: "[https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80)"
+      url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(d.short + " boutique hotel")}`,
+      img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
     },
     {
       type: "resort",
@@ -1060,8 +1060,8 @@ function getDynamicStays(d) {
       mult: 1.24,
       priceType: `Est. ${nightCount}-night total w/ tax`,
       highlight: "Poolside lounging, on-site dining & resort amenities",
-      url: `[https://www.expedia.com/Hotel-Search?destination=$](https://www.expedia.com/Hotel-Search?destination=$){encodeURIComponent(d.short + " resort")}`,
-      img: "[https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80](https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80)"
+      url: `https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(d.short + " resort")}`,
+      img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
     }
   ];
 
@@ -1094,7 +1094,7 @@ function getScaledTransport(d) {
 }
 
 function buildFlightsUrl(d) {
-  return `[https://www.google.com/travel/flights?q=$](https://www.google.com/travel/flights?q=$){encodeURIComponent(`Flights from ${userConfig.airport} to ${d.short}`)}`;
+  return `https://www.google.com/travel/flights?q=${encodeURIComponent(`Flights from ${userConfig.airport} to ${d.short}`)}`;
 }
 
 function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
