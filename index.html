@@ -678,7 +678,164 @@ let liveStatusHideTimer = null;
 let liveElapsedTimer = null;
 const liveSearchCache = new Map();
 const ARCGIS_TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
-// ... existing code ... -->
+
+// ==================== 3. PRICING, BUDGET TIER & ITINERARY HELPERS ====================
+function getTripNights() {
+  if (userConfig.startDate && userConfig.endDate) {
+    const diff = Math.round((new Date(userConfig.endDate + "T00:00:00Z") - new Date(userConfig.startDate + "T00:00:00Z")) / 86400000);
+    if (diff >= 2 && diff <= 21) return diff;
+  }
+  return 7;
+}
+
+function getRoomsNeeded() {
+  return Math.max(1, Math.ceil((Number(userConfig.travelers) || 2) / 2));
+}
+
+function computeClientBudgetTier() {
+  const perNightPerRoom = userConfig.groundCap / Math.max(1, getTripNights()) / Math.max(1, getRoomsNeeded());
+  if (perNightPerRoom < 175) return "Smart Value";
+  if (perNightPerRoom < 320) return "Mid-Range & Boutique";
+  if (perNightPerRoom < 520) return "Upscale & Resort";
+  return "Luxury & Bucket-List";
+}
+
+function placeholderImg(title) {
+  return `https://placehold.co/800x500/0f172a/2dd4bf?text=${encodeURIComponent(title || "Travel")}`;
+}
+
+function getStays(d) {
+  if (Array.isArray(d?.stays) && d.stays.length > 0) return d.stays;
+  return [{
+    type: "hotel",
+    name: `${d?.short || "City"} Central Stay`,
+    rating: "4.6★",
+    cost: 750,
+    allInclusive: false,
+    priceType: `Est. ${d?.nights || getTripNights()}-night total`,
+    highlight: "Centrally located stay.",
+    url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(d?.name || "hotel")}`,
+    img: d?.img || placeholderImg(d?.short)
+  }];
+}
+
+function isStayAllInclusive(s) {
+  return Boolean(s?.allInclusive) || (s?.type === "resort" && /all[- ]inclusive/i.test(s?.name || ""));
+}
+
+function getStayCost(s) {
+  return Math.max(0, Math.round(Number(s?.cost) || 0));
+}
+
+function getFlightCost(d) {
+  return Math.max(0, Math.round(Number(d?.flightTotal) || 0));
+}
+
+function isNonstopFromSelected(d) {
+  return Array.isArray(d?.nonstopFrom) && d.nonstopFrom.includes(userConfig.airport);
+}
+
+function getFoodCost(d, stay) {
+  if (isStayAllInclusive(stay)) return 0;
+  return Math.max(0, Math.round(Number(d?.foodCost) || 0));
+}
+
+function getTransportCost(d) {
+  return Math.max(0, Math.round(Number(d?.transportCost) || 0));
+}
+
+function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
+  if (dayIdx === 0 || dayIdx === totalDays - 1) {
+    return { label: "Arrival / Departure Day — Free Stroll", cost: 0 };
+  }
+  const text = `${dayArr[0] || ""} ${dayArr[1] || ""} ${dayArr[2] || ""}`;
+  const rules = Array.isArray(dest?.attractions) ? dest.attractions : [];
+  const matched = [];
+  let total = 0;
+
+  for (const r of rules) {
+    try {
+      const re = r.kw instanceof RegExp ? r.kw : new RegExp(r.kw, "i");
+      if (re.test(text)) {
+        matched.push(r.label);
+        total += Math.max(0, Math.round(Number(r.cost) || 0));
+        if (matched.length >= 2) break;
+      }
+    } catch (_) {}
+  }
+
+  if (matched.length > 0) return { label: matched.join(" + "), cost: total };
+  if (/beach|walk|stroll|plaza|market|park|sleep|nap|cafe|gallery|free/i.test(text)) {
+    return { label: "Free Beaches, Plazas & Scenic Walks", cost: 0 };
+  }
+  const fallback = pace === "attractions" ? 40 : pace === "mixed" ? 20 : 0;
+  return { label: fallback > 0 ? "Local Museum / Sight Entry" : "Relaxing Free Exploration", cost: fallback };
+}
+
+function getAttractionsCost(dest, pace = "mixed") {
+  const days = (dest?.itineraries && (dest.itineraries[pace] || dest.itineraries.mixed)) || [];
+  return days.reduce((sum, dayArr, idx) => sum + getDayAttraction(dest, pace, idx, days.length, dayArr).cost, 0);
+}
+
+function getGroundTotal(d, stayIdx = null) {
+  const stays = getStays(d);
+  const idx = typeof stayIdx === "number" ? stayIdx : getBestFitStayIndex(d);
+  const s = stays[idx] || stays[0];
+  return getStayCost(s) + getFoodCost(d, s) + getTransportCost(d) + getAttractionsCost(d, "mixed");
+}
+
+function getBestFitStayIndex(d) {
+  const stays = getStays(d);
+  let bestUnderIdx = -1;
+  let bestUnderTotal = -1;
+  let cheapestIdx = 0;
+  let cheapestTotal = Infinity;
+
+  stays.forEach((s, idx) => {
+    const total = getStayCost(s) + getFoodCost(d, s) + getTransportCost(d) + getAttractionsCost(d, "mixed");
+    if (total < cheapestTotal) {
+      cheapestTotal = total;
+      cheapestIdx = idx;
+    }
+    if (total <= userConfig.groundCap && total > bestUnderTotal) {
+      bestUnderTotal = total;
+      bestUnderIdx = idx;
+    }
+  });
+
+  return bestUnderIdx >= 0 ? bestUnderIdx : cheapestIdx;
+}
+
+function getAllInTotal(d, stayIdx = null) {
+  return getFlightCost(d) + getGroundTotal(d, stayIdx);
+}
+
+function getDayTransit(dest, pace, dayIdx, totalDays, dayArr) {
+  const legs = dest?.doorToDoor?.dayLegs;
+  if (!legs) {
+    return {
+      route: dest?.transportMode || "Local transit / rideshare",
+      cost: Math.round(getTransportCost(dest) / Math.max(1, totalDays))
+    };
+  }
+  if (dayIdx === 0 && legs.arrive) return { route: legs.arrive.route, cost: Math.round(Number(legs.arrive.cost) || 0) };
+  if (dayIdx === totalDays - 1 && legs.depart) return { route: legs.depart.route, cost: Math.round(Number(legs.depart.cost) || 0) };
+
+  const text = `${dayArr[0] || ""} ${dayArr[1] || ""} ${dayArr[2] || ""}`.toLowerCase();
+  if (/day trip|excursion|island|catamaran|boat|volcano|ruins|train|wine|snorkel/.test(text) && legs.daytrip) {
+    return { route: legs.daytrip.route, cost: Math.round(Number(legs.daytrip.cost) || 0) };
+  }
+  if (/metro|uber|bus|tram|taxi|museum|castle|market|district/.test(text) && legs.metro) {
+    return { route: legs.metro.route, cost: Math.round(Number(legs.metro.cost) || 0) };
+  }
+  return { route: legs.walk?.route || "Walkable neighborhood core", cost: Math.round(Number(legs.walk?.cost) || 0) };
+}
+
+function buildFlightsUrl(d) {
+  const q = `Flights from ${userConfig.airport} to ${d.short} on ${userConfig.startDate} through ${userConfig.endDate}`;
+  return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}`;
+}
+
 // ==================== 4. LIVE AI FETCH ENGINE ====================
 function getBatchChipLabels(region) {
   if (region === "Americas") return ["Mexico/CA Beach", "Mexico/CA Culture", "South America", "US & Canada"];
