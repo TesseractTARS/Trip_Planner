@@ -1,7 +1,7 @@
 const GEMINI_MODEL = "gemini-3.5-flash-lite";
 const GEMINI_ENDPOINT = `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent`;
 
-function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region, startDate, endDate, nights }) {
+function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region, startDate, endDate, nights, excludeCities }) {
   const rooms = Math.max(1, Math.ceil(travelers / 2));
   const tripNights = Math.max(1, Number(nights) || 7);
   const dateWindow = startDate && endDate
@@ -12,19 +12,22 @@ function buildPrompt({ airport, travelers, groundCap, flightCap, seed, region, s
       ? `Focus on the ${region} region.`
       : "Include a mix of Americas, Caribbean, and Europe destinations.";
 
+  const excludedList = Array.isArray(excludeCities) && excludeCities.length > 0
+    ? `Do NOT include any of these cities/places already shown: ${excludeCities.join(", ")}. Choose completely different destinations.`
+    : "Choose appealing, diverse destinations.";
+
   const targetGroundMin = Math.round(groundCap * 0.78);
   const targetGroundMax = Math.round(groundCap * 0.96);
-  const targetFlightMin = Math.round(flightCap * 0.72);
-  const targetFlightMax = Math.round(flightCap * 0.96);
 
   return `
 Provide travel pricing estimates and top-rated stays (Airbnbs, boutique hotels, and resorts) for a ${travelers}-adult trip (${rooms} room${rooms > 1 ? "s" : ""}) departing from ${airport}.
 ${dateWindow}
+${excludedList}
 Budget ceiling & value-maximization rules:
-- Ground ceiling: $${groundCap} total for the trip (lodging + food + local transit + attraction tickets). NEVER exceed $${groundCap}. Because the user set a $${groundCap} ceiling to get the best experience possible within budget, aim for each destination's all-in ground total to land around $${targetGroundMin}–$${targetGroundMax} (roughly 78%–96% of $${groundCap}) by picking upscale/well-located stays, stronger dining/excursion budgets, and complete multi-night pricing for ${tripNights} nights.
-- Flight ceiling: $${flightCap} total round-trip for all ${travelers} traveler${travelers > 1 ? "s" : ""} from ${airport} (roughly $${Math.round(flightCap / travelers)}/person max). NEVER exceed $${flightCap}. Aim toward $${targetFlightMin}–$${targetFlightMax} total when helpful for better direct/convenient flights while staying <= $${flightCap}.
+- Ground ceiling: $${groundCap} total for the trip (lodging + food + local transit + attraction tickets). NEVER exceed $${groundCap}. Aim for each destination's all-in ground total to land around $${targetGroundMin}–$${targetGroundMax} (roughly 78%–96% of $${groundCap}) by picking upscale/well-located stays and complete multi-night pricing for ${tripNights} nights.
+- Flight ceiling: $${flightCap} total round-trip for all ${travelers} traveler${travelers > 1 ? "s" : ""} from ${airport}. NEVER exceed $${flightCap}.
 ${regionClause}
-Variation seed: ${seed} (choose varied cities/countries and distinct stays when seed > 0).
+Variation seed: ${seed}.
 
 Return ONLY valid JSON matching this exact structure (use double quotes everywhere, no trailing commas):
 {
@@ -37,7 +40,7 @@ Return ONLY valid JSON matching this exact structure (use double quotes everywhe
   },
   "destinations": [
     {
-      "id": "unique-slug",
+      "id": "unique-city-slug-${seed}",
       "name": "City, Country",
       "short": "City",
       "region": "Americas",
@@ -192,7 +195,8 @@ async function handleDiscover(request, env) {
       region: u.searchParams.get("region") || "all",
       startDate: u.searchParams.get("startDate") || "",
       endDate: u.searchParams.get("endDate") || "",
-      nights: Number(u.searchParams.get("nights") || 7)
+      nights: Number(u.searchParams.get("nights") || 7),
+      excludeCities: []
     };
   }
 
@@ -213,13 +217,14 @@ async function handleDiscover(request, env) {
     region: String(body.region || "all"),
     startDate: rawStart,
     endDate: rawEnd,
-    nights: computedNights
+    nights: computedNights,
+    excludeCities: Array.isArray(body.excludeCities) ? body.excludeCities.slice(0, 20) : []
   };
 
   const requestBody = JSON.stringify({
     contents: [{ role: "user", parts: [{ text: buildPrompt(payload) }] }],
     generationConfig: {
-      temperature: 0.7,
+      temperature: 0.85,
       maxOutputTokens: 8192,
       responseMimeType: "application/json"
     }
