@@ -1,8 +1,7 @@
 const PRIMARY_MODEL = "gemini-3.8-flash";
 const FALLBACK_MODELS = [
   "gemini-3.5-flash-lite",
-  "gemini-4-hydrogen",
-  "gemini-3.6-flash"
+  "gemini-4-hydrogen"
 ];
 
 const CURATED_IMAGES = {
@@ -65,39 +64,39 @@ function getBudgetTier(groundCap, nights, rooms) {
     };
   }
   if (perNightPerRoom < 320) {
-    return {
-      name: "Mid-Range & Boutique",
-      stayGuidance: "stylish design Airbnbs with terraces/pools, top-rated 4-star boutique hotels, and solid 4-star all-inclusive resorts",
-      activityGuidance: "popular paid landmarks, guided food tours, catamaran/snorkel day trips, and lively sit-down dining"
-    };
-  }
-  if (perNightPerRoom < 520) {
-    return {
-      name: "Upscale & Resort",
-      stayGuidance: "ocean-view/penthouse Airbnbs, luxury 4.5-5 star boutique hotels, and premium adults-only all-inclusive resorts",
-      activityGuidance: "skip-the-line VIP museum entries, sunset yacht sails, fine-dining tastings, spa sessions, and private day tours"
-    };
-  }
-  return {
-    name: "Luxury & Bucket-List",
-    stayGuidance: "private villas/penthouses with pools, iconic 5-star luxury hotels, and top-tier all-inclusive beachfront resorts",
-    activityGuidance: "bucket-list splurge experiences (helicopter/hot-air balloon tours, private boat charters, Michelin/tasting-menu dining, VIP private guides)"
+async function callGemini(apiKey, model, promptText, useGoogleSearch, timeoutMs = 25000) {
+  const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const isGemini4 = model.startsWith("gemini-4");
+  const generationConfig = {
+    temperature: 0.7,
+    maxOutputTokens: 8192,
+    thinkingConfig: {
+      thinkingLevel: isGemini4 ? "LOW" : "LOW"
+    }
   };
-}
 
-// Safely validates an optional direct URL returned by live Google Search grounding
-function sanitizeDirectUrl(rawUrl, allowedHosts, pathPattern = null) {
+  // Avoid setting responseMimeType alongside google_search, which can suppress live grounding
+  if (!useGoogleSearch) {
+    generationConfig.responseMimeType = "application/json";
+  }
+
+  const bodyObj = {
+    contents: [{ role: "user", parts: [{ text: promptText }] }],
+    generationConfig
+  };
+
+function sanitizeDirectUrl(rawUrl, allowedDomains, requiredPathRegex = null) {
   if (!rawUrl || typeof rawUrl !== "string") return "";
   try {
     const parsed = new URL(rawUrl.trim());
     if (parsed.protocol !== "https:") return "";
-    const host = parsed.hostname.toLowerCase();
-    if (allowedHosts && !allowedHosts.some((h) => host === h || host.endsWith("." + h))) {
-      return "";
-    }
-    if (pathPattern && !pathPattern.test(parsed.pathname)) {
-      return "";
-    }
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    const matchesDomain = allowedDomains.some((dom) => {
+      const cleanDom = dom.toLowerCase().replace(/^www\./, "");
+      return host === cleanDom || host.endsWith("." + cleanDom);
+    });
+    if (!matchesDomain) return "";
+    if (requiredPathRegex && !requiredPathRegex.test(parsed.pathname)) return "";
     return parsed.toString();
   } catch (_) {
     return "";
@@ -115,10 +114,11 @@ function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDat
 }
 
 // Builds a direct booking link for exact properties (Booking.com / Expedia / Airbnb)
-function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, rooms, directUrl }) {
+function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, rooms, directUrl, fallbackRoomUrl }) {
   if (type === "airbnb") {
-    // Allow a real verified Airbnb room listing URL if Google Search grounding returned one
-    const verifiedAirbnb = sanitizeDirectUrl(directUrl, ["airbnb.com"], /^\/rooms\/\d+/);
+    // Prefer a real verified Airbnb room listing URL returned by Google Search grounding
+    const candidateUrl = directUrl || fallbackRoomUrl || "";
+    const verifiedAirbnb = sanitizeDirectUrl(candidateUrl, ["airbnb.com"], /^\/rooms\/\d+/);
     if (verifiedAirbnb) {
       const u = new URL(verifiedAirbnb);
       u.searchParams.set("check_in", startDate);
@@ -202,12 +202,12 @@ CRITICAL BUDGET-TIER & VERIFICATION RULES:
 1. Realistic Flights (Per-Person): Search Google Flights / current seasonal airfares from ${airport} for ${startDate} to ${endDate}. Account for peak/spring-break/holiday demand and standard economy fares (with carry-on, taxes included—do NOT lowball). Return the realistic round-trip fare for **1 single adult** in "flightPerPerson" (in USD), ensuring flightPerPerson * ${travelers} <= $${flightCap}. Include the destination's 3-letter IATA airport code in "destAirport" (e.g., "PVR", "LIS", "SJU") and typical airline(s) in "airline".
 2. Maximize Quality Within the $${groundCap} Ground Cap: Match the "${tier.name}" tier—aim for each city's featured stay + food + transit + attractions to land roughly between $${targetGroundLow} and $${targetGroundHigh} (always <= $${groundCap}).
 3. 3 REAL Stays Per City: For EVERY destination, provide exactly 3 real, named stay options representing a combo of:
-   - "airbnb" (vacation rental / villa / loft / boutique apartment with specific neighborhood)
+   - "airbnb" (vacation rental / villa / loft / boutique apartment with specific neighborhood — search Google for real airbnb.com/rooms/ listings in that city and include the exact https://www.airbnb.com/rooms/... URL in "sourceUrl" whenever found)
    - "hotel" (real boutique or luxury hotel)
    - "resort" (real all-inclusive resort, or if the city doesn't have all-inclusives, an upscale spa/resort hotel)
    Focus on ${tier.stayGuidance}.
    IMPORTANT: In each stay object, "cost" MUST be the realistic TOTAL lodging cost for ALL ${tripNights} nights for ALL ${rooms} room${rooms > 1 ? "s" : ""} (including taxes/fees) in USD.
-   Include "neighborhood" (e.g., "Zona Romantica") and leave "sourceUrl": "" unless you saw an exact, verified hotel/resort booking URL in Google Search. NEVER invent fake URLs.
+   Include "neighborhood" (e.g., "Zona Romantica") and include a verified "sourceUrl" whenever Google Search grounding returns a direct Airbnb room or hotel/resort page. NEVER invent fake URLs.
 4. Rich Attractions (6 to 8 Per City) & Budget-Unlocked Itineraries: Provide 6 to 8 real, varied attractions/experiences per city in "attractions" (mixing iconic sights, local tours, and high-tier experiences that unlock at the "${tier.name}" budget: ${tier.activityGuidance}). Include exact realistic costs for ${travelers} adults in USD, and weave those attractions into the "relaxing", "mixed", and "attractions" itineraries.
 5. Variation seed: ${seed}.
 
@@ -384,6 +384,12 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
   const rawList = Array.isArray(parsed.destinations) ? parsed.destinations : [];
   const validRegions = new Set(["Americas", "Caribbean", "Europe", "Global"]);
 
+  // Pool any real airbnb.com/rooms/<id> URLs returned in Google Search grounding
+  const groundedRoomUrls = (groundingSources || [])
+    .map((s) => sanitizeDirectUrl(s.url, ["airbnb.com"], /^\/rooms\/\d+/))
+    .filter(Boolean);
+  let roomUrlCursor = 0;
+
   const normalized = rawList
     .filter((d) => d && (d.name || d.short))
     .map((d, idx) => {
@@ -419,6 +425,11 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
         const imgPool = STAY_IMAGES[type] || STAY_IMAGES.hotel;
         const stayCost = Math.max(150, Math.round(Number(s.cost) || Math.round(payload.groundCap * 0.5)));
 
+        const fallbackRoomUrl =
+          type === "airbnb" && groundedRoomUrls.length > 0
+            ? groundedRoomUrls[roomUrlCursor++ % groundedRoomUrls.length]
+            : "";
+
         const linkInfo = buildVerifiedStayUrl({
           type,
           stayName,
@@ -429,7 +440,8 @@ function normalizeDestinations(parsed, payload, groundingSources, batchIdx = 0) 
           endDate: payload.endDate,
           travelers: payload.travelers,
           rooms,
-          directUrl: s.sourceUrl || s.url || ""
+          directUrl: s.sourceUrl || s.url || "",
+          fallbackRoomUrl
         });
 
         const platformLabel =
@@ -628,20 +640,18 @@ async function runBatchDiscovery(env, payload, batchFocus, batchIdx) {
   const promptText = buildPrompt({ ...payload, batchFocus, seed: payload.seed + batchIdx * 11 });
   const attempts = [];
   if (payload.useSearch !== false) {
-    attempts.push({ model: PRIMARY_MODEL, search: true });
-    attempts.push({ model: "gemini-3.5-flash-lite", search: true });
+    attempts.push({ model: PRIMARY_MODEL, search: true, timeoutMs: 25000 });
+    attempts.push({ model: "gemini-3.5-flash-lite", search: true, timeoutMs: 20000 });
   }
-  attempts.push({ model: PRIMARY_MODEL, search: false });
-  for (const m of FALLBACK_MODELS) {
-    attempts.push({ model: m, search: false });
-  }
+  attempts.push({ model: "gemini-3.5-flash-lite", search: false, timeoutMs: 18000 });
+  attempts.push({ model: PRIMARY_MODEL, search: false, timeoutMs: 18000 });
 
   const errors = [];
   let sawQuota429 = false;
   for (let i = 0; i < attempts.length; i++) {
-    const { model, search } = attempts[i];
+    const { model, search, timeoutMs } = attempts[i];
     try {
-      const res = await callGemini(env.GEMINI_API_KEY, model, promptText, search);
+      const res = await callGemini(env.GEMINI_API_KEY, model, promptText, search, timeoutMs);
       if (!res.ok) {
         if (res.status === 429) sawQuota429 = true;
         const errText = await res.text();
@@ -670,8 +680,9 @@ async function runBatchDiscovery(env, payload, batchFocus, batchIdx) {
       const normalized = normalizeDestinations(parsed, payload, sources, batchIdx);
       return { destinations: normalized.destinations, sources, errors, sawQuota429: false };
     } catch (err) {
-      errors.push(`B${batchIdx + 1}:${model} err: ${String(err).slice(0, 100)}`);
-      await sleep(200);
+      const isTimeout = err && err.name === "AbortError";
+      errors.push(`B${batchIdx + 1}:${model}(search=${search}) ${isTimeout ? "timeout" : String(err).slice(0, 100)}`);
+      await sleep(150);
     }
   }
   return { destinations: [], sources: [], errors, sawQuota429 };
