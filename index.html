@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>BreakRadar — Live AI Global Trip &amp; Budget Planner</title>
+<title>BreakRadar — Live AI Travel &amp; Trip Command Center</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -24,23 +24,13 @@
   @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
   @keyframes spinSlow { to { transform: rotate(360deg); } }
   .live-spinner {
-    width: 16px; height: 16px;
+    width: 16px;
+    height: 16px;
     border: 2.5px solid rgba(94, 234, 212, 0.25);
     border-top-color: #2dd4bf;
     border-radius: 9999px;
     animation: spinSlow 0.8s linear infinite;
     flex-shrink: 0;
-  }
-  @keyframes progressSweep {
-    0% { width: 10%; transform: translateX(0%); }
-    50% { width: 68%; transform: translateX(22%); }
-    100% { width: 92%; transform: translateX(6%); }
-  }
-  .live-progress-bar {
-    height: 100%;
-    background: linear-gradient(90deg, #14b8a6, #38bdf8);
-    border-radius: 9999px;
-    animation: progressSweep 2.4s ease-in-out infinite;
   }
   .map-pin-home { background: #0D7A7A; color: #fff; border: 2px solid #fff; border-radius: 9999px; width: 28px; height: 28px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 11px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
   .map-pin-stop { background: #0F172A; color: #fff; border: 2px solid #fff; border-radius: 9999px; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.3); }
@@ -59,24 +49,26 @@
 </head>
 <body class="min-h-screen antialiased overflow-x-hidden pb-20 md:pb-10">
 
+<!-- Sticky Header & Filter Command Bar -->
 <header class="bg-slate-950 text-white border-b border-slate-800 sticky top-0 z-30 shadow-md">
   <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3">
-    <div class="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-3">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div class="flex items-start sm:items-center justify-between gap-3">
         <div>
           <div class="flex flex-wrap items-center gap-2 text-teal-400 text-xs font-semibold uppercase tracking-wider">
             <i data-lucide="compass" class="w-4 h-4"></i>
-            <span id="header-subtitle">Live AI Global Trip Finder</span>
+            <span id="header-subtitle">Live AI Trip Engine · Ready</span>
           </div>
           <h1 class="text-lg sm:text-2xl font-extrabold tracking-tight mt-0.5 leading-tight">BreakRadar Trip Command Center</h1>
         </div>
-        <span id="tier-badge-sm" class="shrink-0 xl:hidden px-2.5 py-1 rounded-full bg-teal-950 text-teal-300 border border-teal-800 text-[11px] font-bold">Smart Value</span>
+        <span id="budget-tier-badge-sm" class="shrink-0 lg:hidden px-2.5 py-1 rounded-full bg-teal-950 text-teal-300 border border-teal-800 text-[11px] font-bold">Smart Value</span>
       </div>
 
+      <!-- Interactive Filter Controls -->
       <div class="flex flex-wrap items-center gap-2 text-xs">
         <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 hover:border-teal-500 transition">
           <i data-lucide="plane-takeoff" class="w-3.5 h-3.5 text-teal-400"></i>
-          <span class="text-slate-400 font-semibold">From:</span>
+          <span class="text-slate-400 font-semibold">Airport:</span>
           <select id="ctrl-airport" class="bg-slate-900 text-teal-300 font-bold focus:outline-none cursor-pointer">
             <option value="ORD">ORD (Chicago)</option>
             <option value="DFW" selected>DFW (Dallas)</option>
@@ -86,10 +78,8 @@
             <option value="MIA">MIA (Miami)</option>
             <option value="DEN">DEN (Denver)</option>
             <option value="SEA">SEA (Seattle)</option>
-            <option value="AUS">AUS (Austin)</option>
-            <option value="IAH">IAH (Houston)</option>
-            <option value="BOS">BOS (Boston)</option>
             <option value="SFO">SFO (San Francisco)</option>
+            <option value="BOS">BOS (Boston)</option>
           </select>
         </label>
 
@@ -100,7 +90,6 @@
             <option value="2" selected>2 Adults</option>
             <option value="3">3 Adults</option>
             <option value="4">4 Adults</option>
-            <option value="5">5 Adults</option>
             <option value="6">6 Adults</option>
           </select>
         </label>
@@ -110,39 +99,44 @@
           <input id="ctrl-start-date" type="date" value="2027-03-13" class="bg-slate-900 text-teal-300 font-bold focus:outline-none cursor-pointer">
           <span class="text-slate-500">→</span>
           <input id="ctrl-end-date" type="date" value="2027-03-20" class="bg-slate-900 text-teal-300 font-bold focus:outline-none cursor-pointer">
-          <span id="ctrl-nights-pill" class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">7n</span>
         </label>
 
-        <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5" title="Release slider to re-search AI for this flight budget">
+        <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5">
+          <span class="text-slate-400 font-semibold">Ground Cap:</span>
+          <span id="ctrl-ground-val" class="text-amber-300 font-extrabold min-w-[46px]">$1,500</span>
+          <input id="ctrl-ground-cap" type="range" min="600" max="8000" step="100" value="1500" class="w-16 sm:w-20 accent-amber-400 cursor-pointer">
+        </label>
+
+        <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5">
           <span class="text-slate-400 font-semibold">Flight Cap:</span>
           <span id="ctrl-flight-val" class="text-sky-300 font-extrabold min-w-[46px]">$1,800</span>
           <input id="ctrl-flight-cap" type="range" min="400" max="8000" step="100" value="1800" class="w-16 sm:w-20 accent-sky-400 cursor-pointer">
         </label>
 
-        <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5" title="Release slider to re-search AI for nicer stays & attractions within this ground budget">
-          <span class="text-slate-400 font-semibold">Ground Cap:</span>
-          <span id="ctrl-ground-val" class="text-amber-300 font-extrabold min-w-[46px]">$1,500</span>
-          <input id="ctrl-ground-cap" type="range" min="600" max="8000" step="100" value="1500" class="w-16 sm:w-20 accent-teal-400 cursor-pointer">
-        </label>
+        <span id="budget-tier-badge-lg" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-teal-950 text-teal-300 border border-teal-800 font-bold">
+          <span class="w-2 h-2 rounded-full bg-teal-400"></span>
+          <span id="budget-tier-text">Tier: Smart Value</span>
+        </span>
 
-        <button type="button" id="btn-search-ai" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold transition shadow-sm cursor-pointer">
+        <button type="button" id="btn-search-now" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold transition shadow-sm cursor-pointer">
           <i data-lucide="search" class="w-3.5 h-3.5"></i>
           <span>Search Live AI</span>
         </button>
 
-        <button type="button" id="btn-discover-new" title="Find 15+ brand-new cities not currently shown" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-bold transition cursor-pointer">
-          <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+        <button type="button" id="btn-discover-new" title="Exclude current cities and discover 15-16 brand-new cities" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-bold transition shadow-sm cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i>
           <span>New Cities</span>
         </button>
       </div>
     </div>
 
+    <!-- Navigation Tabs -->
     <nav class="flex flex-nowrap md:flex-wrap gap-1.5 sm:gap-2 mt-3 overflow-x-auto no-scrollbar -mx-3 px-3 sm:mx-0 sm:px-0 pb-0.5" aria-label="Main sections">
       <button type="button" data-tab="overview" class="tab-btn active shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
         <i data-lucide="bar-chart-3" class="w-4 h-4"></i><span>Overview &amp; Charts</span>
       </button>
       <button type="button" data-tab="gallery" class="tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
-        <i data-lucide="building-2" class="w-4 h-4"></i><span>3 Stays Per City</span>
+        <i data-lucide="image" class="w-4 h-4"></i><span>Properties &amp; Stays</span>
       </button>
       <button type="button" data-tab="quiz" class="tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
         <i data-lucide="sparkles" class="w-4 h-4"></i><span>Would You Rather</span>
@@ -157,99 +151,104 @@
         <i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span>Build Your Own (3/Day)</span>
       </button>
       <button type="button" data-tab="matrix" class="tab-btn shrink-0 whitespace-nowrap px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-lg text-xs sm:text-sm font-semibold flex items-center gap-1.5 transition">
-        <i data-lucide="table" class="w-4 h-4"></i><span>Price &amp; Transit Matrix</span>
+        <i data-lucide="table" class="w-4 h-4"></i><span>Transit &amp; Price Matrix</span>
       </button>
     </nav>
   </div>
 </header>
 
-<!-- Live AI Search Progress & Status Banner -->
-<div id="app-loading-banner" class="hidden max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
+<!-- Live Real-Time Progress Banner -->
+<div id="app-loading-banner" class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-4">
   <div id="live-status-card" class="rounded-xl bg-teal-950 text-teal-100 border border-teal-800 px-4 py-3 text-xs font-semibold shadow-sm transition-all">
     <div class="flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
+      <div class="flex items-center gap-2.5">
         <div id="live-spinner" class="live-spinner"></div>
-        <span id="live-status-text" class="truncate">Searching live flights, cities, and 3 stays per city…</span>
+        <span id="live-status-text">Initializing live AI search…</span>
       </div>
-      <div class="flex items-center gap-2 shrink-0">
-        <span id="live-timer-text" class="font-mono text-[11px] text-teal-300 font-bold">0.0s</span>
-        <span id="live-pct-text" class="font-mono text-[11px] text-white font-extrabold">0%</span>
-        <button type="button" id="btn-retry-ai" class="hidden px-2.5 py-1 rounded-lg bg-amber-400 text-slate-950 font-bold text-[11px] hover:bg-amber-300 transition">Retry Live Search</button>
-        <span id="live-status-pill" class="px-2 py-0.5 rounded-full bg-teal-900 text-teal-200 border border-teal-700 text-[10px] font-bold uppercase tracking-wider">AI Searching</span>
+      <div class="flex items-center gap-2">
+        <span id="live-elapsed-text" class="text-[11px] font-mono text-teal-300">0.0s</span>
+        <span id="live-pct-text" class="text-[11px] font-extrabold text-white">0%</span>
+        <span id="live-status-pill" class="px-2 py-0.5 rounded-full bg-teal-900 text-teal-200 border border-teal-700 text-[10px] font-bold uppercase tracking-wider">Searching</span>
+        <button type="button" id="btn-retry-live" class="hidden px-2.5 py-0.5 rounded-lg bg-amber-400 text-slate-950 font-bold text-[11px] hover:bg-amber-300 transition">Retry Live Search</button>
       </div>
     </div>
     <div id="live-progress-track" class="w-full h-2 bg-teal-900/90 rounded-full overflow-hidden mt-2.5">
-      <div id="live-progress-fill" class="h-full bg-gradient-to-r from-teal-400 to-sky-400 rounded-full transition-all duration-500 ease-out" style="width: 10%"></div>
+      <div id="live-progress-fill" class="h-full bg-gradient-to-r from-teal-400 to-sky-400 rounded-full transition-all duration-500 ease-out" style="width: 8%"></div>
     </div>
     <div id="live-batch-chips" class="flex flex-wrap gap-1.5 mt-2.5"></div>
   </div>
 </div>
 
+<!-- Main Workspace -->
 <main class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-4 sm:py-6">
 
   <!-- TAB 1: OVERVIEW & CHARTS -->
   <section id="tab-overview" class="tab-panel fade-in space-y-6">
     <div id="overview-kpis" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
 
-    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 mb-4">
-        <div>
-          <h2 class="text-lg font-bold text-slate-900" id="cost-chart-title">Cities Ranked by Total Trip Price</h2>
-          <p class="text-xs text-slate-500" id="cost-chart-sub">Ranked using the best-fit stay found in each city within your budget caps. Raise your caps to re-search for nicer cities, stays, and excursions.</p>
+    <!-- Grounding Sources Verification Bar (Visible when Google Search returns web citations) -->
+    <div id="grounding-sources-bar" class="hidden bg-white rounded-2xl p-4 border border-teal-200 shadow-sm">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2 text-xs font-extrabold text-teal-900 uppercase tracking-wider">
+          <i data-lucide="globe" class="w-4 h-4 text-teal-600"></i>
+          <span>Verified Google Search Sources Used for Live Pricing</span>
         </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <div class="inline-flex rounded-full bg-slate-100 p-0.5 text-xs font-bold" id="chart-mode-bar">
-            <button type="button" data-cmode="allin" class="cmode-btn px-3 py-1 rounded-full bg-slate-900 text-white">Total Trip (Flights + Ground)</button>
-            <button type="button" data-cmode="ground" class="cmode-btn px-3 py-1 rounded-full text-slate-600">Ground Only</button>
-          </div>
-          <div class="flex flex-wrap gap-1.5" id="region-filter-bar">
-            <button type="button" data-region="all" class="pill-btn active px-3 py-1 rounded-full text-xs font-semibold border border-slate-300">All Global</button>
-            <button type="button" data-region="Americas" class="pill-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700">Americas</button>
-            <button type="button" data-region="Caribbean" class="pill-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700">Caribbean</button>
-            <button type="button" data-region="Europe" class="pill-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700">Europe</button>
-            <button type="button" data-region="Global" class="pill-btn px-3 py-1 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700">Asia &amp; Beyond</button>
-          </div>
+        <span class="text-[11px] text-slate-500">Click any source or stay/flight card below to verify live rates</span>
+      </div>
+      <div id="grounding-sources-list" class="flex flex-wrap gap-2"></div>
+    </div>
+
+    <!-- Total Trip Cost Ranking Chart -->
+    <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900" id="cost-chart-title">Cities Ranked by Total Trip Price (Flights + Stay + Ground)</h2>
+          <p class="text-xs text-slate-500">Click any city below in Properties, Compare, or Matrix to open direct Airbnb, Hotel, Resort, and Google Flights links.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5" id="region-filter-bar">
+          <button type="button" data-region="all" class="pill-btn active px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300">All World</button>
+          <button type="button" data-region="Americas" class="pill-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700">Americas</button>
+          <button type="button" data-region="Caribbean" class="pill-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700">Caribbean</button>
+          <button type="button" data-region="Europe" class="pill-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700">Europe</button>
+          <button type="button" data-region="Global" class="pill-btn px-3 py-1.5 rounded-full text-xs font-semibold border border-slate-300 bg-white text-slate-700">Asia &amp; Global</button>
         </div>
       </div>
-      <div id="cost-chart-wrap" class="relative" style="height: 480px;">
+      <div id="cost-chart-wrap" class="relative h-[440px] sm:h-[520px]">
         <canvas id="costChart"></canvas>
       </div>
     </div>
 
+    <!-- Flight Cost Chart -->
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
       <div class="mb-4">
-        <h2 class="text-lg font-bold text-slate-900" id="flight-chart-title">Live Estimated Round-Trip Flights vs. Flight Cap</h2>
-        <p class="text-xs text-slate-500">Shows live AI-researched round-trip flight estimates for your exact dates and traveler count.</p>
+        <h2 class="text-lg font-bold text-slate-900" id="flight-chart-title">Estimated Round-Trip Flights vs. Your Flight Cap</h2>
+        <p class="text-xs text-slate-500">Change your airport, dates, or flight cap in the top bar to re-search the web for live flight routes.</p>
       </div>
       <div class="relative h-72 sm:h-80">
         <canvas id="flightChart"></canvas>
       </div>
     </div>
 
-    <div id="grounding-sources-box" class="hidden bg-white rounded-2xl p-4 border border-slate-200 shadow-sm">
-      <p class="text-[11px] font-bold uppercase tracking-wider text-teal-800 mb-2">Live Google Search Sources Referenced</p>
-      <div id="grounding-sources-list" class="flex flex-wrap gap-2 text-xs"></div>
-    </div>
-
+    <!-- Quick Action CTA -->
     <div class="bg-teal-900 text-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
       <div>
-        <h3 class="text-lg font-bold">Explore your 3 stays per city or let the Matchmaker pick for you</h3>
-        <p class="text-sm text-teal-100 mt-1">Every city includes a mix of Airbnb/Rentals, Boutique Hotels, and All-Inclusive/Resort stays matched to your budget tier.</p>
+        <h3 class="text-lg font-bold">Want the AI Matchmaker to pick your #1 city &amp; exact stay?</h3>
+        <p class="text-sm text-teal-100 mt-1">Play Would You Rather to rank your current live destinations &amp; stays by scenery, weather, room perks, and budget.</p>
       </div>
       <div class="flex flex-wrap gap-2">
-        <button type="button" id="cta-open-gallery" class="px-4 py-2.5 rounded-xl bg-white text-teal-900 font-bold text-sm hover:bg-teal-50 transition">Browse 3 Stays / City →</button>
-        <button type="button" id="cta-start-quiz" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition">Would You Rather</button>
-        <button type="button" id="cta-open-itin" class="px-4 py-2.5 rounded-xl bg-teal-700 text-white font-semibold text-sm border border-teal-500 hover:bg-teal-600 transition">View AI Itineraries</button>
+        <button type="button" id="cta-start-quiz" class="px-4 py-2.5 rounded-xl bg-white text-teal-900 font-bold text-sm hover:bg-teal-50 transition">Play Would You Rather →</button>
+        <button type="button" id="cta-open-summary" class="px-4 py-2.5 rounded-xl bg-amber-400 text-slate-950 font-bold text-sm hover:bg-amber-300 transition">Top Picks &amp; Compare</button>
+        <button type="button" id="cta-open-itin" class="px-4 py-2.5 rounded-xl bg-teal-700 text-white font-semibold text-sm border border-teal-500 hover:bg-teal-600 transition">AI Itineraries</button>
       </div>
     </div>
   </section>
 
-  <!-- TAB 2: 3 STAYS PER CITY -->
+  <!-- TAB 2: PROPERTIES & STAYS -->
   <section id="tab-gallery" class="tab-panel hidden fade-in space-y-6">
     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
       <div>
-        <h2 class="text-xl font-bold text-slate-900">3 Curated Stay Options Per City</h2>
-        <p class="text-sm text-slate-600">Compare real Airbnbs, Boutique Hotels, and All-Inclusive / Resort stays found for your budget tier.</p>
+        <h2 class="text-xl font-bold text-slate-900">AI-Selected Stays (3 Per City: Airbnb, Boutique Hotel &amp; Resort)</h2>
+        <p class="text-sm text-slate-600">Every card includes direct verification links to check live property availability and airline ticket prices for your exact dates.</p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
         <select id="gallery-dest-filter" class="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs font-semibold text-slate-800"></select>
@@ -272,7 +271,7 @@
         <div class="flex items-center justify-between gap-4 mb-4">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Interactive Trip Matchmaker</span>
-            <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Would You Rather: City + Stay Finder</h2>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-0.5">Would You Rather: Destination + Room Finder</h2>
           </div>
           <button type="button" id="quiz-restart-btn" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Restart Quiz</button>
         </div>
@@ -290,10 +289,10 @@
     <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
         <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Live Rankings for Your Budget &amp; Dates</span>
+          <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Live Rankings for Your Airport, Dates &amp; Caps</span>
           <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Best-of-the-Best Top Picks</h2>
         </div>
-        <button type="button" id="summary-jump-quiz" class="px-3.5 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition">Take Matchmaker →</button>
+        <button type="button" id="summary-jump-quiz" class="px-3.5 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition">Take / Retake Matchmaker →</button>
       </div>
       <div id="top-picks-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
     </div>
@@ -302,18 +301,20 @@
       <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
         <div>
           <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Head-to-Head Comparator</span>
-          <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Compare Cities Side-by-Side</h2>
-          <p class="text-xs text-slate-600 mt-0.5">Toggle up to 4 destinations below to compare live flights, best-fit stays, transit scores, and total costs.</p>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Compare Destinations Side-by-Side</h2>
+          <p class="text-xs text-slate-600 mt-0.5">Toggle up to 4 destinations below to compare live flights, top stays, direct booking links, and all-in budgets.</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <button type="button" id="btn-load-quiz-matches" class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold hover:bg-teal-100 transition">Load Quiz Top 3</button>
-          <button type="button" id="btn-load-best-value" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-200 text-xs font-bold hover:bg-slate-200 transition">Compare Lowest Total</button>
+          <button type="button" id="btn-load-quiz-matches" class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-bold hover:bg-teal-100 transition">Load My Quiz Top 3</button>
+          <button type="button" id="btn-load-best-value" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 border border-slate-200 text-xs font-bold hover:bg-slate-200 transition">Compare Top 4 Lowest Total</button>
         </div>
       </div>
+
       <div class="bg-slate-50 rounded-xl p-3 border border-slate-200">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Select 2 to 4 Destinations (<span id="compare-count">3</span>/4 selected):</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-2">Select 1 to 4 Destinations (<span id="compare-count">3</span>/4 selected):</p>
         <div id="compare-picker-pills" class="flex flex-wrap gap-1.5"></div>
       </div>
+
       <div id="compare-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
     </div>
   </section>
@@ -327,7 +328,7 @@
           <select id="itin-dest-select" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-base sm:text-sm font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"></select>
         </div>
         <div class="lg:col-span-4">
-          <label for="itin-stay-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">2. Choose Stay (3 Options)</label>
+          <label for="itin-stay-select" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">2. Choose Property (3 Options)</label>
           <select id="itin-stay-select" class="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-base sm:text-sm font-semibold text-slate-900 focus:border-teal-600 focus:outline-none"></select>
         </div>
         <div class="lg:col-span-4">
@@ -343,14 +344,15 @@
     <div id="itinerary-output" class="space-y-6"></div>
   </section>
 
-  <!-- TAB 6: BUILD YOUR OWN ITINERARY -->
+  <!-- TAB 6: BUILD YOUR OWN (3/DAY) -->
   <section id="tab-builder" class="tab-panel hidden fade-in space-y-6">
     <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm space-y-4">
       <div>
         <span class="text-xs font-bold uppercase tracking-wider text-teal-700">Interactive Route &amp; Cost Simulator</span>
         <h2 class="text-xl font-extrabold text-slate-900 mt-0.5">Build Your Own Day-by-Day Itinerary (Pick Up to 3 / Day)</h2>
-        <p class="text-xs text-slate-600 mt-0.5">Group activities in the same zone to drop point-to-point transit to $0 walk, and watch your live route map &amp; budget update.</p>
+        <p class="text-xs text-slate-600 mt-0.5">Choose from 6–8 AI-curated attractions per city, group activities in the same neighborhood for $0 walks, and watch your live route map recalculate.</p>
       </div>
+
       <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
         <div class="md:col-span-5">
           <label for="byo-dest-select" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">1. Destination</label>
@@ -365,6 +367,7 @@
           <button type="button" id="byo-clear-btn" class="px-2.5 py-2.5 rounded-xl bg-slate-100 text-slate-700 border border-slate-200 text-xs font-bold hover:bg-slate-200 transition">Clear</button>
         </div>
       </div>
+
       <div class="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-slate-100">
         <div class="flex flex-wrap gap-1.5" id="byo-day-pills"></div>
         <div class="flex items-center gap-2 text-xs">
@@ -377,6 +380,7 @@
           </select>
         </div>
       </div>
+
       <div id="byo-budget-strip" class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-2"></div>
     </div>
 
@@ -395,7 +399,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h3 class="text-sm font-extrabold text-slate-900">Live Route Map — Stay &amp; Chosen Stops</h3>
-              <p class="text-[11px] text-slate-500">Updates automatically as you add, remove, or reorder stops.</p>
+              <p class="text-[11px] text-slate-500">Updates automatically as you add, remove, or reorder activities with ↑ / ↓.</p>
             </div>
             <div class="flex items-center gap-2.5 text-[11px] font-bold">
               <span class="inline-flex items-center gap-1 text-teal-800"><span class="w-3 h-3 rounded-full bg-teal-700 inline-block"></span>Stay</span>
@@ -409,7 +413,7 @@
           <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
             <div>
               <h3 class="text-base font-extrabold text-slate-900" id="byo-timeline-title">Day 2 Live Schedule &amp; Route</h3>
-              <p class="text-xs text-slate-500">Reorder stops with ↑ / ↓ to minimize cross-zone travel.</p>
+              <p class="text-xs text-slate-500">Reorder stops with ↑ / ↓ to minimize cross-zone travel time and fares.</p>
             </div>
             <div class="flex flex-wrap gap-2 text-xs font-extrabold" id="byo-day-totals"></div>
           </div>
@@ -417,27 +421,27 @@
         </div>
 
         <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm space-y-3">
-          <h3 class="text-sm font-extrabold text-slate-900">Full-Trip Custom Plan Overview</h3>
+          <h3 class="text-sm font-extrabold text-slate-900">Full-Week Custom Plan Overview</h3>
           <div id="byo-week-overview" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- TAB 7: MATRIX -->
+  <!-- TAB 7: TRANSIT & PRICE MATRIX -->
   <section id="tab-matrix" class="tab-panel hidden fade-in space-y-6">
     <div class="bg-white rounded-2xl p-5 sm:p-6 border border-slate-200 shadow-sm">
       <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Complete Destination, Flight &amp; Transit Matrix</h2>
-          <p class="text-xs text-slate-500" id="matrix-sub">Showing live AI estimates for your selected airport, dates, and traveler count.</p>
+          <h2 class="text-lg font-bold text-slate-900">Complete Destination, Flight &amp; Stay Verification Matrix</h2>
+          <p class="text-xs text-slate-500" id="matrix-sub">Click any flight fare or stay name to verify live booking prices.</p>
         </div>
         <select id="matrix-sort" class="rounded-lg border border-slate-300 bg-slate-50 px-3 py-1.5 text-xs font-semibold text-slate-800">
-          <option value="allin">Sort: Lowest Total Trip Cost (Flights + Ground)</option>
+          <option value="allin">Sort: Lowest All-In Trip Cost (Flights + Ground)</option>
           <option value="ground">Sort: Lowest Ground Cost</option>
           <option value="flight">Sort: Lowest Flight Cost</option>
-          <option value="stay">Sort: Lowest Best Stay Cost</option>
-          <option value="reliability">Sort: Highest Transit Reliability</option>
+          <option value="stay">Sort: Lowest Featured Stay Cost</option>
+          <option value="reliability">Sort: Highest Transit Score</option>
         </select>
       </div>
       <div id="matrix-mobile-cards" class="md:hidden space-y-3"></div>
@@ -445,14 +449,14 @@
         <table class="w-full text-left border-collapse text-xs sm:text-sm">
           <thead>
             <tr class="border-b-2 border-slate-900 text-slate-500 font-semibold">
-              <th class="py-2.5 pr-3">Destination &amp; Best-Fit Stay</th>
-              <th class="py-2.5 pr-3 text-right" id="matrix-flight-col">Est. Flights</th>
-              <th class="py-2.5 pr-3 text-right">Stay</th>
-              <th class="py-2.5 pr-3 text-right">Food + Transit + Tix</th>
-              <th class="py-2.5 pr-3 text-right">Ground Total</th>
-              <th class="py-2.5 pr-3 text-right">All-In Total</th>
+              <th class="py-2.5 pr-3">Destination &amp; Featured Stay</th>
+              <th class="py-2.5 pr-3 text-right" id="matrix-flight-col">Est. Flights ↗</th>
+              <th class="py-2.5 pr-3 text-right">Stay ↗</th>
+              <th class="py-2.5 pr-3 text-right">Food + Transit</th>
+              <th class="py-2.5 pr-3 text-right">Tickets</th>
+              <th class="py-2.5 pr-3 text-right">Total Trip</th>
               <th class="py-2.5 pr-3">Transit</th>
-              <th class="py-2.5">Airport-to-Stay Notes</th>
+              <th class="py-2.5">Airport-to-Stay &amp; Local Notes</th>
             </tr>
           </thead>
           <tbody id="matrix-tbody" class="divide-y divide-slate-200"></tbody>
@@ -465,17 +469,18 @@
 
 <footer class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pt-6 pb-8 text-xs text-slate-500 border-t border-slate-200 mt-8">
   <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
-    <p>&copy; <span id="footer-year">2026</span> BreakRadar AI Travel Planner. Estimates are researched live; click any stay or flight link to verify checkout pricing.</p>
-    <p id="data-source-note" class="font-semibold text-teal-800">Data Source: Initializing…</p>
+    <p>&copy; <span id="footer-year">2026</span> BreakRadar Live AI Travel Planner. Click any flight or property link to verify live checkout rates.</p>
+    <p id="data-source-note" class="font-semibold text-teal-800">Data Source: Live AI Engine</p>
   </div>
 </footer>
 
+<!-- Mobile Bottom Navigation -->
 <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-slate-950/95 backdrop-blur border-t border-slate-800 px-1 py-1.5 grid grid-cols-5 gap-0.5 text-center" aria-label="Mobile quick navigation">
   <button type="button" data-mtab="overview" class="mobile-nav-btn active flex flex-col items-center justify-center py-1 rounded-lg">
     <i data-lucide="bar-chart-3" class="w-4 h-4"></i><span class="text-[10px] font-bold mt-0.5">Overview</span>
   </button>
   <button type="button" data-mtab="gallery" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-lg">
-    <i data-lucide="building-2" class="w-4 h-4"></i><span class="text-[10px] font-bold mt-0.5">Stays</span>
+    <i data-lucide="image" class="w-4 h-4"></i><span class="text-[10px] font-bold mt-0.5">Stays</span>
   </button>
   <button type="button" data-mtab="quiz" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-lg">
     <i data-lucide="sparkles" class="w-4 h-4"></i><span class="text-[10px] font-bold mt-0.5">Quiz</span>
@@ -483,153 +488,110 @@
   <button type="button" data-mtab="summary" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-lg">
     <i data-lucide="trophy" class="w-4 h-4"></i><span class="text-[10px] font-bold mt-0.5">Compare</span>
   </button>
-  <button type="button" data-mtab="itinerary" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-lg">
-    <i data-lucide="calendar-days" class="w-4 h-4"></i><span class="text-[10px] font-bold mt-0.5">Itinerary</span>
+  <button type="button" data-mtab="builder" class="mobile-nav-btn flex flex-col items-center justify-center py-1 rounded-lg">
+    <i data-lucide="sliders-horizontal" class="w-4 h-4"></i><span class="text-[10px] font-bold mt-0.5">BYO Map</span>
   </button>
 </nav>
 
 <script>
-// ==================== 1. STARTER CATALOG (INSTANT FIRST PAINT UNTIL LIVE AI RETURNS) ====================
+// =========================================================================
+// 1. STARTER DATA (Shown immediately while live 4-region AI search streams in)
+// =========================================================================
 const STARTER_DESTINATIONS = [
   {
-    id: "pv-starter", name: "Puerto Vallarta, Mexico", short: "Puerto Vallarta", region: "Americas", nights: 7,
-    temp: "80°F sunny", nonstopFrom: ["ORD", "DFW", "LAX", "DEN", "SEA", "ATL"], noPassport: false,
-    flightTotal: 770, flightNote: "Est. nonstop round-trip for 2 adults",
+    id: "pv-starter", name: "Puerto Vallarta, Mexico", short: "Puerto Vallarta", destAirport: "PVR", airline: "American / United", region: "Americas", nights: 7,
+    temp: "80°F sunny", nonstopFrom: ["DFW", "ORD", "LAX", "DEN", "SEA", "ATL"], noPassport: false,
+    flightTotal: 770, flightNote: "Nonstop round-trip est. for 2 adults",
     img: "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
     foodCost: 420, transportCost: 80,
     transportMode: "Walk over PVR bridge for Uber ($10) + walkable Zona Romántica",
-    foodNote: "Street tacos, happy-hour beach clubs & Zona Romántica dining.",
+    foodNote: "Street tacos, beach clubs & sunset dining in Zona Romántica.",
     summary: "Warm Pacific beaches framed by jungle-covered Sierra Madre mountains, walkable cobblestone streets, and legendary sunset dining.",
     coords: [20.6120, -105.2350],
     tags: { warmWater: true, mountain: true, europe: false, cheap: true, privacy: true, easyTransit: true, foodie: true, nightlife: true, city: false, noPassport: false, winter: false },
-    transitIntel: { score: 9.0, label: "9.0/10 · Walkable + Bridge Uber", risk: "low", airportToStay: "PVR → Zona Romántica: Uber over pedestrian bridge ($10–$14, 20 min).", frequency: "Uber 24/7; buses every 10 min.", localMoving: "Zona Romántica & Malecón are walkable.", missWarning: "Cross the pedestrian bridge outside PVR for Uber." },
+    transitIntel: { score: 9.0, label: "9.0/10 · Walkable + Bridge Uber", risk: "low", airportToStay: "PVR → Zona Romántica: Uber over pedestrian bridge ($10–$14).", frequency: "Uber 24/7; local buses every 5–10 min.", localMoving: "Walkable Zona Romántica + $4 Ubers.", missWarning: "Skip airport timeshare corridor and cross pedestrian bridge." },
     doorToDoor: {
-      arrivalSteps: ["Exit PVR arrivals → cross pedestrian bridge over Hwy 200 (3 min) → call Uber ($12, 20 min) to Zona Romántica."],
-      groceries: "OXXO & local frutarias within 5 min walk; La Comer is a $4 Uber.",
-      diningAccess: "100+ taco stands & oceanfront restaurants within a 2–8 min walk.",
-      quickHops: [
-        { to: "PVR Airport ↔ Zona Romántica", mode: "Uber (over bridge)", time: "20 min", cost2: "$12 OW" },
-        { to: "Los Muertos → Yelapa", mode: "Water taxi", time: "45 min", cost2: "$40 RT" }
-      ],
-      dayLegs: { arrive: { route: "PVR bridge → Uber to Zona Romántica", cost: 12 }, depart: { route: "Uber to PVR departures", cost: 12 }, walk: { route: "Walkable Zona Romántica & Malecón", cost: 0 }, metro: { route: "Short Uber ($4–$6)", cost: 10 }, daytrip: { route: "Water taxi or Sayulita bus", cost: 34 } }
+      arrivalSteps: ["Cross PVR pedestrian bridge over Hwy 200 (3 min) → call Uber ($12, 20 min) to Zona Romántica."],
+      groceries: "OXXO & local markets within 4-min walk; La Comer is a $4 Uber.",
+      diningAccess: "100+ taco stands & oceanfront spots within a 2–8 min walk.",
+      quickHops: [{ to: "PVR Airport ↔ Zona Romántica", mode: "Uber (bridge)", time: "20 min", cost2: "$12 OW" }, { to: "Yelapa Cove", mode: "Water taxi", time: "45 min", cost2: "$40 RT" }],
+      dayLegs: { arrive: { route: "Bridge Uber to Zona Romántica", cost: 12 }, depart: { route: "Uber to PVR departures", cost: 12 }, walk: { route: "Walkable Zona Romántica & Malecón", cost: 0 }, metro: { route: "Short Uber ($4–$6)", cost: 10 }, daytrip: { route: "Water taxi or Sayulita bus", cost: 34 } }
     },
     attractions: [
-      { kw: "yelapa|snork|los arcos|boat", label: "Los Arcos & Yelapa Snorkel Boat (~$40/pp)", cost: 80 },
-      { kw: "botanical", label: "Vallarta Botanical Gardens (~$17/pp)", cost: 34 }
+      { kw: "yelapa|snork|los arcos|boat", label: "Los Arcos & Yelapa Catamaran Snorkel (~$45/pp)", cost: 90 },
+      { kw: "botanical", label: "Vallarta Botanical Gardens (~$17/pp)", cost: 34 },
+      { kw: "taco|food", label: "Zona Romántica Guided Taco Crawl (~$45/pp)", cost: 90 },
+      { kw: "sayulita|surf", label: "Sayulita Surf Lesson & Beach Day (~$40/pp)", cost: 80 },
+      { kw: "zip|canopy", label: "Sierra Madre Canopy Zip-Line (~$65/pp)", cost: 130 },
+      { kw: "sunset|sail", label: "Banderas Bay Sunset Sail (~$60/pp)", cost: 120 }
     ],
     stays: [
-      { type: "hotel", name: "Hotel Tropicana (Beachfront Zona Romántica)", rating: "4.3★ (4,360)", cost: 640, allInclusive: false, priceType: "Est. 7-night total w/ tax", highlight: "Direct Playa Los Muertos beachfront, beach cabanas & pool", url: "https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" },
-      { type: "airbnb", name: "Romantic Zone Rooftop Pool Loft", rating: "4.95★ (185)", cost: 890, allInclusive: false, priceType: "Est. 7-night total (all fees incl.)", highlight: "Rooftop jacuzzi 2 blocks from Los Muertos Beach", url: "https://www.airbnb.com/s/Puerto-Vallarta--Mexico/homes", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" },
-      { type: "resort", name: "Plaza Pelicanos Club — All-Inclusive", rating: "4.2★ (6,050)", cost: 1380, allInclusive: true, priceType: "Est. 7-night All-Inclusive total", highlight: "All meals, drinks, pools & beach club included", url: "https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta", img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80" }
+      { type: "airbnb", name: "Romantic Zone Rooftop Pool Loft (Zona Romántica)", neighborhood: "Zona Romantica", rating: "4.95★ (185)", cost: 880, allInclusive: false, platformLabel: "Airbnb", priceType: "Est. 7-night total (fees incl.)", highlight: "Rooftop infinity pool 2 blocks from Playa Los Muertos", url: "https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes", img: "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80" },
+      { type: "hotel", name: "Hotel Tropicana Beachfront (Playa Los Muertos)", neighborhood: "Playa Los Muertos", rating: "4.4★ (4,360)", cost: 640, allInclusive: false, platformLabel: "Google Hotels", priceType: "Est. 7-night total w/ tax", highlight: "Direct beachfront access, cabanas & pool", url: "https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" },
+      { type: "resort", name: "Plaza Pelicanos Club — All-Inclusive", neighborhood: "Hotel Zone", rating: "4.2★ (6,050)", cost: 1420, allInclusive: true, platformLabel: "Expedia Resorts", priceType: "Est. 7-night All-Inclusive total", highlight: "All meals, drinks, pools & beach club included", url: "https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta", img: "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80" }
     ],
     itineraries: {
-      relaxing: [
-        ["Arrive PVR → Zona Romántica", "Cross bridge for Uber; grab street tacos.", "Sunset stroll on Playa Los Muertos Pier."],
-        ["Beach Club & Pool Day", "Lazy morning under palm umbrellas on Los Muertos.", "Malecón boardwalk sunset walk."],
-        ["Vallarta Botanical Gardens", "Scenic ride south to jungle orchid trails & river swim.", "Quiet sunset cocktails."],
-        ["Water Taxi to Las Ánimas", "Easy boat from Los Muertos Pier to calm Las Ánimas beach.", "Slow Olas Altas evening."],
-        ["Sayulita Chill Day", "Bus to laid-back surf town Sayulita for fish tacos.", "Mezcal nightcap in Zona Romántica."],
-        ["Conchas Chinas Tidepools", "Short Uber to tranquil turquoise coves.", "Farewell beachfront sunset dinner."],
-        ["Departure", "Chilaquiles breakfast; Uber to PVR.", "Fly home."]
-      ],
-      mixed: [
-        ["Arrive PVR → Check-In", "Quick Uber straight to Zona Romántica.", "Waterfront seafood dinner."],
-        ["Malecón & Old Town", "Church of Guadalupe, Isla Cuale market & taco crawl.", "Mirador de la Cruz sunset."],
-        ["Los Arcos + Yelapa Boat Day", "Catamaran snorkeling at Los Arcos & Yelapa waterfall.", "Relaxed evening tacos."],
-        ["Zona Romántica Beach & Pool", "Beach club swim & rooftop jacuzzi afternoon.", "Zona Romántica bar hop."],
-        ["Sayulita Surf Day", "Morning bus to Sayulita for surfing & beach bars.", "Return for sunset pier walk."],
-        ["Colomitos Cove Hike", "Coastal jungle hike from Boca de Tomatlán to Colomitos.", "Water taxi back + farewell dinner."],
-        ["Departure", "Morning beach walk; Uber to PVR.", "Fly home."]
-      ],
-      attractions: [
-        ["Arrive PVR → Malecón", "Boardwalk sculptures & pier sunset.", "Taco crawl."],
-        ["Los Arcos Snorkel Boat", "Morning Banderas Bay boat + Los Arcos snorkel.", "Mirador de la Cruz climb."],
-        ["Yelapa & Majahuitas", "Full-day boat to Majahuitas cove + Yelapa Waterfall.", "Zona Romántica nightlife."],
-        ["Botanical Gardens & River", "Jungle trails, orchids & riverside lunch.", "Mariscos & micheladas."],
-        ["Sayulita + San Pancho", "Explore both Riviera Nayarit surf towns.", "Late-night churros."],
-        ["5-Beach Coastal Trek", "Hike from Boca de Tomatlán across hidden coves.", "Water taxi back + farewell feast."],
-        ["Departure", "Final swim; Uber to PVR.", "Fly home."]
-      ]
+      relaxing: [["Arrive PVR → Zona Romántica", "Cross bridge for Uber; grab street tacos.", "Sunset stroll on Playa Los Muertos Pier."], ["Beach Club & Pool Day", "Lazy morning under palm umbrellas.", "Malecón boardwalk sunset walk."], ["Vallarta Botanical Gardens", "Scenic ride south to jungle orchid trails.", "Quiet sunset cocktails."], ["Las Ánimas Boat Escape", "Easy water taxi to calm Las Ánimas beach.", "Slow Olas Altas evening."], ["Sayulita Chill Day", "Local bus to laid-back surf town Sayulita.", "Mezcal nightcap."], ["Conchas Chinas Coves", "Short Uber to tranquil turquoise tidepools.", "Farewell beachfront dinner."], ["Departure", "Chilaquiles breakfast; Uber to PVR.", "Fly home."]],
+      mixed: [["Arrive PVR → Check-In", "Quick Uber straight to Zona Romántica.", "Waterfront seafood dinner."], ["Malecón & Taco Crawl", "Church of Guadalupe, Isla Cuale & guided taco crawl.", "Mirador de la Cruz sunset."], ["Los Arcos + Yelapa Boat Day", "Catamaran snorkeling at Los Arcos & Yelapa waterfall.", "Relaxed evening tacos."], ["Beach & Rooftop Pool", "Beach club swim & rooftop jacuzzi afternoon.", "Zona Romántica bar hop."], ["Sayulita Surf Day", "Morning bus to Sayulita for surfing & beach bars.", "Return for sunset pier walk."], ["Colomitos Cove Hike", "Coastal jungle hike from Boca de Tomatlán.", "Water taxi back + farewell dinner."], ["Departure", "Morning beach walk; Uber to PVR.", "Fly home."]],
+      attractions: [["Arrive PVR → Malecón", "Boardwalk sculptures & pier fireworks.", "Taco crawl."], ["Los Arcos Snorkel + Sail", "Morning boat + sunset sail on Banderas Bay.", "Mirador climb."], ["Yelapa & Majahuitas", "Full-day boat to Majahuitas cove + waterfall hike.", "Nightlife."], ["Sierra Madre Zip-Line", "Mountain canopy zip-line & suspension bridge.", "Mariscos feast."], ["Sayulita + San Pancho", "Explore both Riviera Nayarit surf towns.", "Late-night churros."], ["5-Beach Coastal Trek", "Hike across 5 hidden coves.", "Water taxi back + farewell feast."], ["Departure", "Final swim; Uber to PVR.", "Fly home."]]
     }
   },
   {
-    id: "lisbon-starter", name: "Lisbon & Sintra, Portugal", short: "Lisbon", region: "Europe", nights: 7,
-    temp: "65°F sunny", nonstopFrom: ["JFK", "MIA"], noPassport: false,
-    flightTotal: 1080, flightNote: "Est. round-trip for 2 adults",
+    id: "lisbon-starter", name: "Lisbon & Sintra, Portugal", short: "Lisbon", destAirport: "LIS", airline: "TAP Air Portugal / Iberia", region: "Europe", nights: 7,
+    temp: "66°F sunny", nonstopFrom: ["JFK", "MIA", "BOS"], noPassport: false,
+    flightTotal: 1080, flightNote: "Round-trip economy est. for 2 adults",
     img: "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80",
-    foodCost: 440, transportCost: 95,
+    foodCost: 460, transportCost: 95,
     transportMode: "Airport Metro (€2) + Bolt + €2.25 Sintra/Cascais trains",
-    foodNote: "Western Europe's best dining value (~€45 for dinner for two).",
+    foodNote: "Western Europe's #1 dining value (~€45 for dinner for two).",
     summary: "Sun-drenched terracotta hills, vintage trams, ocean breezes, and fairytale Sintra palaces just a short train ride away.",
     coords: [38.7251, -9.1498],
     tags: { warmWater: false, mountain: true, europe: true, cheap: true, privacy: true, easyTransit: true, foodie: true, nightlife: true, city: true, noPassport: false, winter: false },
-    transitIntel: { score: 9.5, label: "9.5/10 · Direct Metro + Cheap Bolt", risk: "low", airportToStay: "LIS → Baixa/Alfama: Red Line Metro (€2.35, 25 min) or Bolt (€12).", frequency: "Metro every 6–9 min; Bolt 24/7.", localMoving: "Walkable core + Navegante 24h transit pass.", missWarning: "Book Pena Palace timed entry in advance." },
+    transitIntel: { score: 9.5, label: "9.5/10 · Metro + Cheap Bolt + Trains", risk: "low", airportToStay: "LIS → Baixa/Chiado: Red Line Metro (€2.35) or Bolt (€12).", frequency: "Metro every 6–9 min; Bolt 24/7.", localMoving: "Navegante 24h transit pass + €2.25 trains.", missWarning: "Bolt is often 20–30% cheaper than Uber in Lisbon." },
     doorToDoor: {
-      arrivalSteps: ["Exit LIS Arrivals → Red Line Metro (€2.35, 25 min) or Bolt (€12) straight to Baixa/Chiado."],
-      groceries: "Pingo Doce & Continente Bom Dia within 4 min walk.",
-      diningAccess: "Tascas, pastelarias & Time Out Market within 5–10 min walk.",
-      quickHops: [
-        { to: "LIS Airport ↔ Baixa", mode: "Bolt / Metro", time: "25 min", cost2: "$12 OW" },
-        { to: "Sintra Palaces", mode: "CP Train", time: "40 min", cost2: "$10 RT" }
-      ],
-      dayLegs: { arrive: { route: "Bolt or Red Line Metro from LIS", cost: 13 }, depart: { route: "Bolt or Metro to LIS", cost: 13 }, walk: { route: "Walkable Baixa, Alfama & Chiado", cost: 6 }, metro: { route: "Tram 15E / Metro pass", cost: 12 }, daytrip: { route: "CP Train to Sintra or Cascais", cost: 24 } }
+      arrivalSteps: ["Exit LIS Arrivals → Red Line Metro (€2.35, 25 min) or Bolt (€12) to Baixa/Chiado."],
+      groceries: "Pingo Doce & Continente Bom Dia within 4-min walk.",
+      diningAccess: "Pastelarias, tascas & Time Out Market 2–10 min on foot.",
+      quickHops: [{ to: "LIS Airport ↔ Baixa", mode: "Metro / Bolt", time: "25 min", cost2: "$12 OW" }, { to: "Sintra Palaces", mode: "CP Train", time: "40 min", cost2: "$10 RT" }],
+      dayLegs: { arrive: { route: "Bolt or Red Line Metro from LIS", cost: 13 }, depart: { route: "Bolt or Metro back to LIS", cost: 13 }, walk: { route: "Walkable Baixa, Alfama & Chiado", cost: 6 }, metro: { route: "Navegante pass / Tram 15E", cost: 12 }, daytrip: { route: "CP Train to Sintra or Cascais", cost: 24 } }
     },
     attractions: [
-      { kw: "sintra|pena|regaleira", label: "Pena Palace + Regaleira (~$44/pp)", cost: 88 },
-      { kw: "jerónimos|belém", label: "Jerónimos Monastery & Belém (~$14/pp)", cost: 28 },
-      { kw: "castle|são jorge", label: "Castelo de São Jorge (~$16/pp)", cost: 32 }
+      { kw: "sintra|pena|regaleira", label: "Pena Palace & Quinta da Regaleira (~$45/pp)", cost: 90 },
+      { kw: "jerónimos|belém", label: "Jerónimos Monastery & Belém Tower (~$15/pp)", cost: 30 },
+      { kw: "castelo|castle", label: "Castelo de São Jorge (~$16/pp)", cost: 32 },
+      { kw: "fado|dinner", label: "Alfama Live Fado & Wine Night (~$45/pp)", cost: 90 },
+      { kw: "tile|museum", label: "National Tile Museum (~$10/pp)", cost: 20 },
+      { kw: "tagus|sail|boat", label: "Tagus River Sunset Sail (~$40/pp)", cost: 80 }
     ],
     stays: [
-      { type: "hotel", name: "Hotel Portugal Boutique (Rossio)", rating: "4.7★ (1,277)", cost: 890, allInclusive: false, priceType: "Est. 7-night total w/ tax", highlight: "Historic tile boutique steps from Rossio Square & Sintra train", url: "https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon", img: "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" },
-      { type: "airbnb", name: "Chiado Terrace Design Apartment", rating: "4.92★ (310)", cost: 920, allInclusive: false, priceType: "Est. 7-night total (all fees incl.)", highlight: "Private balcony & full kitchen in walkable Chiado", url: "https://www.airbnb.com/s/Lisbon--Portugal/homes", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" },
-      { type: "resort", name: "Lisboa Pessoa Hotel & Spa (Chiado)", rating: "4.8★ (1,576)", cost: 1350, allInclusive: false, priceType: "Est. 7-night total w/ spa & breakfast", highlight: "Rooftop terrace views, indoor spa pool & prime location", url: "https://www.expedia.com/Hotel-Search?destination=Lisboa+Pessoa+Hotel+Lisbon", img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80" }
+      { type: "airbnb", name: "Design Flat w/ Private Garden (Av. Liberdade)", neighborhood: "Santo Antonio", rating: "4.92★ (405)", cost: 890, allInclusive: false, platformLabel: "Airbnb", priceType: "Est. 7-night total (fees incl.)", highlight: "Private garden & balcony, 5-min walk to Metro", url: "https://www.airbnb.com/s/Lisbon--Portugal/homes", img: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80" },
+      { type: "hotel", name: "Hotel Portugal Boutique (Rossio)", neighborhood: "Baixa", rating: "4.7★ (1,277)", cost: 940, allInclusive: false, platformLabel: "Google Hotels", priceType: "Est. 7-night total w/ tax", highlight: "Historic tile boutique steps from Rossio & Sintra train", url: "https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon", img: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80" },
+      { type: "resort", name: "Lisboa Pessoa Hotel & Spa (Chiado)", neighborhood: "Chiado", rating: "4.7★ (1,576)", cost: 1350, allInclusive: false, platformLabel: "Expedia Resorts", priceType: "Est. 7-night total w/ tax", highlight: "Rooftop terrace views, indoor spa pool & Chiado walkability", url: "https://www.expedia.com/Hotel-Search?destination=Lisboa+Pessoa+Hotel+Lisbon", img: "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80" }
     ],
     itineraries: {
-      relaxing: [
-        ["Land → Chiado", "Metro in; warm pastéis de nata & espresso.", "Grilled fish & Vinho Verde in Bairro Alto."],
-        ["Alfama Miradouros", "Slow morning at terraced viewpoints.", "Intimate Fado dinner."],
-        ["Sintra Gardens", "Train to Sintra; Quinta da Regaleira gardens.", "Sunset return to Lisbon."],
-        ["Cascais Coast", "Coastal train to breezy Cascais cliffs.", "Seaside lunch."],
-        ["LX Factory & River", "Bookshops, cafes & riverfront sunset.", "Neighborhood wine bar."],
-        ["Belém Pastries", "Tram to Belém Tower & warm tarts.", "Farewell petiscos feast."],
-        ["Departure", "Espresso & Metro to LIS.", "Fly home."]
-      ],
-      mixed: [
-        ["Land → Baixa & Chiado", "Walk Praça do Comércio & viewpoints.", "Time Out Market dinner."],
-        ["Alfama + São Jorge Castle", "Castle views, Tram 28 & Moorish lanes.", "Fado & wine night."],
-        ["Sintra Castles Day", "Train to Pena Palace & Regaleira.", "Return for tapas."],
-        ["Belém + LX Factory", "Jerónimos Monastery & LX Factory.", "Bairro Alto rooftops."],
-        ["Cascais & Cabo da Roca", "Coastal train + westernmost cliffs.", "Sunset dinner."],
-        ["Príncipe Real & Tile Museum", "Tile Museum & garden kiosks.", "Farewell seafood cataplana."],
-        ["Departure", "Metro to LIS.", "Fly home."]
-      ],
-      attractions: [
-        ["Land → Historic Core", "Santa Justa Lift, Carmo ruins & Alfama.", "Bairro Alto night."],
-        ["Sintra 3-Palace Loop", "Early train to Pena, Moorish Castle & Regaleira.", "Late petiscos."],
-        ["Belém + Ferry", "Jerónimos, Belém Tower & Tagus ferry.", "LX Factory dinner."],
-        ["Óbidos Day Trip", "Medieval walled town excursion.", "Return to Lisbon."],
-        ["Cascais + Cabo da Roca", "Coastline train & Atlantic cliffs.", "Fado dinner."],
-        ["São Jorge Castle & Museums", "Morning castle + National Tile Museum.", "Farewell feast."],
-        ["Departure", "Metro to LIS.", "Fly home."]
-      ]
+      relaxing: [["Arrive LIS → Baixa", "Metro in; pastéis de nata & espresso.", "Grilled sardines in Bairro Alto."], ["Alfama Miradouros", "Slow morning wandering Alfama viewpoints.", "Intimate Fado dinner."], ["Sintra Gardens", "Train to Quinta da Regaleira gardens.", "Sunset return."], ["Cascais Coast", "Coastal train to breezy Cascais cliffs.", "Seafood by the Atlantic."], ["LX Factory", "Lazy brunch at LX Factory bookshops.", "Tagus sunset sail."], ["Belém & Parks", "Tram to Belém Tower & warm tarts.", "Farewell petiscos."], ["Departure", "Final espresso; Metro to LIS.", "Fly home."]],
+      mixed: [["Arrive LIS → Chiado", "Metro in; Praça do Comércio sunset.", "Time Out Market dinner."], ["Alfama & São Jorge Castle", "Castle views, vintage Tram 28 & lanes.", "Live Fado & wine night."], ["Sintra Castles Day", "Train to Pena Palace & Regaleira.", "Return for tapas."], ["Belém + LX Factory", "Jerónimos Monastery & LX Factory.", "Bairro Alto rooftops."], ["Cascais + Cabo da Roca", "Coastal train + westernmost cliff views.", "Sunset dinner."], ["Tile Museum & River Sail", "National Tile Museum + Tagus River sunset sail.", "Farewell cataplana."], ["Departure", "Metro to LIS.", "Fly home."]],
+      attractions: [["Arrive LIS → Core", "Santa Justa Lift & Carmo ruins.", "Bairro Alto."], ["Sintra 3-Palace Marathon", "Pena Palace, Moorish Castle & Regaleira.", "Late petiscos."], ["Belém + River Cruise", "Jerónimos, Belém Tower & Tagus sail.", "LX Factory night."], ["Óbidos & Nazaré", "Medieval walled Óbidos & cliffs.", "Return to Lisbon."], ["Cascais + Guincho", "Coastal bike ride + Cabo da Roca.", "Fado dinner."], ["Castle + Tile Museum", "São Jorge Castle + Tile Museum.", "Farewell feast."], ["Departure", "Metro to LIS.", "Fly home."]]
     }
   }
 ];
 
 const WYR_QUESTIONS = [
-  { q: "Wake up to your dream view—which one wins?", a: { title: "Turquoise Ocean & Warm Sand", desc: "Beach clubs, warm water, coastal coves & boat days.", icon: "waves", weights: { warmWater: 5, winter: -3 } }, b: { title: "Mountains, Historic Skylines or Culture", desc: "Dramatic vistas, cobblestone hills, cafes & architecture.", icon: "mountain", weights: { mountain: 4, city: 3 } } },
-  { q: "Ideal afternoon temperature?", a: { title: "75°F–88°F Warm Tropics & Shorts", desc: "Sunscreen, poolside heat & warm breezy evenings.", icon: "sun", weights: { europe: -3, winter: -4, warmWater: 2 } }, b: { title: "50°F–68°F Crisp Spring Walking Weather", desc: "Exploring historic streets without breaking a sweat.", icon: "cloud-sun", weights: { europe: 4, city: 2 } } },
-  { q: "City energy vs. nature escape?", a: { title: "Buzzing Walkable City, Food & Nightlife", desc: "Museums, tapas, rooftop bars & historic plazas.", icon: "building-2", weights: { city: 5, easyTransit: 2, foodie: 2 } }, b: { title: "Beaches, Islands, Jungles or Mountains", desc: "Waterfalls, reefs, coastal hikes & relaxed resorts.", icon: "trees", weights: { city: -2, mountain: 2, warmWater: 3 } } },
-  { q: "Favorite stay style for this budget?", a: { title: "Private Airbnb / Villa with Kitchen & Terrace", desc: "Extra space, privacy & local neighborhood feel.", icon: "home", weights: { privacy: 3 }, stayType: "airbnb" }, b: { title: "Boutique Hotel or All-Inclusive Resort", desc: "Pools, housekeeping, concierge & effortless dining.", icon: "building-2", weights: { easyTransit: 2 }, stayType: "resort" } },
-  { q: "Europe / Far-Flung vs. Closer to Home?", a: { title: "Cross the Ocean (Europe / Global)", desc: "Iconic history, walkable neighborhoods & bucket-list culture.", icon: "landmark", weights: { europe: 6 } }, b: { title: "Americas / Caribbean (Shorter Flight)", desc: "Less jet lag, more beach time & easy flights.", icon: "palmtree", weights: { europe: -4 } } },
-  { q: "Getting around once you land—would you rather...", a: { title: "Walk Everywhere + Easy Metro / Rideshare", desc: "Zero long shuttles, effortless dining & transit.", icon: "train-front", weights: { easyTransit: 5 } }, b: { title: "Scenic Shuttle, Boat, or Excursion Transfers", desc: "Worth the ride for secluded beaches or natural wonders.", icon: "ship", weights: { easyTransit: -1, mountain: 2, warmWater: 2 } } }
+  { q: "Wake up to your dream view—which one wins?", a: { title: "Turquoise Ocean & Warm Sand", desc: "Swimming in 80°F water, beach clubs, coastal coves & boat days.", icon: "waves", weights: { warmWater: 5, winter: -3 } }, b: { title: "Mountains, Historic Skylines or Culture", desc: "Dramatic peaks, cobblestone hills, rooftop views & iconic landmarks.", icon: "mountain", weights: { mountain: 4, city: 2 } } },
+  { q: "Ideal afternoon temperature?", a: { title: "75°F–88°F Warm Tropics & Shorts", desc: "Sunscreen, cold drinks on a balcony, poolside heat & warm nights.", icon: "sun", weights: { europe: -3, winter: -4, warmWater: 2 } }, b: { title: "50°F–70°F Crisp Spring or Cool Breeze", desc: "Walking historic European or global cities comfortably all day.", icon: "cloud-sun", weights: { europe: 4, winter: 3 } } },
+  { q: "How do you want your budget to feel?", a: { title: "Stretch Every Dollar (Extra Cushion)", desc: "Stay well below your max cap with leftover cash for dining & extras.", icon: "piggy-bank", weights: { cheap: 5 } }, b: { title: "Maximize Quality Right Up to the Cap", desc: "Unlock nicer boutique hotels, resorts & bucket-list attractions.", icon: "sparkles", weights: { cheap: -1, europe: 2, privacy: 2 } } },
+  { q: "City energy vs. nature escape?", a: { title: "Buzzing Walkable City, Food & Museums", desc: "Tapas, rooftop bars, street art, architecture & historic plazas.", icon: "building-2", weights: { city: 5, easyTransit: 2 } }, b: { title: "Nature, Beaches, Islands or Mountains", desc: "Waterfalls, coral reefs, coastal hikes, cliffs & uncrowded views.", icon: "trees", weights: { city: -2, mountain: 2, warmWater: 2 } } },
+  { q: "Room & View Priority: What matters more?", a: { title: "Killer Ocean, Skyline, or Pool Views!", desc: "Prioritize balconies, rooftops & resort pools.", icon: "eye", weights: { privacy: 2, warmWater: 1 }, stayWeights: { scenicView: 6, poolWater: 3 } }, b: { title: "Step-Out-the-Door Walkability", desc: "Put us 2 minutes from plazas, cafés, restaurants & transit.", icon: "footprints", weights: { city: 3, easyTransit: 2 }, stayWeights: { walkableHub: 6, budgetSaver: 2 } } },
+  { q: "Preferred Stay Style?", a: { title: "Private Airbnb / Villa with Kitchen", desc: "Home privacy, balcony coffee & flexible living space.", icon: "coffee", weights: { privacy: 2 }, stayWeights: { kitchenAirbnb: 6, highPrivacy: 3 } }, b: { title: "Boutique Hotel or All-Inclusive Resort", desc: "Daily housekeeping, concierge, pools or meals/drinks included.", icon: "concierge-bell", weights: { easyTransit: 2 }, stayWeights: { hotelPerks: 6, poolWater: 2 } } }
 ];
 
-// ==================== 2. APP STATE ====================
+// =========================================================================
+// 2. APPLICATION STATE
+// =========================================================================
 let DESTINATIONS = [...STARTER_DESTINATIONS];
 let DATA_META = {
   lastUpdated: new Date().toISOString().slice(0, 10),
-  source: "Starter Preview (Ready for Live AI Search)",
+  source: "Starter Preview (Running Live AI Search…)",
   budgetTier: "Smart Value",
   grounded: false,
   sources: []
@@ -647,7 +609,6 @@ const userConfig = {
 
 const state = {
   activeTab: "overview",
-  chartMode: "allin",
   regionFilter: "all",
   galleryFilter: "all",
   galleryDest: "all",
@@ -673,137 +634,169 @@ let byoMapInstance = null;
 let byoMapLayer = null;
 let itinMapInstance = null;
 let itinMapLayer = null;
-let activeFetchController = null;
-let liveStatusHideTimer = null;
+let activeSearchController = null;
 let liveElapsedTimer = null;
+let liveSearchStartTime = 0;
+let liveStatusHideTimer = null;
 const liveSearchCache = new Map();
 const ARCGIS_TILES = "https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}";
 
-// ==================== 3. PRICING, BUDGET TIER & ITINERARY HELPERS ====================
+// =========================================================================
+// 3. PRICING, VERIFICATION LINKS & BUDGET-TIER HELPERS (No Artificial Stretching)
+// =========================================================================
 function getTripNights() {
   if (userConfig.startDate && userConfig.endDate) {
     const diff = Math.round((new Date(userConfig.endDate + "T00:00:00Z") - new Date(userConfig.startDate + "T00:00:00Z")) / 86400000);
-    if (diff >= 2 && diff <= 21) return diff;
+    if (diff > 0 && diff <= 21) return diff;
   }
   return 7;
 }
 
 function getRoomsNeeded() {
-  return Math.max(1, Math.ceil((Number(userConfig.travelers) || 2) / 2));
+  return Math.max(1, Math.ceil(userConfig.travelers / 2));
 }
 
 function computeClientBudgetTier() {
-  const perNightPerRoom = userConfig.groundCap / Math.max(1, getTripNights()) / Math.max(1, getRoomsNeeded());
+  const nights = getTripNights();
+  const rooms = getRoomsNeeded();
+  const perNightPerRoom = userConfig.groundCap / Math.max(1, nights) / Math.max(1, rooms);
   if (perNightPerRoom < 175) return "Smart Value";
   if (perNightPerRoom < 320) return "Mid-Range & Boutique";
   if (perNightPerRoom < 520) return "Upscale & Resort";
   return "Luxury & Bucket-List";
 }
 
+function updateTierBadges() {
+  const tier = DATA_META.budgetTier || computeClientBudgetTier();
+  const lg = document.getElementById("budget-tier-text");
+  const sm = document.getElementById("budget-tier-badge-sm");
+  if (lg) lg.textContent = `Tier: ${tier}`;
+  if (sm) sm.textContent = tier;
+}
+
 function placeholderImg(title) {
   return `https://placehold.co/800x500/0f172a/2dd4bf?text=${encodeURIComponent(title || "Travel")}`;
 }
 
-function getStays(d) {
-  if (Array.isArray(d?.stays) && d.stays.length > 0) return d.stays;
-  return [{
-    type: "hotel",
-    name: `${d?.short || "City"} Central Stay`,
-    rating: "4.6★",
-    cost: 750,
-    allInclusive: false,
-    priceType: `Est. ${d?.nights || getTripNights()}-night total`,
-    highlight: "Centrally located stay.",
-    url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(d?.name || "hotel")}`,
-    img: d?.img || placeholderImg(d?.short)
-  }];
-}
-
-function isStayAllInclusive(s) {
-  return Boolean(s?.allInclusive) || (s?.type === "resort" && /all[- ]inclusive/i.test(s?.name || ""));
-}
-
-function getStayCost(s) {
-  return Math.max(0, Math.round(Number(s?.cost) || 0));
-}
-
 function getFlightCost(d) {
-  return Math.max(0, Math.round(Number(d?.flightTotal) || 0));
+  return Math.max(100, Math.round(Number(d.flightTotal) || 900));
 }
 
 function isNonstopFromSelected(d) {
-  return Array.isArray(d?.nonstopFrom) && d.nonstopFrom.includes(userConfig.airport);
+  return Array.isArray(d.nonstopFrom) && d.nonstopFrom.includes(userConfig.airport);
 }
 
-function getFoodCost(d, stay) {
-  if (isStayAllInclusive(stay)) return 0;
-  return Math.max(0, Math.round(Number(d?.foodCost) || 0));
+function getStays(d) {
+  return Array.isArray(d.stays) && d.stays.length ? d.stays : [{
+    type: "hotel",
+    name: `${d.short} Central Stay`,
+    rating: "4.6★",
+    cost: 800,
+    allInclusive: false,
+    platformLabel: "Google Hotels",
+    priceType: `Est. ${getTripNights()}-night total`,
+    highlight: "Centrally located stay",
+    url: `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${d.name} ${userConfig.startDate} to ${userConfig.endDate}`)}`,
+    img: d.img || placeholderImg(d.short)
+  }];
+}
+
+function getStayCost(s) {
+  return Math.max(100, Math.round(Number(s.cost) || 700));
+}
+
+function getFoodCost(d, stay = null) {
+  const isAI = stay && (stay.allInclusive || (stay.type === "resort" && /all[- ]inclusive/i.test(stay.name)));
+  return isAI ? 0 : Math.max(80, Math.round(Number(d.foodCost) || 380));
 }
 
 function getTransportCost(d) {
-  return Math.max(0, Math.round(Number(d?.transportCost) || 0));
+  return Math.max(40, Math.round(Number(d.transportCost) || 110));
+}
+
+function buildFlightsUrl(d) {
+  if (d.flightUrl && d.flightUrl.startsWith("https://")) return d.flightUrl;
+  const destTarget = d.destAirport && /^[A-Z]{3}$/.test(d.destAirport) ? d.destAirport : d.short;
+  const q = `Flights from ${userConfig.airport} to ${destTarget} on ${userConfig.startDate} through ${userConfig.endDate} for ${userConfig.travelers} adults`;
+  return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}`;
+}
+
+function buildStayUrl(d, s) {
+  if (s.url && s.url.startsWith("https://")) return s.url;
+  if (s.type === "airbnb") {
+    return `https://www.airbnb.com/s/${encodeURIComponent(d.name)}/homes?checkin=${encodeURIComponent(userConfig.startDate)}&checkout=${encodeURIComponent(userConfig.endDate)}&adults=${userConfig.travelers}`;
+  }
+  if (s.type === "resort") {
+    return `https://www.expedia.com/Hotel-Search?destination=${encodeURIComponent(`${s.name} ${d.short}`)}&startDate=${encodeURIComponent(userConfig.startDate)}&endDate=${encodeURIComponent(userConfig.endDate)}&adults=${userConfig.travelers}`;
+  }
+  return `https://www.google.com/travel/hotels?q=${encodeURIComponent(`${s.name} ${d.short} ${userConfig.startDate} to ${userConfig.endDate}`)}`;
+}
+
+function getStayPlatformLabel(s) {
+  if (s.platformLabel) return s.platformLabel;
+  if (s.type === "airbnb") return "Airbnb";
+  if (s.type === "resort") return "Expedia Resorts";
+  return "Google Hotels";
 }
 
 function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
   if (dayIdx === 0 || dayIdx === totalDays - 1) {
     return { label: "Arrival / Departure Day — Free Stroll", cost: 0 };
   }
-  const text = `${dayArr[0] || ""} ${dayArr[1] || ""} ${dayArr[2] || ""}`;
-  const rules = Array.isArray(dest?.attractions) ? dest.attractions : [];
-  const matched = [];
+  const text = (dayArr[0] + " " + dayArr[1] + " " + dayArr[2]);
+  const rules = dest.attractions || [];
+  let matched = [];
   let total = 0;
-
   for (const r of rules) {
     try {
       const re = r.kw instanceof RegExp ? r.kw : new RegExp(r.kw, "i");
       if (re.test(text)) {
         matched.push(r.label);
-        total += Math.max(0, Math.round(Number(r.cost) || 0));
+        total += Number(r.cost) || 0;
         if (matched.length >= 2) break;
       }
     } catch (_) {}
   }
-
-  if (matched.length > 0) return { label: matched.join(" + "), cost: total };
+  if (matched.length > 0) return { label: matched.join(" + "), cost: Math.round(total) };
   if (/beach|walk|stroll|plaza|market|park|sleep|nap|cafe|gallery|free/i.test(text)) {
-    return { label: "Free Beaches, Plazas & Scenic Walks", cost: 0 };
+    return { label: "Free Beaches, Plazas, Markets & Scenic Walks", cost: 0 };
   }
-  const fallback = pace === "attractions" ? 40 : pace === "mixed" ? 20 : 0;
+  const fallback = pace === "attractions" ? 45 : (pace === "mixed" ? 20 : 0);
   return { label: fallback > 0 ? "Local Museum / Sight Entry" : "Relaxing Free Exploration", cost: fallback };
 }
 
-function getAttractionsCost(dest, pace = "mixed") {
-  const days = (dest?.itineraries && (dest.itineraries[pace] || dest.itineraries.mixed)) || [];
+function getDestAttractionsCost(dest, pace = "mixed") {
+  const days = (dest.itineraries && (dest.itineraries[pace] || dest.itineraries.mixed)) || [];
   return days.reduce((sum, dayArr, idx) => sum + getDayAttraction(dest, pace, idx, days.length, dayArr).cost, 0);
+}
+
+// Picks the highest-value stay in the city that fits within the ground cap (or lowest-cost stay if all exceed)
+function getFeaturedStayIndex(d) {
+  const stays = getStays(d);
+  let bestIdx = -1;
+  let bestGround = -1;
+  let cheapestIdx = 0;
+  let cheapestGround = Infinity;
+
+  stays.forEach((s, idx) => {
+    const g = getStayCost(s) + getFoodCost(d, s) + getTransportCost(d) + getDestAttractionsCost(d, "mixed");
+    if (g < cheapestGround) {
+      cheapestGround = g;
+      cheapestIdx = idx;
+    }
+    if (g <= userConfig.groundCap && g > bestGround) {
+      bestGround = g;
+      bestIdx = idx;
+    }
+  });
+  return bestIdx !== -1 ? bestIdx : cheapestIdx;
 }
 
 function getGroundTotal(d, stayIdx = null) {
   const stays = getStays(d);
-  const idx = typeof stayIdx === "number" ? stayIdx : getBestFitStayIndex(d);
+  const idx = typeof stayIdx === "number" ? stayIdx : getFeaturedStayIndex(d);
   const s = stays[idx] || stays[0];
-  return getStayCost(s) + getFoodCost(d, s) + getTransportCost(d) + getAttractionsCost(d, "mixed");
-}
-
-function getBestFitStayIndex(d) {
-  const stays = getStays(d);
-  let bestUnderIdx = -1;
-  let bestUnderTotal = -1;
-  let cheapestIdx = 0;
-  let cheapestTotal = Infinity;
-
-  stays.forEach((s, idx) => {
-    const total = getStayCost(s) + getFoodCost(d, s) + getTransportCost(d) + getAttractionsCost(d, "mixed");
-    if (total < cheapestTotal) {
-      cheapestTotal = total;
-      cheapestIdx = idx;
-    }
-    if (total <= userConfig.groundCap && total > bestUnderTotal) {
-      bestUnderTotal = total;
-      bestUnderIdx = idx;
-    }
-  });
-
-  return bestUnderIdx >= 0 ? bestUnderIdx : cheapestIdx;
+  return getStayCost(s) + getFoodCost(d, s) + getTransportCost(d) + getDestAttractionsCost(d, "mixed");
 }
 
 function getAllInTotal(d, stayIdx = null) {
@@ -811,168 +804,139 @@ function getAllInTotal(d, stayIdx = null) {
 }
 
 function getDayTransit(dest, pace, dayIdx, totalDays, dayArr) {
-  const legs = dest?.doorToDoor?.dayLegs;
-  if (!legs) {
-    return {
-      route: dest?.transportMode || "Local transit / rideshare",
-      cost: Math.round(getTransportCost(dest) / Math.max(1, totalDays))
-    };
+  const d2d = dest.doorToDoor;
+  if (!d2d || !d2d.dayLegs) return { route: dest.transportMode, cost: Math.round(getTransportCost(dest) / Math.max(1, totalDays)) };
+  const legs = d2d.dayLegs;
+  if (dayIdx === 0) return { route: legs.arrive.route, cost: Number(legs.arrive.cost) || 20 };
+  if (dayIdx === totalDays - 1) return { route: legs.depart.route, cost: Number(legs.depart.cost) || 20 };
+  const text = (dayArr[0] + " " + dayArr[1] + " " + dayArr[2]).toLowerCase();
+  if (/day trip|excursion|sintra|cascais|sayulita|island|boat|catamaran|ruins|wine|balloon/.test(text) && legs.daytrip) {
+    return { route: legs.daytrip.route, cost: Number(legs.daytrip.cost) || 35 };
   }
-  if (dayIdx === 0 && legs.arrive) return { route: legs.arrive.route, cost: Math.round(Number(legs.arrive.cost) || 0) };
-  if (dayIdx === totalDays - 1 && legs.depart) return { route: legs.depart.route, cost: Math.round(Number(legs.depart.cost) || 0) };
-
-  const text = `${dayArr[0] || ""} ${dayArr[1] || ""} ${dayArr[2] || ""}`.toLowerCase();
-  if (/day trip|excursion|island|catamaran|boat|volcano|ruins|train|wine|snorkel/.test(text) && legs.daytrip) {
-    return { route: legs.daytrip.route, cost: Math.round(Number(legs.daytrip.cost) || 0) };
+  if (/metro|uber|bus|tram|train|taxi|castle|museum|market/.test(text) && legs.metro) {
+    return { route: legs.metro.route, cost: Number(legs.metro.cost) || 14 };
   }
-  if (/metro|uber|bus|tram|taxi|museum|castle|market|district/.test(text) && legs.metro) {
-    return { route: legs.metro.route, cost: Math.round(Number(legs.metro.cost) || 0) };
-  }
-  return { route: legs.walk?.route || "Walkable neighborhood core", cost: Math.round(Number(legs.walk?.cost) || 0) };
+  return { route: legs.walk.route, cost: Number(legs.walk.cost) || 0 };
 }
 
-function buildFlightsUrl(d) {
-  const q = `Flights from ${userConfig.airport} to ${d.short} on ${userConfig.startDate} through ${userConfig.endDate}`;
-  return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}`;
+// =========================================================================
+// 4. LIVE 4-REGION STREAMING AI SEARCH ENGINE WITH REAL PROGRESS BAR
+// =========================================================================
+function getBatchLabels(region) {
+  if (region === "Americas") return ["Mexico & Central Coast", "Colonial & Mountain", "South America", "US & Canada"];
+  if (region === "Caribbean") return ["Western Caribbean", "Eastern Caribbean", "Southern Caribbean", "Northern Islands"];
+  if (region === "Europe") return ["Iberia", "Mediterranean", "Western Europe", "Central Europe"];
+  if (region === "Global") return ["East Asia", "Southeast Asia", "Middle East & N. Africa", "Oceania & Africa"];
+  return ["Americas", "Caribbean", "Europe", "Asia & Global"];
 }
 
-// ==================== 4. LIVE AI FETCH ENGINE ====================
-function getBatchChipLabels(region) {
-  if (region === "Americas") return ["Mexico/CA Beach", "Mexico/CA Culture", "South America", "US & Canada"];
-  if (region === "Caribbean") return ["W. Caribbean", "E. Caribbean", "S. Caribbean", "N. Caribbean"];
-  if (region === "Europe") return ["Iberia", "Mediterranean", "W. Europe", "Central Europe"];
-  if (region === "Global") return ["East Asia", "SE Asia", "MENA", "Oceania/Africa"];
-  return ["Americas", "Caribbean", "Europe", "Global"];
-}
-
-function renderBatchChips(batchStates) {
+function renderBatchChips(batchStates, labels) {
   const wrap = document.getElementById("live-batch-chips");
   if (!wrap) return;
-  if (!batchStates || !batchStates.length) {
-    wrap.innerHTML = "";
-    return;
-  }
-  wrap.innerHTML = batchStates.map((b) => {
-    if (b.status === "done") {
-      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-900/80 text-emerald-200 border border-emerald-700 text-[10px] font-bold">✓ ${b.label} (${b.count})</span>`;
+  wrap.innerHTML = batchStates.map((st, i) => {
+    const lbl = labels[i] || `Batch ${i + 1}`;
+    if (st.status === "done") {
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-900/90 text-emerald-200 border border-emerald-700 text-[10px] font-bold">✓ ${lbl} (${st.count})</span>`;
     }
-    if (b.status === "error") {
-      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-900/70 text-rose-200 border border-rose-700 text-[10px] font-bold">✕ ${b.label}</span>`;
+    if (st.status === "error") {
+      return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-rose-900/80 text-rose-200 border border-rose-700 text-[10px] font-bold">✕ ${lbl}</span>`;
     }
-    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-900/70 text-teal-200 border border-teal-700/80 text-[10px] font-semibold animate-pulse">⏳ ${b.label}…</span>`;
+    return `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-teal-900/80 text-teal-200 border border-teal-700 text-[10px] font-bold animate-pulse">⏳ ${lbl}…</span>`;
   }).join("");
 }
 
-function setLiveBannerState(mode, message, { pct = null, elapsedSec = null, batchStates = null } = {}) {
+function setLiveBannerProgress({ mode, message, pct, pillText, showRetry = false }) {
   const banner = document.getElementById("app-loading-banner");
   const card = document.getElementById("live-status-card");
   const spinner = document.getElementById("live-spinner");
   const textEl = document.getElementById("live-status-text");
   const pillEl = document.getElementById("live-status-pill");
-  const trackEl = document.getElementById("live-progress-track");
-  const fillEl = document.getElementById("live-progress-fill");
   const pctEl = document.getElementById("live-pct-text");
-  const timerEl = document.getElementById("live-timer-text");
-  const retryBtn = document.getElementById("btn-retry-ai");
+  const fillEl = document.getElementById("live-progress-fill");
+  const retryBtn = document.getElementById("btn-retry-live");
   if (!banner || !textEl) return;
 
   clearTimeout(liveStatusHideTimer);
   banner.classList.remove("hidden");
   textEl.textContent = message;
-  if (retryBtn) retryBtn.classList.add("hidden");
-  if (elapsedSec !== null && timerEl) timerEl.textContent = `${elapsedSec.toFixed(1)}s`;
-  if (batchStates !== null) renderBatchChips(batchStates);
+  if (pctEl && typeof pct === "number") pctEl.textContent = `${Math.round(pct)}%`;
+  if (fillEl && typeof pct === "number") fillEl.style.width = `${Math.max(5, Math.min(100, pct))}%`;
+  if (retryBtn) retryBtn.classList.toggle("hidden", !showRetry);
 
   if (mode === "loading") {
     card.className = "rounded-xl bg-teal-950 text-teal-100 border border-teal-800 px-4 py-3 text-xs font-semibold shadow-sm transition-all";
     spinner.classList.remove("hidden");
-    pillEl.textContent = "Live AI Searching";
+    pillEl.textContent = pillText || "Searching";
     pillEl.className = "px-2 py-0.5 rounded-full bg-teal-900 text-teal-200 border border-teal-700 text-[10px] font-bold uppercase tracking-wider";
-    trackEl.classList.remove("hidden");
-    const displayPct = Math.max(8, Math.min(99, Math.round(pct ?? 12)));
     fillEl.className = "h-full bg-gradient-to-r from-teal-400 to-sky-400 rounded-full transition-all duration-500 ease-out";
-    fillEl.style.width = `${displayPct}%`;
-    if (pctEl) pctEl.textContent = `${displayPct}%`;
   } else if (mode === "done") {
     card.className = "rounded-xl bg-emerald-950 text-emerald-100 border border-emerald-700 px-4 py-2.5 text-xs font-semibold shadow-sm transition-all";
     spinner.classList.add("hidden");
-    pillEl.textContent = "Done";
+    pillEl.textContent = pillText || "Complete";
     pillEl.className = "px-2 py-0.5 rounded-full bg-emerald-900 text-emerald-200 border border-emerald-700 text-[10px] font-bold uppercase tracking-wider";
-    trackEl.classList.remove("hidden");
     fillEl.className = "h-full bg-emerald-400 rounded-full transition-all duration-300";
-    fillEl.style.width = "100%";
-    if (pctEl) pctEl.textContent = "100%";
-    liveStatusHideTimer = setTimeout(() => banner.classList.add("hidden"), 4000);
+    liveStatusHideTimer = setTimeout(() => banner.classList.add("hidden"), 4500);
   } else {
     card.className = "rounded-xl bg-rose-950 text-rose-100 border border-rose-800 px-4 py-2.5 text-xs font-semibold shadow-sm transition-all";
     spinner.classList.add("hidden");
-    pillEl.textContent = "Retry Needed";
+    pillEl.textContent = pillText || "Error";
     pillEl.className = "px-2 py-0.5 rounded-full bg-rose-900 text-rose-200 border border-rose-700 text-[10px] font-bold uppercase tracking-wider";
-    trackEl.classList.add("hidden");
-    if (pctEl) pctEl.textContent = "";
-    if (retryBtn) retryBtn.classList.remove("hidden");
+    fillEl.className = "h-full bg-rose-500 rounded-full transition-all duration-300";
   }
+}
+
+function startElapsedTimer() {
+  clearInterval(liveElapsedTimer);
+  liveSearchStartTime = performance.now();
+  const el = document.getElementById("live-elapsed-text");
+  if (el) el.textContent = "0.0s";
+  liveElapsedTimer = setInterval(() => {
+    if (el) el.textContent = `${((performance.now() - liveSearchStartTime) / 1000).toFixed(1)}s`;
+  }, 100);
+}
+
+function stopElapsedTimer() {
+  clearInterval(liveElapsedTimer);
 }
 
 async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } = {}) {
   const nights = getTripNights();
-  const tier = computeClientBudgetTier();
-  const excludeCities = excludeCurrent ? DESTINATIONS.map((d) => d.short) : [];
-  const key = `${userConfig.airport}|${userConfig.travelers}|${userConfig.groundCap}|${userConfig.flightCap}|${userConfig.startDate}|${userConfig.endDate}|${userConfig.discoverySeed}|${state.regionFilter}`;
+  const tierName = computeClientBudgetTier();
+  const cacheKey = `${userConfig.airport}|${userConfig.travelers}|${userConfig.groundCap}|${userConfig.flightCap}|${userConfig.startDate}|${userConfig.endDate}|${state.regionFilter}|${userConfig.discoverySeed}`;
 
-  if (!forceRefresh && !excludeCurrent && liveSearchCache.has(key)) {
-    applyLiveResults(liveSearchCache.get(key));
+  if (!forceRefresh && liveSearchCache.has(cacheKey)) {
+    applyLiveResult(liveSearchCache.get(cacheKey), true);
     return;
   }
 
-  // Cancel any previous in-flight AI calls & timer
-  if (activeFetchController) activeFetchController.abort();
-  clearInterval(liveElapsedTimer);
-  activeFetchController = new AbortController();
-  const signal = activeFetchController.signal;
+  if (activeSearchController) {
+    activeSearchController.abort();
+  }
+  activeSearchController = new AbortController();
+  const signal = activeSearchController.signal;
 
-  const labels = getBatchChipLabels(state.regionFilter);
-  const totalBatches = labels.length;
-  const batchStates = labels.map((label) => ({ label, status: "loading", count: 0 }));
-  const startedAt = performance.now();
-  let completedBatches = 0;
+  const excludeCities = excludeCurrent ? DESTINATIONS.map((d) => d.short) : [];
+  const batchLabels = getBatchLabels(state.regionFilter);
+  const batchStates = batchLabels.map(() => ({ status: "loading", count: 0 }));
 
-  const seenCities = new Set();
-  const progressiveDestinations = [];
+  startElapsedTimer();
+  renderBatchChips(batchStates, batchLabels);
+  setLiveBannerProgress({
+    mode: "loading",
+    pct: 10,
+    pillText: "0 / 4 Regions",
+    message: `Searching 4 global regions for ${tierName} trips from ${userConfig.airport} (${userConfig.startDate} → ${userConfig.endDate})…`
+  });
+
+  const seenCityKeys = new Set();
+  const mergedDestinations = [];
   const seenUrls = new Set();
-  const progressiveSources = [];
-  let latestMeta = null;
-  let lastError = "";
+  const mergedSources = [];
+  const batchErrors = [];
+  let completedCount = 0;
+  let lastMeta = null;
 
-  const getElapsed = () => (performance.now() - startedAt) / 1000;
-  const computePct = () => {
-    const basePct = (completedBatches / totalBatches) * 100;
-    // Smoothly creep up within the current 25% slice so the user sees continuous motion
-    const creep = completedBatches < totalBatches ? Math.min(18, getElapsed() * 1.4) : 0;
-    return Math.min(96, Math.max(10, Math.round(basePct + creep * (1 - completedBatches / totalBatches))));
-  };
-
-  setLiveBannerState(
-    "loading",
-    `Searching 4 regions (${tier}) from ${userConfig.airport} · ${userConfig.startDate} → ${userConfig.endDate}…`,
-    { pct: 10, elapsedSec: 0, batchStates }
-  );
-
-  liveElapsedTimer = setInterval(() => {
-    if (signal.aborted) {
-      clearInterval(liveElapsedTimer);
-      return;
-    }
-    const timerEl = document.getElementById("live-timer-text");
-    const pctEl = document.getElementById("live-pct-text");
-    const fillEl = document.getElementById("live-progress-fill");
-    const pct = computePct();
-    if (timerEl) timerEl.textContent = `${getElapsed().toFixed(1)}s`;
-    if (pctEl) pctEl.textContent = `${pct}%`;
-    if (fillEl) fillEl.style.width = `${pct}%`;
-  }, 200);
-
-  const fetchOneBatch = async (batchIdx) => {
+  const runOneBatch = async (batchIdx) => {
     try {
       const res = await fetch("/api/discover", {
         method: "POST",
@@ -994,131 +958,174 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
       });
 
       if (!res.ok) {
-        const errBody = await res.json().catch(() => null);
-        lastError = `HTTP ${res.status}${errBody?.details ? ` — ${String(errBody.details).slice(0, 120)}` : ""}`;
-        batchStates[batchIdx].status = "error";
+        let errDetail = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson.details) errDetail += ` — ${String(errJson.details).slice(0, 140)}`;
+          else if (errJson.error) errDetail += ` — ${errJson.error}`;
+        } catch (_) {}
+        batchErrors.push(errDetail);
+        batchStates[batchIdx] = { status: "error", count: 0 };
       } else {
         const data = await res.json();
-        const incoming = Array.isArray(data.destinations) ? data.destinations : [];
-        let addedCount = 0;
-        for (const d of incoming) {
-          const cityKey = String(d.short || d.name).toLowerCase().trim();
-          if (!seenCities.has(cityKey)) {
-            seenCities.add(cityKey);
-            progressiveDestinations.push(d);
-            addedCount += 1;
+        if (data.meta) lastMeta = data.meta;
+        let addedThisBatch = 0;
+        if (Array.isArray(data.destinations)) {
+          for (const d of data.destinations) {
+            const key = String(d.short || d.name).toLowerCase().trim();
+            if (!seenCityKeys.has(key)) {
+              seenCityKeys.add(key);
+              mergedDestinations.push(d);
+              addedThisBatch++;
+            }
           }
         }
-        for (const s of data.meta?.sources || []) {
-          if (s?.url && !seenUrls.has(s.url)) {
-            seenUrls.add(s.url);
-            progressiveSources.push(s);
+        if (Array.isArray(data.meta?.sources)) {
+          for (const s of data.meta.sources) {
+            if (s.url && !seenUrls.has(s.url)) {
+              seenUrls.add(s.url);
+              mergedSources.push(s);
+            }
           }
         }
-        if (data.meta) latestMeta = data.meta;
-        batchStates[batchIdx].status = addedCount > 0 ? "done" : "error";
-        batchStates[batchIdx].count = addedCount;
+        batchStates[batchIdx] = { status: "done", count: addedThisBatch };
       }
     } catch (err) {
-      if (err.name === "AbortError") return;
-      lastError = String(err).slice(0, 100);
-      batchStates[batchIdx].status = "error";
+      if (err && err.name === "AbortError") throw err;
+      batchErrors.push(String(err).slice(0, 120));
+      batchStates[batchIdx] = { status: "error", count: 0 };
     }
 
-    if (signal.aborted) return;
-    completedBatches += 1;
+    completedCount++;
+    const pct = Math.min(95, 10 + Math.round((completedCount / 4) * 85));
+    renderBatchChips(batchStates, batchLabels);
 
-    // Progressively render cities as soon as each batch arrives!
-    if (progressiveDestinations.length > 0) {
-      applyLiveResults({
-        meta: {
-          ...(latestMeta || {}),
-          source: progressiveSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI",
-          budgetTier: latestMeta?.budgetTier || tier,
-          grounded: progressiveSources.length > 0,
-          sources: progressiveSources.slice(0, 8)
-        },
-        destinations: [...progressiveDestinations]
-      }, { preserveSelection: completedBatches > 1 });
+    // Progressive rendering: show cities on the chart immediately as each region finishes!
+    if (mergedDestinations.length > 0) {
+      DESTINATIONS = [...mergedDestinations];
+      DATA_META = {
+        lastUpdated: lastMeta?.lastUpdated || new Date().toISOString().slice(0, 10),
+        source: mergedSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI",
+        budgetTier: lastMeta?.budgetTier || tierName,
+        grounded: mergedSources.length > 0,
+        sources: mergedSources.slice(0, 8)
+      };
+      if (!DESTINATIONS.some((d) => d.id === state.selectedDestId)) state.selectedDestId = DESTINATIONS[0].id;
+      if (!DESTINATIONS.some((d) => d.id === state.byoDestId)) state.byoDestId = DESTINATIONS[0].id;
+      if (state.compareIds.length < 3) state.compareIds = DESTINATIONS.slice(0, Math.min(3, DESTINATIONS.length)).map((d) => d.id);
+      updateHeaderAndMeta();
+      rerenderAll();
     }
 
-    if (completedBatches < totalBatches) {
-      setLiveBannerState(
-        "loading",
-        `Loaded ${progressiveDestinations.length} cities (${completedBatches}/${totalBatches} regions done)…`,
-        { pct: Math.round((completedBatches / totalBatches) * 100), elapsedSec: getElapsed(), batchStates }
-      );
+    if (completedCount < 4) {
+      setLiveBannerProgress({
+        mode: "loading",
+        pct,
+        pillText: `${completedCount} / 4 Regions`,
+        message: `Loaded ${mergedDestinations.length} cities so far (${completedCount}/4 regions complete)…`
+      });
     }
   };
 
-  await Promise.all(labels.map((_, idx) => fetchOneBatch(idx)));
-  clearInterval(liveElapsedTimer);
-  if (signal.aborted) return;
+  try {
+    await Promise.all([0, 1, 2, 3].map((idx) => runOneBatch(idx)));
+    stopElapsedTimer();
 
-  if (progressiveDestinations.length === 0) {
-    setLiveBannerState("error", `Live AI search hit a snag (${lastError || "no results"}).`, { elapsedSec: getElapsed(), batchStates });
-    return;
+    if (mergedDestinations.length === 0) {
+      setLiveBannerProgress({
+        mode: "error",
+        pct: 100,
+        pillText: "Retry Needed",
+        showRetry: true,
+        message: `Live AI search hit a snag: ${batchErrors[0] || "No destinations returned"}`
+      });
+      return;
+    }
+
+    const finalPayload = {
+      meta: {
+        lastUpdated: lastMeta?.lastUpdated || new Date().toISOString().slice(0, 10),
+        source: mergedSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI",
+        budgetTier: lastMeta?.budgetTier || tierName,
+        grounded: mergedSources.length > 0,
+        sources: mergedSources.slice(0, 8)
+      },
+      destinations: mergedDestinations
+    };
+
+    liveSearchCache.set(cacheKey, finalPayload);
+    applyLiveResult(finalPayload, false);
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    stopElapsedTimer();
+    setLiveBannerProgress({
+      mode: "error",
+      pct: 100,
+      pillText: "Error",
+      showRetry: true,
+      message: `Live AI search interrupted: ${String(err).slice(0, 120)}`
+    });
   }
-
-  const finalPayload = {
-    meta: {
-      lastUpdated: latestMeta?.lastUpdated || new Date().toISOString().slice(0, 10),
-      source: progressiveSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI",
-      budgetTier: latestMeta?.budgetTier || tier,
-      startDate: userConfig.startDate,
-      endDate: userConfig.endDate,
-      nights,
-      grounded: progressiveSources.length > 0,
-      sources: progressiveSources.slice(0, 8)
-    },
-    destinations: progressiveDestinations
-  };
-
-  liveSearchCache.set(key, finalPayload);
-  applyLiveResults(finalPayload, { preserveSelection: true });
-  setLiveBannerState(
-    "done",
-    `Done! Found ${progressiveDestinations.length} ${finalPayload.meta.budgetTier} cities (${progressiveDestinations.reduce((s, d) => s + getStays(d).length, 0)} stays) in ${getElapsed().toFixed(1)}s.`,
-    { pct: 100, elapsedSec: getElapsed(), batchStates }
-  );
 }
 
-function applyLiveResults(data, { preserveSelection = false } = {}) {
+function updateHeaderAndMeta() {
+  updateTierBadges();
+  document.getElementById("header-subtitle").textContent = `${DESTINATIONS.length} AI Destinations · ${DATA_META.source}`;
+  document.getElementById("data-source-note").textContent = `Data Source: ${DATA_META.source} (${DATA_META.budgetTier})`;
+  renderGroundingSources();
+}
+
+function applyLiveResult(data, fromCache) {
   DESTINATIONS = data.destinations;
   DATA_META = {
     lastUpdated: data.meta?.lastUpdated || new Date().toISOString().slice(0, 10),
-    source: data.meta?.source || "Live Gemini + Google Search",
+    source: data.meta?.source || "Live Gemini AI",
     budgetTier: data.meta?.budgetTier || computeClientBudgetTier(),
     grounded: Boolean(data.meta?.grounded),
     sources: Array.isArray(data.meta?.sources) ? data.meta.sources : []
   };
 
-  if (!preserveSelection || !DESTINATIONS.some((d) => d.id === state.selectedDestId)) {
-    state.selectedDestId = DESTINATIONS[0]?.id || "";
-    state.selectedStayIdx = DESTINATIONS[0] ? getBestFitStayIndex(DESTINATIONS[0]) : 0;
-  }
-  if (!preserveSelection || !DESTINATIONS.some((d) => d.id === state.byoDestId)) {
-    state.byoDestId = DESTINATIONS[0]?.id || "";
-    state.byoStayIdx = state.selectedStayIdx;
-  }
-  if (!preserveSelection || state.compareIds.length < 3) {
-    state.compareIds = DESTINATIONS.slice(0, Math.min(3, DESTINATIONS.length)).map((d) => d.id);
-  }
-  if (!preserveSelection) state.byoPlans = {};
+  state.selectedDestId = DESTINATIONS[0].id;
+  state.selectedStayIdx = getFeaturedStayIndex(DESTINATIONS[0]);
+  state.byoDestId = DESTINATIONS[0].id;
+  state.byoStayIdx = state.selectedStayIdx;
+  state.compareIds = DESTINATIONS.slice(0, Math.min(3, DESTINATIONS.length)).map((d) => d.id);
+  state.byoPlans = {};
 
-  updateHeaderMeta();
+  updateHeaderAndMeta();
   rerenderAll();
+
+  const totalSec = ((performance.now() - liveSearchStartTime) / 1000).toFixed(1);
+  setLiveBannerProgress({
+    mode: "done",
+    pct: 100,
+    pillText: fromCache ? "Cached" : "100% Done",
+    message: fromCache
+      ? `Loaded ${DESTINATIONS.length} cached ${DATA_META.budgetTier} destinations for ${userConfig.airport}.`
+      : `Found ${DESTINATIONS.length} ${DATA_META.budgetTier} destinations (${DESTINATIONS.length * 3} stays + direct links) in ${totalSec}s.`
+  });
 }
 
-function updateHeaderMeta() {
-  const tier = DATA_META.budgetTier || computeClientBudgetTier();
-  document.getElementById("header-subtitle").textContent = `${DESTINATIONS.length} Cities · ${tier} Tier · ${DATA_META.source}`;
-  document.getElementById("tier-badge-sm").textContent = tier;
-  document.getElementById("data-source-note").textContent = `Data Source: ${DATA_META.source} (${tier})`;
-  document.getElementById("ctrl-nights-pill").textContent = `${getTripNights()}n`;
+function renderGroundingSources() {
+  const bar = document.getElementById("grounding-sources-bar");
+  const list = document.getElementById("grounding-sources-list");
+  if (!bar || !list) return;
+  const sources = DATA_META.sources || [];
+  if (!sources.length) {
+    bar.classList.add("hidden");
+    return;
+  }
+  bar.classList.remove("hidden");
+  list.innerHTML = sources.map((s) => `
+    <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-50 text-teal-900 border border-teal-200 text-[11px] font-semibold hover:bg-teal-100 transition">
+      <span>${s.title}</span><span class="text-teal-600">↗</span>
+    </a>
+  `).join("");
 }
 
-// ==================== 5. NAVIGATION & OVERVIEW ====================
+// =========================================================================
+// 5. NAVIGATION & RENDERERS
+// =========================================================================
 function switchTab(tabId) {
   state.activeTab = tabId;
   document.querySelectorAll(".tab-btn").forEach((btn) => btn.classList.toggle("active", btn.dataset.tab === tabId));
@@ -1151,113 +1158,43 @@ function rerenderAll() {
 
 function renderOverview() {
   if (!DESTINATIONS.length) return;
-  const combinedCap = userConfig.flightCap + userConfig.groundCap;
   const underBoth = DESTINATIONS.filter((d) => getGroundTotal(d) <= userConfig.groundCap && getFlightCost(d) <= userConfig.flightCap);
-  const lowestAllIn = [...DESTINATIONS].sort((a, b) => getAllInTotal(a) - getAllInTotal(b))[0];
-  const topUpgrade = [...DESTINATIONS].sort((a, b) => getAllInTotal(b) - getAllInTotal(a))[0];
+  const cheapestAllIn = [...DESTINATIONS].sort((a, b) => getAllInTotal(a) - getAllInTotal(b))[0];
+  const cheapestFlight = [...DESTINATIONS].sort((a, b) => getFlightCost(a) - getFlightCost(b))[0];
   const totalStays = DESTINATIONS.reduce((sum, d) => sum + getStays(d).length, 0);
-  const tier = DATA_META.budgetTier || computeClientBudgetTier();
 
   document.getElementById("overview-kpis").innerHTML = `
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Fits Both Caps (${userConfig.airport})</p>
       <p class="text-3xl font-extrabold text-teal-700 mt-1">${underBoth.length} / ${DESTINATIONS.length}</p>
-      <p class="text-xs text-slate-600 mt-1">Under $${userConfig.flightCap.toLocaleString()} flights &amp; $${userConfig.groundCap.toLocaleString()} ground (${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""}).</p>
+      <p class="text-xs text-slate-600 mt-1">Cities under $${userConfig.flightCap.toLocaleString()} flights &amp; $${userConfig.groundCap.toLocaleString()} ground (${userConfig.travelers} adults).</p>
     </div>
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Lowest All-In Trip</p>
-      <p class="text-3xl font-extrabold text-slate-900 mt-1">$${getAllInTotal(lowestAllIn).toLocaleString()}</p>
-      <p class="text-xs text-slate-600 mt-1">${lowestAllIn.name} (Flights $${getFlightCost(lowestAllIn).toLocaleString()} + Ground $${getGroundTotal(lowestAllIn).toLocaleString()}).</p>
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Lowest Total Trip Price</p>
+      <p class="text-3xl font-extrabold text-slate-900 mt-1">$${getAllInTotal(cheapestAllIn).toLocaleString()}</p>
+      <p class="text-xs text-slate-600 mt-1">${cheapestAllIn.short} (Flights + Stay + Ground) · <a href="${buildFlightsUrl(cheapestAllIn)}" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline">Flights ↗</a></p>
     </div>
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Top Budget-Tier Upgrade</p>
-      <p class="text-3xl font-extrabold text-teal-700 mt-1">$${getAllInTotal(topUpgrade).toLocaleString()}</p>
-      <p class="text-xs text-slate-600 mt-1">${topUpgrade.short} · ${getStays(topUpgrade)[getBestFitStayIndex(topUpgrade)]?.name || "Top Stay"}.</p>
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Cheapest Flights (${userConfig.airport})</p>
+      <p class="text-3xl font-extrabold text-teal-700 mt-1">$${getFlightCost(cheapestFlight).toLocaleString()}</p>
+      <p class="text-xs text-slate-600 mt-1">${cheapestFlight.short} (${cheapestFlight.airline || 'Major Airlines'}) · <a href="${buildFlightsUrl(cheapestFlight)}" target="_blank" rel="noopener noreferrer" class="text-teal-700 font-bold underline">Verify Fare ↗</a></p>
     </div>
     <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
-      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Active Tier &amp; Stays</p>
-      <p class="text-2xl font-extrabold text-slate-900 mt-1">${tier}</p>
-      <p class="text-xs text-slate-600 mt-1">${totalStays} stays across ${DESTINATIONS.length} cities · ${userConfig.startDate} → ${userConfig.endDate}.</p>
+      <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Active AI Tier &amp; Stays</p>
+      <p class="text-2xl font-extrabold text-slate-900 mt-1">${DATA_META.budgetTier}</p>
+      <p class="text-xs text-slate-600 mt-1">${totalStays} stays · ${userConfig.startDate} → ${userConfig.endDate} (${getTripNights()} nts).</p>
     </div>
   `;
 
-  // Grounding sources
-  const srcBox = document.getElementById("grounding-sources-box");
-  const srcList = document.getElementById("grounding-sources-list");
-  if (DATA_META.sources && DATA_META.sources.length > 0) {
-    srcBox.classList.remove("hidden");
-    srcList.innerHTML = DATA_META.sources
-      .map((s) => `<a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-lg bg-teal-50 text-teal-900 border border-teal-200 hover:bg-teal-100 font-semibold transition">${s.title} ↗</a>`)
-      .join("");
-  } else {
-    srcBox.classList.add("hidden");
-  }
-
-  // Update chart mode buttons
-  document.querySelectorAll(".cmode-btn").forEach((btn) => {
-    const active = btn.dataset.cmode === state.chartMode;
-    btn.className = "cmode-btn px-3 py-1 rounded-full transition " + (active ? "bg-slate-900 text-white" : "text-slate-600 hover:text-slate-900");
-  });
+  document.getElementById("cost-chart-title").textContent = `Cities Ranked by Total Trip Price vs. $${(userConfig.flightCap + userConfig.groundCap).toLocaleString()} Combined Cap`;
+  document.getElementById("flight-chart-title").textContent = `Round-Trip Flights from ${userConfig.airport} (${userConfig.travelers} Adults) vs. $${userConfig.flightCap.toLocaleString()} Cap`;
 
   if (typeof Chart === "undefined") return;
 
-  const filtered = state.regionFilter === "all" ? DESTINATIONS : DESTINATIONS.filter((d) => d.region === state.regionFilter);
-  const sorted = [...filtered].sort((a, b) =>
-    state.chartMode === "allin" ? getAllInTotal(a) - getAllInTotal(b) : getGroundTotal(a) - getGroundTotal(b)
-  );
-
-  document.getElementById("cost-chart-title").textContent =
-    state.chartMode === "allin"
-      ? `Cities Ranked by Total Trip Price vs. $${combinedCap.toLocaleString()} Combined Cap`
-      : `Cities Ranked by Ground Cost vs. $${userConfig.groundCap.toLocaleString()} Ground Cap`;
-
-  document.getElementById("flight-chart-title").textContent = `Est. Round-Trip Flights from ${userConfig.airport} (${userConfig.travelers} Adult${userConfig.travelers > 1 ? "s" : ""}) vs. $${userConfig.flightCap.toLocaleString()} Cap`;
-
-  const datasets = [];
-  if (state.chartMode === "allin") {
-    datasets.push({
-      label: `Flights (${userConfig.airport})`,
-      data: sorted.map((d) => getFlightCost(d)),
-      backgroundColor: "#0284C7",
-      borderRadius: 4
-    });
-  }
-  datasets.push(
-    {
-      label: "Best-Fit Stay",
-      data: sorted.map((d) => getStayCost(getStays(d)[getBestFitStayIndex(d)])),
-      backgroundColor: "#0D7A7A",
-      borderRadius: 4
-    },
-    {
-      label: "Food & Drinks",
-      data: sorted.map((d) => getFoodCost(d, getStays(d)[getBestFitStayIndex(d)])),
-      backgroundColor: "#4E6E8E",
-      borderRadius: 4
-    },
-    {
-      label: "Local Transit",
-      data: sorted.map((d) => getTransportCost(d)),
-      backgroundColor: "#C85A32",
-      borderRadius: 4
-    },
-    {
-      label: "Excursions & Tickets",
-      data: sorted.map((d) => getAttractionsCost(d, "mixed")),
-      backgroundColor: "#D97706",
-      borderRadius: 4
-    }
-  );
-
-  const capLineMax = state.chartMode === "allin" ? combinedCap : userConfig.groundCap;
-  const maxVal = Math.max(
-    capLineMax + 300,
-    ...sorted.map((d) => (state.chartMode === "allin" ? getAllInTotal(d) : getGroundTotal(d)) + 200)
-  );
-
-  const costWrap = document.getElementById("cost-chart-wrap");
-  if (costWrap) {
-    costWrap.style.height = Math.max(420, sorted.length * 38) + "px";
+  const sorted = [...DESTINATIONS].sort((a, b) => getAllInTotal(a) - getAllInTotal(b));
+  const chartWrap = document.getElementById("cost-chart-wrap");
+  if (chartWrap) {
+    chartWrap.style.height = Math.max(380, sorted.length * 40 + 90) + "px";
   }
 
   try {
@@ -1266,8 +1203,14 @@ function renderOverview() {
     costChartInstance = new Chart(ctx1, {
       type: "bar",
       data: {
-        labels: sorted.map((d) => `${d.short} (${d.nights}n)`),
-        datasets
+        labels: sorted.map((d) => `${d.short}${d.destAirport ? ` (${d.destAirport})` : ""}`),
+        datasets: [
+          { label: `Flights (${userConfig.airport})`, data: sorted.map((d) => getFlightCost(d)), backgroundColor: "#0F172A", borderRadius: 4 },
+          { label: `Featured Stay (${getRoomsNeeded()} rm)`, data: sorted.map((d) => getStayCost(getStays(d)[getFeaturedStayIndex(d)])), backgroundColor: "#0D7A7A", borderRadius: 4 },
+          { label: "Food & Drinks", data: sorted.map((d) => getFoodCost(d, getStays(d)[getFeaturedStayIndex(d)])), backgroundColor: "#4E6E8E", borderRadius: 4 },
+          { label: "Local Transit", data: sorted.map((d) => getTransportCost(d)), backgroundColor: "#C85A32", borderRadius: 4 },
+          { label: "Attractions (Mixed)", data: sorted.map((d) => getDestAttractionsCost(d, "mixed")), backgroundColor: "#D97706", borderRadius: 4 }
+        ]
       },
       options: {
         indexAxis: "y",
@@ -1279,14 +1222,14 @@ function renderOverview() {
             callbacks: {
               footer: (items) => {
                 const sum = items.reduce((acc, i) => acc + i.parsed.x, 0);
-                return `Total: $${sum.toLocaleString()} ` + (sum <= capLineMax ? `(Within Cap)` : `(Over Cap)`);
+                return `Total All-In Trip: $${sum.toLocaleString()}`;
               }
             }
           }
         },
         scales: {
-          x: { stacked: true, suggestedMax: maxVal, ticks: { callback: (v) => "$" + v.toLocaleString() }, grid: { color: "#E5E7EB" } },
-          y: { stacked: true, grid: { display: false }, ticks: { font: { size: 12, weight: "600" } } }
+          x: { stacked: true, ticks: { callback: (v) => "$" + v.toLocaleString() }, grid: { color: "#E5E7EB" } },
+          y: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } }
         }
       }
     });
@@ -1294,8 +1237,8 @@ function renderOverview() {
     console.warn("costChart error:", err);
   }
 
-  const sortedFlights = [...filtered].sort((a, b) => getFlightCost(a) - getFlightCost(b));
-  const maxFl = Math.max(userConfig.flightCap + 250, ...sortedFlights.map((d) => getFlightCost(d) + 150));
+  const sortedFlights = [...DESTINATIONS].sort((a, b) => getFlightCost(a) - getFlightCost(b));
+  const maxFl = Math.max(userConfig.flightCap + 200, ...sortedFlights.map((d) => getFlightCost(d) + 150));
   try {
     const ctx2 = document.getElementById("flightChart").getContext("2d");
     if (flightChartInstance) flightChartInstance.destroy();
@@ -1304,18 +1247,8 @@ function renderOverview() {
       data: {
         labels: sortedFlights.map((d) => d.short + (isNonstopFromSelected(d) ? " (NS)" : "")),
         datasets: [
-          {
-            label: `Est. Flights from ${userConfig.airport}`,
-            data: sortedFlights.map((d) => getFlightCost(d)),
-            backgroundColor: sortedFlights.map((d) => (getFlightCost(d) <= userConfig.flightCap ? "#0D7A7A" : "#C85A32")),
-            borderRadius: 4
-          },
-          {
-            label: "Remaining Flight Budget",
-            data: sortedFlights.map((d) => Math.max(0, userConfig.flightCap - getFlightCost(d))),
-            backgroundColor: "#CBD5E1",
-            borderRadius: 4
-          }
+          { label: `Est. Flights from ${userConfig.airport}`, data: sortedFlights.map((d) => getFlightCost(d)), backgroundColor: sortedFlights.map((d) => getFlightCost(d) <= userConfig.flightCap ? "#0D7A7A" : "#C85A32"), borderRadius: 4 },
+          { label: "Remaining Flight Cap", data: sortedFlights.map((d) => Math.max(0, userConfig.flightCap - getFlightCost(d))), backgroundColor: "#CBD5E1", borderRadius: 4 }
         ]
       },
       options: {
@@ -1323,7 +1256,7 @@ function renderOverview() {
         maintainAspectRatio: false,
         plugins: { legend: { position: "top", labels: { boxWidth: 12, font: { size: 12 } } } },
         scales: {
-          x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 } } },
+          x: { stacked: true, grid: { display: false }, ticks: { font: { size: 11 }, maxRotation: 35, minRotation: 15 } },
           y: { stacked: true, suggestedMax: maxFl, ticks: { callback: (v) => "$" + v.toLocaleString() }, grid: { color: "#E5E7EB" } }
         }
       }
@@ -1333,12 +1266,11 @@ function renderOverview() {
   }
 }
 
-// ==================== 6. DROPDOWNS & GALLERY (3 STAYS / CITY) ====================
 function populateDropdowns() {
   if (!DESTINATIONS.length) return;
   const itinSel = document.getElementById("itin-dest-select");
   itinSel.innerHTML = DESTINATIONS.map((d) =>
-    `<option value="${d.id}">${d.name} (All-In ~$${getAllInTotal(d).toLocaleString()})</option>`
+    `<option value="${d.id}">${d.name} (Total ~$${getAllInTotal(d).toLocaleString()})</option>`
   ).join("");
   if (!DESTINATIONS.some((d) => d.id === state.selectedDestId)) state.selectedDestId = DESTINATIONS[0].id;
   itinSel.value = state.selectedDestId;
@@ -1351,49 +1283,53 @@ function populateDropdowns() {
 }
 
 function populateStayDropdown() {
+  if (!DESTINATIONS.length) return;
   const d = DESTINATIONS.find((x) => x.id === state.selectedDestId) || DESTINATIONS[0];
-  if (!d) return;
   const stays = getStays(d);
   const staySel = document.getElementById("itin-stay-select");
-  staySel.innerHTML = stays.map((s, idx) => {
-    const tag = s.type === "airbnb" ? "Airbnb" : s.type === "resort" ? (isStayAllInclusive(s) ? "All-Inclusive" : "Resort") : "Hotel";
-    return `<option value="${idx}">[${tag}] ${s.name} ($${getStayCost(s).toLocaleString()})</option>`;
-  }).join("");
-  if (state.selectedStayIdx >= stays.length) state.selectedStayIdx = getBestFitStayIndex(d);
+  staySel.innerHTML = stays.map((s, idx) =>
+    `<option value="${idx}">${s.name} ($${getStayCost(s).toLocaleString()})</option>`
+  ).join("");
+  if (state.selectedStayIdx >= stays.length) state.selectedStayIdx = 0;
   staySel.value = String(state.selectedStayIdx);
 }
 
 function renderGallery() {
   const container = document.getElementById("gallery-grid");
-  const cards = [];
+  let cards = [];
 
   DESTINATIONS.forEach((d) => {
     if (state.galleryDest !== "all" && d.id !== state.galleryDest) return;
     const ti = d.transitIntel;
     const fl = getFlightCost(d);
-    const bestIdx = getBestFitStayIndex(d);
-    getStays(d).forEach((s, idx) => {
+    const flUrl = buildFlightsUrl(d);
+    const stays = getStays(d);
+    stays.forEach((s, idx) => {
       if (state.galleryFilter !== "all" && s.type !== state.galleryFilter) return;
       const numRating = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 0;
       if (state.galleryTopOnly && numRating < 4.7) return;
-      const typeLabel = s.type === "airbnb" ? "Airbnb / Rental" : s.type === "resort" ? (isStayAllInclusive(s) ? "All-Inclusive" : "Resort") : "Boutique Hotel";
-      const badgeCls = s.type === "resort" ? "bg-slate-900/85" : s.type === "airbnb" ? "bg-teal-800/90" : "bg-sky-800/90";
-      const groundWithStay = getGroundTotal(d, idx);
-      const fitsCap = groundWithStay <= userConfig.groundCap;
+      const typeLabel = s.type === "airbnb" ? "Airbnb / Rental" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive Resort" : "Resort") : "Boutique Hotel");
+      const badgeCls = s.type === "resort" ? "bg-slate-900/85" : (s.type === "airbnb" ? "bg-teal-800/90" : "bg-sky-800/90");
+      const stayUrl = buildStayUrl(d, s);
+      const platform = getStayPlatformLabel(s);
       cards.push(`
-        <article class="bg-white rounded-2xl border ${idx === bestIdx ? "border-teal-500 ring-1 ring-teal-100" : "border-slate-200"} overflow-hidden shadow-sm flex flex-col">
+        <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm flex flex-col">
           <div class="relative h-44 bg-slate-200 overflow-hidden">
-            <img src="${s.img || d.img}" alt="${s.name}" onerror="this.onerror=null;this.src='${placeholderImg(d.short)}'" class="w-full h-full object-cover">
+            <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="block w-full h-full">
+              <img src="${s.img || d.img}" alt="${s.name}" onerror="this.onerror=null;this.src='${placeholderImg(d.short)}'" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+            </a>
             <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-xs font-bold ${badgeCls} text-white">${typeLabel}</span>
-            <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full text-xs font-bold bg-white/95 text-slate-900">${d.short}</span>
+            <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full text-xs font-bold bg-white/90 text-slate-900">${d.short}</span>
           </div>
           <div class="p-4 flex-1 flex flex-col justify-between gap-3">
             <div>
-              <div class="flex items-center justify-between gap-2 text-xs font-semibold text-slate-500">
-                <span>${s.rating} · ${userConfig.airport} Flights ~$${fl.toLocaleString()}</span>
-                <span class="${fitsCap ? "text-emerald-700" : "text-orange-700"} font-bold">${fitsCap ? "Fits Cap" : "Over Cap"}</span>
+              <div class="flex flex-wrap items-center justify-between gap-1 text-xs">
+                <span class="font-semibold text-slate-500">${s.rating}</span>
+                <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-900 border border-sky-200 font-bold hover:bg-sky-100 transition">✈ ${userConfig.airport} ~$${fl.toLocaleString()} ↗</a>
               </div>
-              <h3 class="font-bold text-slate-900 text-sm leading-snug mt-0.5">${s.name}</h3>
+              <h3 class="font-bold text-slate-900 text-sm leading-snug mt-1">
+                <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="hover:text-teal-700 hover:underline">${s.name}</a>
+              </h3>
               <p class="text-xs text-slate-600 mt-1.5">${s.highlight}</p>
               ${ti ? `<div class="mt-2 p-2 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700"><span class="font-bold text-emerald-700">${ti.label}</span><br>${ti.airportToStay}</div>` : ""}
             </div>
@@ -1404,7 +1340,7 @@ function renderGallery() {
               </div>
               <div class="flex gap-1.5">
                 <button type="button" data-open-dest="${d.id}" data-open-stay="${idx}" class="open-itin-btn px-2.5 py-1.5 rounded-lg bg-teal-50 text-teal-800 border border-teal-200 text-xs font-semibold hover:bg-teal-100 transition">Itinerary</button>
-                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-teal-700 transition">Live Price ↗</a>
+                <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-semibold hover:bg-teal-700 transition">Open on ${platform} ↗</a>
               </div>
             </div>
           </div>
@@ -1425,7 +1361,45 @@ function renderGallery() {
   });
 }
 
-// ==================== 7. WOULD YOU RATHER MATCHMAKER ====================
+function getStayTraits(dest, stay) {
+  const txt = (stay.name + " " + stay.highlight + " " + stay.priceType).toLowerCase();
+  const stays = getStays(dest);
+  const minCost = Math.min(...stays.map((x) => getStayCost(x)));
+  return {
+    scenicView: /view|ocean|volcano|rooftop|balcony|terrace|sunset|beachfront/i.test(txt),
+    highPrivacy: /private|cabin|villa|bungalow|loft|suite|penthouse/i.test(txt) || stay.type === "airbnb",
+    budgetSaver: getStayCost(stay) <= minCost + 150,
+    kitchenAirbnb: stay.type === "airbnb" || /kitchen|apartment|loft/i.test(txt),
+    hotelPerks: stay.type === "hotel" || stay.type === "resort" || /breakfast|boutique|spa|all-inclusive/i.test(txt),
+    poolWater: /pool|jacuzzi|hot tub|beach|waterfront|resort/i.test(txt),
+    walkableHub: /walk|centro|old town|plaza|historic|romántica|chiado|baixa/i.test(txt)
+  };
+}
+
+function getBestMatchedStayForDest(dest, stayPrefs) {
+  const stays = getStays(dest);
+  if (!stayPrefs || Object.keys(stayPrefs).length === 0) {
+    const idx = getFeaturedStayIndex(dest);
+    return { stay: stays[idx], stayIdx: idx, badges: [] };
+  }
+  let bestIdx = 0, bestScore = -999, bestBadges = [];
+  const lblMap = { scenicView: "Scenic Views", highPrivacy: "High Privacy", budgetSaver: "Best Value", kitchenAirbnb: "Airbnb / Kitchen", hotelPerks: "Hotel / Resort Perks", poolWater: "Pool / Beach", walkableHub: "Walkable Hub" };
+
+  stays.forEach((s, idx) => {
+    const tr = getStayTraits(dest, s);
+    let sc = 0;
+    const matchedLabels = [];
+    Object.keys(stayPrefs).forEach((k) => {
+      if (tr[k] && stayPrefs[k] > 0) { sc += stayPrefs[k] * 3; if (lblMap[k]) matchedLabels.push(lblMap[k]); }
+    });
+    if (getGroundTotal(dest, idx) <= userConfig.groundCap) sc += 8;
+    const rNum = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 4.5;
+    sc += (rNum - 4.4) * 6;
+    if (sc > bestScore) { bestScore = sc; bestIdx = idx; bestBadges = [...new Set(matchedLabels)].slice(0, 3); }
+  });
+  return { stay: stays[bestIdx], stayIdx: bestIdx, badges: bestBadges };
+}
+
 function renderQuiz() {
   const stage = document.getElementById("quiz-stage");
   const results = document.getElementById("quiz-results");
@@ -1452,7 +1426,7 @@ function renderQuiz() {
           <p class="text-sm text-slate-600 mt-1">${qObj.b.desc}</p>
         </button>
       </div>
-      ${state.quizStep > 0 ? '<button type="button" id="quiz-back-btn" class="mt-5 text-xs font-semibold text-slate-500 hover:text-slate-800">← Back to previous question</button>' : ""}
+      ${state.quizStep > 0 ? '<button type="button" id="quiz-back-btn" class="mt-5 text-xs font-semibold text-slate-500 hover:text-slate-800">← Back to previous question</button>' : ''}
     `;
 
     stage.querySelectorAll(".wyr-choice").forEach((btn) => {
@@ -1469,71 +1443,71 @@ function renderQuiz() {
     results.classList.remove("hidden");
     progress.style.width = "100%";
 
-    let preferredStayType = null;
+    const stayPrefs = {};
     state.quizAnswers.forEach((ans, idx) => {
-      const st = WYR_QUESTIONS[idx][ans]?.stayType;
-      if (st) preferredStayType = st;
+      const sw = WYR_QUESTIONS[idx][ans].stayWeights;
+      if (sw) Object.keys(sw).forEach((k) => { stayPrefs[k] = (stayPrefs[k] || 0) + sw[k]; });
     });
 
     const scored = DESTINATIONS.map((d) => {
       let score = 50;
       state.quizAnswers.forEach((ans, idx) => {
-        const w = WYR_QUESTIONS[idx][ans]?.weights || {};
-        Object.keys(w).forEach((k) => { if (d.tags && d.tags[k]) score += w[k] * 4; });
+        const w = WYR_QUESTIONS[idx][ans].weights || {};
+        Object.keys(w).forEach((k) => { if (d.tags && d.tags[k]) score += w[k] * 3.5; });
       });
-      const stays = getStays(d);
-      let stayIdx = getBestFitStayIndex(d);
-      if (preferredStayType) {
-        const prefIdx = stays.findIndex((s) => s.type === preferredStayType);
-        if (prefIdx >= 0) stayIdx = prefIdx;
-      }
-      if (getGroundTotal(d, stayIdx) <= userConfig.groundCap) score += 8;
-      if (getFlightCost(d) <= userConfig.flightCap) score += 6;
-      return { dest: d, score, stayIdx, stay: stays[stayIdx] || stays[0] };
+      const matchedStay = getBestMatchedStayForDest(d, stayPrefs);
+      if (getGroundTotal(d, matchedStay.stayIdx) <= userConfig.groundCap) score += 6;
+      if (getFlightCost(d) <= userConfig.flightCap) score += 4;
+      if (isNonstopFromSelected(d)) score += 3;
+      return { dest: d, score, matchedStay };
     }).sort((a, b) => b.score - a.score);
 
     const top3 = scored.slice(0, 3);
     const maxScore = Math.max(top3[0]?.score || 1, 1);
     state.lastQuizRanked = scored.slice(0, 4).map((item, i) => ({
       id: item.dest.id,
-      pct: Math.min(99, Math.max(76, Math.round((item.score / maxScore) * 97 - i * 3))),
-      stayIdx: item.stayIdx
+      pct: Math.min(99, Math.max(75, Math.round((item.score / maxScore) * 97 - i * 3))),
+      stayIdx: item.matchedStay.stayIdx,
+      badges: item.matchedStay.badges
     }));
     state.compareIds = state.lastQuizRanked.slice(0, 3).map((x) => x.id);
 
     results.innerHTML = `
       <div class="p-4 rounded-xl bg-teal-50 border border-teal-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
         <div>
-          <p class="text-sm font-bold text-teal-900">Your Top 3 Matches from ${userConfig.airport} (${userConfig.startDate} → ${userConfig.endDate})</p>
-          <p class="text-xs text-teal-800 mt-0.5">Matched with your preferred stay type and budget tier.</p>
+          <p class="text-sm font-bold text-teal-900">Your Top 3 Matches (${DATA_META.budgetTier} Tier)</p>
+          <p class="text-xs text-teal-800 mt-0.5">Paired with the exact property and direct booking links for your dates.</p>
         </div>
-        <button type="button" id="quiz-open-compare" class="shrink-0 px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition">Compare Top 3 →</button>
+        <button type="button" id="quiz-open-compare" class="shrink-0 px-4 py-2 rounded-xl bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition shadow-sm">Compare Top 3 Side-by-Side →</button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         ${top3.map((item, i) => {
-          const d = item.dest, s = item.stay;
+          const d = item.dest, ms = item.matchedStay, s = ms.stay;
           const pct = Math.min(99, Math.max(76, Math.round((item.score / maxScore) * 97 - i * 3)));
-          const allIn = getAllInTotal(d, item.stayIdx);
+          const tot = getAllInTotal(d, ms.stayIdx), fl = getFlightCost(d);
+          const stayUrl = buildStayUrl(d, s);
+          const flUrl = buildFlightsUrl(d);
           return `
-            <div class="rounded-2xl border ${i === 0 ? "border-teal-600 ring-2 ring-teal-100" : "border-slate-200"} overflow-hidden bg-white flex flex-col">
+            <div class="rounded-2xl border ${i === 0 ? 'border-teal-600 ring-2 ring-teal-100' : 'border-slate-200'} overflow-hidden bg-white flex flex-col">
               <div class="relative h-36">
-                <img src="${s?.img || d.img}" alt="${d.name}" onerror="this.onerror=null;this.src='${placeholderImg(d.short)}'" class="w-full h-full object-cover">
-                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-xs font-extrabold ${i === 0 ? "bg-teal-700 text-white" : "bg-slate-900/80 text-white"}">#${i + 1} · ${pct}%</span>
+                <img src="${s.img || d.img}" alt="${d.name}" onerror="this.onerror=null;this.src='${placeholderImg(d.short)}'" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full text-xs font-extrabold ${i === 0 ? 'bg-teal-700 text-white' : 'bg-slate-900/80 text-white'}">#${i + 1} Match · ${pct}%</span>
               </div>
               <div class="p-4 flex-1 flex flex-col justify-between gap-3">
                 <div class="space-y-2">
                   <div>
                     <h4 class="font-bold text-slate-900 text-base">${d.name}</h4>
-                    <p class="text-xs text-slate-500">Flights ~$${getFlightCost(d).toLocaleString()} · ${d.temp}</p>
+                    <p class="text-xs text-slate-500"><a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="text-sky-700 font-bold hover:underline">✈ ${userConfig.airport}: ~$${fl.toLocaleString()} ↗</a> · ${d.temp}</p>
                   </div>
                   <div class="p-2.5 rounded-xl bg-teal-50/70 border border-teal-200 text-xs">
-                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-teal-800">Matched Stay</p>
-                    <p class="font-bold text-slate-900 mt-0.5">${s?.name || "Top Stay"} (${s?.rating || "4.7★"})</p>
-                    <p class="text-[11px] text-slate-600 mt-0.5">$${getStayCost(s).toLocaleString()} · ${s?.highlight || ""}</p>
+                    <p class="text-[10px] font-extrabold uppercase tracking-wider text-teal-800">Best-Matched Stay</p>
+                    <p class="font-bold text-slate-900 mt-0.5"><a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-800 hover:underline">${s.name} ↗</a> (${s.rating})</p>
+                    <p class="text-[11px] text-slate-600 mt-0.5">$${getStayCost(s).toLocaleString()} · ${s.highlight}</p>
+                    ${ms.badges.length ? `<div class="flex flex-wrap gap-1 mt-1.5">${ms.badges.map((b) => `<span class="px-1.5 py-0.5 rounded bg-white text-teal-900 border border-teal-200 text-[10px] font-bold">${b}</span>`).join("")}</div>` : ""}
                   </div>
-                  <p class="text-xs font-extrabold text-teal-800">All-In Est.: $${allIn.toLocaleString()}</p>
+                  <p class="text-xs font-bold text-slate-900">Est. All-In Trip: ~$${tot.toLocaleString()}</p>
                 </div>
-                <button type="button" data-pick-dest="${d.id}" data-pick-stay="${item.stayIdx}" class="quiz-open-itin w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-teal-700 transition">View AI Itinerary →</button>
+                <button type="button" data-pick-dest="${d.id}" data-pick-stay="${ms.stayIdx}" class="quiz-open-itin w-full py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-teal-700 transition">Open AI Itinerary →</button>
               </div>
             </div>
           `;
@@ -1555,19 +1529,18 @@ function renderQuiz() {
   if (window.lucide) lucide.createIcons();
 }
 
-// ==================== 8. TOP PICKS & COMPARE ====================
 function renderSummary() {
   if (!DESTINATIONS.length) return;
-  const bestVal = [...DESTINATIONS].sort((a, b) => getAllInTotal(a) - getAllInTotal(b))[0];
+  const bestAllIn = [...DESTINATIONS].sort((a, b) => getAllInTotal(a) - getAllInTotal(b))[0];
   const lowFlight = [...DESTINATIONS].sort((a, b) => getFlightCost(a) - getFlightCost(b))[0];
-  const topUpscale = [...DESTINATIONS].sort((a, b) => getGroundTotal(b) - getGroundTotal(a))[0];
-  const bestTransit = [...DESTINATIONS].sort((a, b) => (b.transitIntel?.score || 0) - (a.transitIntel?.score || 0))[0];
+  const bestBeach = DESTINATIONS.filter((d) => d.tags && d.tags.warmWater).sort((a, b) => getAllInTotal(a) - getAllInTotal(b))[0] || DESTINATIONS[0];
+  const bestUpgrade = [...DESTINATIONS].sort((a, b) => getGroundTotal(b) - getGroundTotal(a))[0];
 
   const topCategories = [
-    { badge: "Lowest All-In Price", d: bestVal, color: "bg-teal-50 border-teal-200", text: "text-teal-900", why: `All-in ~$${getAllInTotal(bestVal).toLocaleString()} (Flights $${getFlightCost(bestVal).toLocaleString()} + Ground $${getGroundTotal(bestVal).toLocaleString()}).` },
-    { badge: `Cheapest from ${userConfig.airport}`, d: lowFlight, color: "bg-sky-50 border-sky-200", text: "text-sky-900", why: `Flights ~$${getFlightCost(lowFlight).toLocaleString()} for ${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""}.` },
-    { badge: "Best Budget-Tier Splurge", d: topUpscale, color: "bg-amber-50 border-amber-200", text: "text-amber-900", why: `${getStays(topUpscale)[getBestFitStayIndex(topUpscale)]?.name || ""} · Ground ~$${getGroundTotal(topUpscale).toLocaleString()}.` },
-    { badge: "Easiest Transit", d: bestTransit, color: "bg-indigo-50 border-indigo-200", text: "text-indigo-900", why: `${bestTransit.transitIntel?.label || "Walkable"} · ${bestTransit.temp}.` }
+    { badge: "Lowest Total Trip", d: bestAllIn, color: "bg-teal-50 border-teal-200", text: "text-teal-900", why: `All-in ~$${getAllInTotal(bestAllIn).toLocaleString()} (${userConfig.airport} flights $${getFlightCost(bestAllIn).toLocaleString()} + ground $${getGroundTotal(bestAllIn).toLocaleString()}).` },
+    { badge: `Cheapest Flights (${userConfig.airport})`, d: lowFlight, color: "bg-sky-50 border-sky-200", text: "text-sky-900", why: `Est. $${getFlightCost(lowFlight).toLocaleString()} round-trip via ${lowFlight.airline || "major carriers"}.` },
+    { badge: "Top Warm-Water Escape", d: bestBeach, color: "bg-emerald-50 border-emerald-200", text: "text-emerald-900", why: `${bestBeach.temp} · ${getStays(bestBeach)[getFeaturedStayIndex(bestBeach)].name}.` },
+    { badge: `Best ${DATA_META.budgetTier} Splurge`, d: bestUpgrade, color: "bg-amber-50 border-amber-200", text: "text-amber-900", why: `Uses your cap for ${getStays(bestUpgrade)[getFeaturedStayIndex(bestUpgrade)].name}.` }
   ];
 
   const picksGrid = document.getElementById("top-picks-grid");
@@ -1579,7 +1552,7 @@ function renderSummary() {
         <p class="text-xs text-slate-700 mt-1">${c.why}</p>
       </div>
       <div class="pt-2 border-t border-black/5 flex items-center justify-between">
-        <span class="text-xs font-extrabold text-slate-900">~$${getAllInTotal(c.d).toLocaleString()} all-in</span>
+        <a href="${buildFlightsUrl(c.d)}" target="_blank" rel="noopener noreferrer" class="text-xs font-extrabold text-slate-900 hover:text-teal-700 hover:underline">Flights ↗</a>
         <button type="button" data-sum-itin="${c.d.id}" class="sum-open-itin text-xs font-bold text-teal-800 hover:underline">Itinerary →</button>
       </div>
     </div>
@@ -1588,8 +1561,7 @@ function renderSummary() {
   picksGrid.querySelectorAll(".sum-open-itin").forEach((btn) => {
     btn.addEventListener("click", () => {
       state.selectedDestId = btn.dataset.sumItin;
-      const dest = DESTINATIONS.find((x) => x.id === state.selectedDestId);
-      state.selectedStayIdx = dest ? getBestFitStayIndex(dest) : 0;
+      state.selectedStayIdx = getFeaturedStayIndex(DESTINATIONS.find((x) => x.id === state.selectedDestId) || DESTINATIONS[0]);
       document.getElementById("itin-dest-select").value = state.selectedDestId;
       populateStayDropdown();
       switchTab("itinerary");
@@ -1603,7 +1575,8 @@ function renderSummary() {
   document.getElementById("compare-count").textContent = String(state.compareIds.length);
   pillWrap.innerHTML = DESTINATIONS.map((d) => {
     const active = state.compareIds.includes(d.id);
-    return `<button type="button" data-cmp-id="${d.id}" class="cmp-pill px-2.5 py-1 rounded-full text-xs font-semibold border transition ${active ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-300 hover:border-teal-600"}">${d.short}</button>`;
+    const matchObj = state.lastQuizRanked.find((x) => x.id === d.id);
+    return `<button type="button" data-cmp-id="${d.id}" class="cmp-pill px-2.5 py-1 rounded-full text-xs font-semibold border transition ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:border-teal-600'}">${d.short}${matchObj ? ' (' + matchObj.pct + '%)' : ''}</button>`;
   }).join("");
 
   pillWrap.querySelectorAll(".cmp-pill").forEach((btn) => {
@@ -1624,48 +1597,52 @@ function renderSummary() {
   grid.innerHTML = state.compareIds.map((id) => {
     const d = DESTINATIONS.find((x) => x.id === id);
     if (!d) return "";
-    const stayIdx = getBestFitStayIndex(d);
+    const matchObj = state.lastQuizRanked.find((x) => x.id === d.id);
+    const stayIdx = (matchObj && typeof matchObj.stayIdx === "number") ? matchObj.stayIdx : getFeaturedStayIndex(d);
     const stays = getStays(d);
     const s = stays[stayIdx] || stays[0];
+    const stayUrl = buildStayUrl(d, s);
+    const flUrl = buildFlightsUrl(d);
     const gr = getGroundTotal(d, stayIdx);
     const fl = getFlightCost(d);
-    const underCap = gr <= userConfig.groundCap;
+    const allIn = fl + gr;
+    const underGround = gr <= userConfig.groundCap;
     const flDiff = userConfig.flightCap - fl;
     return `
-      <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-sm flex flex-col justify-between">
+      <div class="rounded-2xl border ${matchObj ? 'border-teal-500 ring-1 ring-teal-200' : 'border-slate-200'} bg-white overflow-hidden shadow-sm flex flex-col justify-between">
         <div>
           <div class="relative h-36 bg-slate-200">
             <img src="${d.img}" alt="${d.name}" onerror="this.onerror=null;this.src='${placeholderImg(d.short)}'" class="w-full h-full object-cover">
-            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-900/80 text-white">${d.region}</span>
-            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-xs font-bold ${underCap ? "bg-emerald-100 text-emerald-900" : "bg-orange-100 text-orange-900"}">${underCap ? "Fits Ground Cap" : "Over Cap"}</span>
+            <span class="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full text-xs font-extrabold ${matchObj ? 'bg-teal-700' : 'bg-slate-900/80'} text-white">${matchObj ? 'Quiz Match · ' + matchObj.pct + '%' : d.region}</span>
+            <span class="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full text-xs font-bold bg-white/95 text-slate-900">All-In $${allIn.toLocaleString()}</span>
           </div>
           <div class="p-4 space-y-3 text-xs">
             <div>
               <h3 class="text-base font-extrabold text-slate-900">${d.name}</h3>
               <p class="text-slate-500">${d.temp} · ${d.nights} nights · ${stays.length} stays</p>
-              <p class="text-slate-700 mt-2 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">${d.summary || ""}</p>
+              <p class="text-slate-700 mt-2 leading-relaxed bg-slate-50 p-2.5 rounded-xl border border-slate-100">${d.summary || ''}</p>
             </div>
             <div class="grid grid-cols-2 gap-2 text-center">
-              <div class="p-2 rounded-xl bg-slate-50 border border-slate-100">
-                <p class="text-[10px] text-slate-500 uppercase font-bold">${userConfig.airport} Flights</p>
+              <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="block p-2 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition">
+                <p class="text-[10px] text-slate-500 uppercase font-bold">✈ ${userConfig.airport} Flights ↗</p>
                 <p class="text-sm font-extrabold text-slate-900">$${fl.toLocaleString()}</p>
-                <p class="text-[10px] ${flDiff >= 0 ? "text-teal-700" : "text-orange-700"}">${flDiff >= 0 ? "$" + flDiff + " under cap" : "+$" + Math.abs(flDiff) + " over"}</p>
-              </div>
-              <div class="p-2 rounded-xl ${underCap ? "bg-teal-50 border border-teal-200" : "bg-orange-50 border border-orange-200"}">
-                <p class="text-[10px] uppercase font-bold ${underCap ? "text-teal-800" : "text-orange-800"}">Ground Total</p>
-                <p class="text-sm font-extrabold ${underCap ? "text-teal-900" : "text-orange-900"}">$${gr.toLocaleString()}</p>
-                <p class="text-[10px] text-slate-600">Stay $${getStayCost(s).toLocaleString()} + All</p>
-              </div>
+                <p class="text-[10px] ${flDiff >= 0 ? 'text-teal-700' : 'text-orange-700'}">${flDiff >= 0 ? '$' + flDiff + ' under cap' : '+$' + Math.abs(flDiff) + ' over'}</p>
+              </a>
+              <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="block p-2 rounded-xl ${underGround ? 'bg-teal-50 border border-teal-200 hover:border-teal-500' : 'bg-orange-50 border border-orange-200'} transition">
+                <p class="text-[10px] uppercase font-bold ${underGround ? 'text-teal-800' : 'text-orange-800'}">Ground + Stay ↗</p>
+                <p class="text-sm font-extrabold ${underGround ? 'text-teal-900' : 'text-orange-900'}">$${gr.toLocaleString()}</p>
+                <p class="text-[10px] text-slate-600">Stay $${getStayCost(s).toLocaleString()}</p>
+              </a>
             </div>
             <div class="space-y-1.5 pt-2 border-t border-slate-100">
-              <p><strong class="text-slate-900">Best-Fit Stay:</strong> <a href="${s?.url || "#"}" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">${s?.name || "Stay"}</a> (${s?.rating || ""})</p>
-              ${d.transitIntel ? `<div class="p-2 rounded-xl bg-emerald-50 border border-emerald-200"><p class="font-bold text-emerald-900">${d.transitIntel.label}</p><p class="text-slate-700 mt-0.5">${d.transitIntel.airportToStay}</p></div>` : ""}
+              <p><strong class="text-slate-900">Featured Stay:</strong> <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">${s.name} ↗</a> (${s.rating})</p>
+              <p class="text-[11px] text-slate-600"><strong>Airlines:</strong> ${d.airline || 'Major Carriers'} · <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="text-sky-700 underline font-semibold">Check Google Flights ↗</a></p>
             </div>
           </div>
         </div>
         <div class="p-4 pt-0 flex gap-2">
-          <a href="${buildFlightsUrl(d)}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-teal-50 text-teal-900 border border-teal-200 text-xs font-bold hover:bg-teal-100 transition">Flights ↗</a>
-          <button type="button" data-cmp-itin="${d.id}" data-cmp-stay="${stayIdx}" class="cmp-open-itin flex-1 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-teal-700 transition">View Itinerary →</button>
+          <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-2 rounded-xl bg-teal-50 text-teal-900 border border-teal-200 text-xs font-bold hover:bg-teal-100 transition">${getStayPlatformLabel(s)} ↗</a>
+          <button type="button" data-cmp-itin="${d.id}" data-cmp-stay="${stayIdx}" class="cmp-open-itin flex-1 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-teal-700 transition">Open Itinerary →</button>
         </div>
       </div>
     `;
@@ -1682,12 +1659,13 @@ function renderSummary() {
   });
 }
 
-// ==================== 9. AI ITINERARIES ====================
 function renderItinerary() {
+  if (!DESTINATIONS.length) return;
   const d = DESTINATIONS.find((x) => x.id === state.selectedDestId) || DESTINATIONS[0];
-  if (!d) return;
   const stays = getStays(d);
   const s = stays[state.selectedStayIdx] || stays[0];
+  const stayUrl = buildStayUrl(d, s);
+  const flUrl = buildFlightsUrl(d);
   const out = document.getElementById("itinerary-output");
 
   document.querySelectorAll(".pace-btn").forEach((btn) => {
@@ -1708,54 +1686,54 @@ function renderItinerary() {
   const finalGround = stayAdj + itemizedTransport + itemizedAttractions + foodBudget;
   const fl = getFlightCost(d);
   const underCap = finalGround <= userConfig.groundCap;
-  const paceLabel = state.itinPace === "relaxing" ? "Relaxing" : state.itinPace === "attractions" ? "Attraction-Packed" : "Mixed Pace";
+  const paceLabel = state.itinPace === "relaxing" ? "Relaxing & Slow-Paced" : (state.itinPace === "attractions" ? "Attraction-Focused" : "Mixed (Balanced)");
 
   out.innerHTML = `
     <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm grid grid-cols-1 lg:grid-cols-12">
       <div class="lg:col-span-5 h-56 lg:h-auto bg-slate-200">
-        <img src="${s?.img || d.img}" alt="${s?.name || d.name}" onerror="this.onerror=null;this.src='${placeholderImg(d.short)}'" class="w-full h-full object-cover">
+        <img src="${s.img || d.img}" alt="${s.name}" onerror="this.onerror=null;this.src='${placeholderImg(d.short)}'" class="w-full h-full object-cover">
       </div>
       <div class="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
         <div>
           <div class="flex flex-wrap items-center gap-2 mb-2">
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">${paceLabel} · ${DATA_META.budgetTier}</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-800">${paceLabel}</span>
             <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-700">${d.temp} · ${d.nights} Nights</span>
-            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${underCap ? "bg-emerald-100 text-emerald-800" : "bg-orange-100 text-orange-800"}">${underCap ? "Fits Under $" + userConfig.groundCap.toLocaleString() + " Cap" : "+$" + (finalGround - userConfig.groundCap).toLocaleString() + " Over Cap"}</span>
+            <span class="px-2.5 py-1 rounded-full text-xs font-bold ${underCap ? 'bg-emerald-100 text-emerald-800' : 'bg-orange-100 text-orange-800'}">${underCap ? 'Fits Under $' + userConfig.groundCap.toLocaleString() + ' Ground Cap' : '$' + (finalGround - userConfig.groundCap).toLocaleString() + ' Over Ground Cap'}</span>
           </div>
           <h2 class="text-2xl font-extrabold text-slate-900">${d.name}</h2>
-          <p class="text-sm text-slate-700 mt-1"><strong>Selected Stay:</strong> <a href="${s?.url || "#"}" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">${s?.name || ""}</a> (${s?.rating || ""}) — ${s?.highlight || ""}</p>
-          <p class="text-xs text-slate-600 mt-1.5"><strong>Flights &amp; Dining:</strong> ${d.flightNote || ""}. ${d.foodNote || ""}</p>
+          <p class="text-sm text-slate-700 mt-1"><strong>Selected Stay:</strong> <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">${s.name} ↗</a> (${s.rating}) — ${s.highlight}</p>
+          <p class="text-xs text-slate-600 mt-1.5"><strong>Airlines:</strong> ${d.airline || 'Major Carriers'} · <strong>Food &amp; Transit:</strong> ${d.foodNote} ${d.transportMode}</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <a href="${buildFlightsUrl(d)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-teal-700 transition">Verify Live ${userConfig.airport} Flights ↗</a>
-            <a href="${s?.url || "#"}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-teal-50 text-teal-900 border border-teal-200 text-xs font-bold hover:bg-teal-100 transition">Verify Live Stay Rates ↗</a>
+            <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-teal-700 transition">Verify ${userConfig.airport} → ${d.destAirport || d.short} Flights on Google Flights ↗</a>
+            <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-teal-600 text-white text-xs font-bold hover:bg-teal-500 transition">Open Stay on ${getStayPlatformLabel(s)} ↗</a>
           </div>
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 pt-4 border-t border-slate-100 text-center">
-          <div class="p-2.5 rounded-xl bg-slate-50">
-            <p class="text-[11px] text-slate-500">${userConfig.airport} Flights</p>
+          <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="block p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition">
+            <p class="text-[11px] text-slate-500 font-semibold">✈ ${userConfig.airport} Flights ↗</p>
             <p class="text-base font-extrabold text-slate-900">$${fl.toLocaleString()}</p>
-            <p class="text-[11px] text-slate-500">${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""}</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-50">
-            <p class="text-[11px] text-slate-500">Lodging</p>
+            <p class="text-[11px] text-slate-500">${userConfig.travelers} adults</p>
+          </a>
+          <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="block p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-teal-400 transition">
+            <p class="text-[11px] text-slate-500 font-semibold">Lodging ↗</p>
             <p class="text-base font-extrabold text-teal-800">$${stayAdj.toLocaleString()}</p>
-            <p class="text-[11px] text-slate-500">${getRoomsNeeded()} room${getRoomsNeeded() > 1 ? "s" : ""}</p>
-          </div>
-          <div class="p-2.5 rounded-xl bg-slate-50">
+            <p class="text-[11px] text-slate-500">${getRoomsNeeded()} rm</p>
+          </a>
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
             <p class="text-[11px] text-slate-500">Est. Food</p>
             <p class="text-base font-extrabold text-slate-900">$${foodBudget.toLocaleString()}</p>
-            <p class="text-[11px] text-slate-500">${isStayAllInclusive(s) ? "Included" : DATA_META.budgetTier}</p>
+            <p class="text-[11px] text-slate-500">${foodBudget === 0 ? 'All-Inclusive' : DATA_META.budgetTier}</p>
           </div>
           <div class="p-2.5 rounded-xl bg-amber-50/70 border border-amber-200">
             <p class="text-[11px] text-amber-900 font-semibold">Transit + Tix</p>
             <p class="text-base font-extrabold text-amber-900">$${(itemizedTransport + itemizedAttractions).toLocaleString()}</p>
             <p class="text-[11px] text-amber-800">$${itemizedTransport} + $${itemizedAttractions}</p>
           </div>
-          <div class="col-span-2 sm:col-span-1 p-2.5 rounded-xl ${underCap ? "bg-teal-50 border border-teal-200" : "bg-orange-50 border border-orange-200"}">
-            <p class="text-[11px] ${underCap ? "text-teal-800" : "text-orange-800"} font-semibold">Ground Total</p>
-            <p class="text-base font-extrabold ${underCap ? "text-teal-900" : "text-orange-900"}">$${finalGround.toLocaleString()}</p>
-            <p class="text-[11px] ${underCap ? "text-teal-700" : "text-orange-700"}">All-In: $${(finalGround + fl).toLocaleString()}</p>
+          <div class="col-span-2 sm:col-span-1 p-2.5 rounded-xl ${underCap ? 'bg-teal-50 border border-teal-200' : 'bg-orange-50 border border-orange-200'}">
+            <p class="text-[11px] ${underCap ? 'text-teal-800' : 'text-orange-800'} font-semibold">Total Trip</p>
+            <p class="text-base font-extrabold ${underCap ? 'text-teal-900' : 'text-orange-900'}">$${(fl + finalGround).toLocaleString()}</p>
+            <p class="text-[11px] ${underCap ? 'text-teal-700' : 'text-orange-700'}">Ground $${finalGround.toLocaleString()}</p>
           </div>
         </div>
       </div>
@@ -1763,25 +1741,23 @@ function renderItinerary() {
 
     ${ti && d2d ? `
     <div class="bg-white rounded-2xl p-5 border border-emerald-200 bg-emerald-50/20 shadow-sm space-y-3">
-      <div class="flex items-center gap-2">
+      <div class="flex flex-wrap items-center gap-2">
         <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">${ti.label}</span>
         <h3 class="text-sm font-extrabold text-slate-900">Door-to-Door Transit Briefing for ${d.short}</h3>
       </div>
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-3 text-xs">
         <div class="lg:col-span-5 p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
-          <p class="font-extrabold text-teal-800 uppercase tracking-wide text-[10px]">Airport → Stay</p>
-          <ol class="list-decimal list-inside space-y-1 text-slate-700">
-            ${(d2d.arrivalSteps || []).map((st) => `<li>${st}</li>`).join("")}
-          </ol>
+          <p class="font-extrabold text-teal-800 uppercase tracking-wide text-[10px]">Step-by-Step: Airport → Stay</p>
+          <ol class="list-decimal list-inside space-y-1 text-slate-700">${(d2d.arrivalSteps || []).map((st) => `<li>${st}</li>`).join("")}</ol>
         </div>
         <div class="lg:col-span-4 p-3.5 rounded-xl bg-white border border-slate-200 space-y-2">
-          <div><p class="font-extrabold text-emerald-800 uppercase tracking-wide text-[10px]">Groceries</p><p class="text-slate-700 mt-0.5">${d2d.groceries || ""}</p></div>
-          <div class="pt-1.5 border-t border-slate-100"><p class="font-extrabold text-sky-800 uppercase tracking-wide text-[10px]">Dining Nearby</p><p class="text-slate-700 mt-0.5">${d2d.diningAccess || ""}</p></div>
+          <div><p class="font-extrabold text-emerald-800 uppercase tracking-wide text-[10px]">Groceries</p><p class="text-slate-700 mt-0.5">${d2d.groceries}</p></div>
+          <div class="pt-1.5 border-t border-slate-100"><p class="font-extrabold text-sky-800 uppercase tracking-wide text-[10px]">Dining Nearby</p><p class="text-slate-700 mt-0.5">${d2d.diningAccess}</p></div>
         </div>
         <div class="lg:col-span-3 p-3.5 rounded-xl bg-white border border-slate-200 space-y-1.5">
-          <p class="font-extrabold text-amber-800 uppercase tracking-wide text-[10px]">Transit Tip</p>
-          <p class="text-slate-700"><strong>Frequency:</strong> ${ti.frequency || ""}</p>
-          <p class="text-slate-700"><strong>Tip:</strong> ${ti.missWarning || ""}</p>
+          <p class="font-extrabold text-amber-800 uppercase tracking-wide text-[10px]">Local Tip</p>
+          <p class="text-slate-700"><strong>Frequency:</strong> ${ti.frequency}</p>
+          <p class="text-slate-700"><strong>Heads-Up:</strong> ${ti.missWarning}</p>
         </div>
       </div>
     </div>` : ""}
@@ -1789,10 +1765,10 @@ function renderItinerary() {
     <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm space-y-2">
       <div class="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 class="text-sm font-extrabold text-slate-900">${d.short} Interactive Map — Stay &amp; Highlights</h3>
-          <p class="text-[11px] text-slate-500">Teal pin = ${s?.name?.split("(")[0].trim() || d.short} · Amber pins = budget-matched sights.</p>
+          <h3 class="text-sm font-extrabold text-slate-900">${d.short} Interactive Map — Selected Stay &amp; Key Areas</h3>
+          <p class="text-[11px] text-slate-500">Teal pin = ${s.name.split('(')[0].trim()} · Amber pins = AI-selected highlights.</p>
         </div>
-        <button type="button" id="itin-jump-byo" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition">Customize Day-by-Day →</button>
+        <button type="button" id="itin-jump-byo" class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-bold hover:bg-teal-800 transition">Plot Custom 3-Stop Route →</button>
       </div>
       <div id="itin-map" class="w-full rounded-xl overflow-hidden border border-slate-200 bg-slate-100" style="height: 260px;"></div>
     </div>
@@ -1800,7 +1776,7 @@ function renderItinerary() {
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
       ${days.map((dayArr, idx) => `
         <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-col gap-2">
-          <span class="self-start px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-900 text-white">Day ${idx + 1}</span>
+          <div class="flex items-center justify-between"><span class="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-slate-900 text-white">Day ${idx + 1}</span></div>
           <h3 class="font-bold text-slate-900 text-base">${dayArr[0]}</h3>
           <div class="text-xs text-slate-700 space-y-1.5 flex-1">
             <p><strong class="text-teal-800">Daytime:</strong> ${dayArr[1]}</p>
@@ -1809,11 +1785,11 @@ function renderItinerary() {
           <div class="mt-2 pt-2.5 border-t border-slate-100 bg-slate-50 -mx-4 -mb-4 px-4 py-2.5 rounded-b-2xl space-y-2 text-[11px]">
             <div class="flex items-start justify-between gap-2">
               <p class="text-slate-700"><strong class="text-slate-900">Transit:</strong> ${dayTransits[idx].route}</p>
-              <span class="shrink-0 px-2 py-0.5 rounded-full font-extrabold ${dayTransits[idx].cost === 0 ? "bg-emerald-100 text-emerald-800" : "bg-teal-100 text-teal-900"}">${dayTransits[idx].cost === 0 ? "$0 Walk" : "$" + dayTransits[idx].cost}</span>
+              <span class="shrink-0 px-2 py-0.5 rounded-full font-extrabold ${dayTransits[idx].cost === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-teal-100 text-teal-900'}">${dayTransits[idx].cost === 0 ? '$0 Walk' : '$' + dayTransits[idx].cost}</span>
             </div>
             <div class="flex items-start justify-between gap-2 pt-1.5 border-t border-slate-200/70">
               <p class="text-slate-700"><strong class="text-amber-900">Tickets:</strong> ${dayAttractions[idx].label}</p>
-              <span class="shrink-0 px-2 py-0.5 rounded-full font-extrabold ${dayAttractions[idx].cost === 0 ? "bg-emerald-100 text-emerald-800" : "bg-amber-100 text-amber-900"}">${dayAttractions[idx].cost === 0 ? "$0 Free" : "$" + dayAttractions[idx].cost}</span>
+              <span class="shrink-0 px-2 py-0.5 rounded-full font-extrabold ${dayAttractions[idx].cost === 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'}">${dayAttractions[idx].cost === 0 ? '$0 Free' : '$' + dayAttractions[idx].cost}</span>
             </div>
           </div>
         </div>
@@ -1831,18 +1807,20 @@ function renderItinerary() {
   renderItinMap(d, s);
 }
 
-// ==================== 10. BUILD YOUR OWN ITINERARY & MAPS ====================
+// =========================================================================
+// 6. BUILD YOUR OWN (3/DAY) + LEAFLET MAPS
+// =========================================================================
 function getActivityCatalog(dest) {
   const d2d = dest.doorToDoor;
   const rules = dest.attractions || [];
-  const baseHopCost = d2d?.dayLegs?.metro ? Math.min(20, Math.max(5, Math.round(Number(d2d.dayLegs.metro.cost) * 0.6))) : 10;
-  const tripHopCost = d2d?.dayLegs?.daytrip ? Math.max(15, Math.round(Number(d2d.dayLegs.daytrip.cost) * 0.6)) : 28;
+  const baseHopCost = d2d && d2d.dayLegs && d2d.dayLegs.metro ? Math.min(20, Math.max(5, Math.round(d2d.dayLegs.metro.cost * 0.6))) : 8;
+  const tripHopCost = d2d && d2d.dayLegs && d2d.dayLegs.daytrip ? Math.max(15, Math.round(d2d.dayLegs.daytrip.cost * 0.6)) : 25;
   const items = [];
 
   rules.forEach((r, idx) => {
     const cleanName = r.label.split("(")[0].trim();
-    const isDayTrip = r.cost >= 80 || /day|island|volcano|catamaran|helicopter|balloon|train|yacht/i.test(cleanName);
-    const zoneName = idx % 2 === 0 ? (isDayTrip ? "Scenic Outskirts" : "Historic Center") : (isDayTrip ? "Coastal / Excursion Zone" : "Waterfront / Dining District");
+    const isDayTrip = r.cost >= 80 || /day|island|boat|catamaran|ruins|park|train|wine|balloon/i.test(cleanName);
+    const zoneName = idx % 2 === 0 ? (isDayTrip ? "Scenic Outskirts" : "Historic Center") : (isDayTrip ? "Coastal / Park Zone" : "Waterfront / Arts District");
     items.push({
       id: `${dest.id}_act_${idx}`,
       name: cleanName,
@@ -1850,15 +1828,14 @@ function getActivityCatalog(dest) {
       dur: isDayTrip ? 210 : 120,
       ticket: Number(r.cost) || 0,
       best: idx === 0 ? "Morning" : "Afternoon",
-      fromStay: { mode: isDayTrip ? "Shuttle / Rideshare" : "Walk / Local Transit", min: isDayTrip ? 35 : 15, cost: isDayTrip ? tripHopCost : baseHopCost },
-      cross: { mode: isDayTrip ? "Transit / Rideshare" : "Local Transit", min: isDayTrip ? 30 : 15, cost: isDayTrip ? Math.round(tripHopCost * 0.7) : baseHopCost }
+      fromStay: { mode: isDayTrip ? "Shuttle / Transit / Uber" : "Walk / Local Transit", min: isDayTrip ? 35 : 15, cost: isDayTrip ? tripHopCost : baseHopCost },
+      cross: { mode: isDayTrip ? "Transit / Uber" : "Local Transit / Uber", min: isDayTrip ? 30 : 15, cost: isDayTrip ? Math.round(tripHopCost * 0.7) : baseHopCost }
     });
   });
 
   items.push(
-    { id: `${dest.id}_walk`, name: `${dest.short} Historic Center & Neighborhood Stroll`, zone: "Historic Center", dur: 120, ticket: 0, best: "Morning", fromStay: { mode: "Walk", min: 8, cost: 0 }, cross: { mode: "Walk / Transit", min: 12, cost: Math.min(6, baseHopCost) } },
-    { id: `${dest.id}_market`, name: "Local Market & Specialty Cafe Stop", zone: "Historic Center", dur: 60, ticket: 0, best: "Anytime", fromStay: { mode: "Walk", min: 8, cost: 0 }, cross: { mode: "Walk / Ride", min: 10, cost: Math.min(5, baseHopCost) } },
-    { id: `${dest.id}_sunset`, name: `${dest.short} Sunset Viewpoint & Dinner District`, zone: "Waterfront / Dining District", dur: 120, ticket: 0, best: "Evening", fromStay: { mode: "Walk / Rideshare", min: 12, cost: Math.min(8, baseHopCost) }, cross: { mode: "Transit / Rideshare", min: 15, cost: Math.min(10, baseHopCost) } }
+    { id: `${dest.id}_walk`, name: `${dest.short} Historic Center & Scenic Stroll`, zone: "Historic Center", dur: 120, ticket: 0, best: "Morning", fromStay: { mode: "Walk", min: 8, cost: 0 }, cross: { mode: "Walk / Transit", min: 12, cost: Math.min(6, baseHopCost) } },
+    { id: `${dest.id}_sunset`, name: `${dest.short} Golden-Hour Viewpoint & Dinner Strip`, zone: "Waterfront / Arts District", dur: 120, ticket: 0, best: "Evening", fromStay: { mode: "Walk / Uber", min: 12, cost: Math.min(6, baseHopCost) }, cross: { mode: "Transit / Uber", min: 15, cost: Math.min(8, baseHopCost) } }
   );
   return items;
 }
@@ -1870,12 +1847,11 @@ function formatClock(totalMins) {
 }
 
 function getByoPlan(destId, nights) {
-  const capNights = Math.min(nights, 10);
   if (!state.byoPlans[destId]) {
     const dest = DESTINATIONS.find((x) => x.id === destId) || DESTINATIONS[0];
     const cat = getActivityCatalog(dest);
     const daysObj = {};
-    for (let i = 0; i < capNights; i++) daysObj[i] = [];
+    for (let i = 0; i < nights; i++) daysObj[i] = [];
     if (cat.length >= 2) daysObj[1] = [cat[0].id, cat[1].id];
     state.byoPlans[destId] = daysObj;
   }
@@ -1889,10 +1865,10 @@ function computeByoDayTimeline(dest, stay, dayIdx, slotIds) {
   let cursor = state.byoStartMin, dayTransit = 0, dayTickets = 0;
   const timeline = [];
 
-  if (dayIdx === 0 && d2d?.dayLegs?.arrive) {
-    const arrCost = Math.round(Number(d2d.dayLegs.arrive.cost) || 0);
+  if (dayIdx === 0 && d2d && d2d.dayLegs) {
+    const arrCost = Number(d2d.dayLegs.arrive.cost) || 20;
     dayTransit += arrCost;
-    timeline.push({ type: "airport", label: `Airport Arrival → ${stay?.name?.split("(")[0].trim() || dest.short}`, detail: d2d.dayLegs.arrive.route, cost: arrCost });
+    timeline.push({ type: "airport", label: `Airport Arrival → ${stay.name.split("(")[0].trim()}`, detail: d2d.dayLegs.arrive.route, cost: arrCost });
   }
 
   let prevZone = null;
@@ -1921,11 +1897,11 @@ function computeByoDayTimeline(dest, stay, dayIdx, slotIds) {
     const retStart = formatClock(cursor);
     cursor += last.fromStay.min;
     dayTransit += last.fromStay.cost;
-    timeline.push({ type: "return", label: `Return to ${stay?.name?.split("(")[0].trim() || dest.short}`, mode: last.fromStay.mode, min: last.fromStay.min, cost: last.fromStay.cost, timeRange: `${retStart} → ${formatClock(cursor)}` });
+    timeline.push({ type: "return", label: `Return to ${stay.name.split("(")[0].trim()}`, mode: last.fromStay.mode, min: last.fromStay.min, cost: last.fromStay.cost, timeRange: `${retStart} → ${formatClock(cursor)}` });
   }
 
-  if (dayIdx === Math.min(dest.nights, 10) - 1 && d2d?.dayLegs?.depart) {
-    const depCost = Math.round(Number(d2d.dayLegs.depart.cost) || 0);
+  if (dayIdx === dest.nights - 1 && d2d && d2d.dayLegs) {
+    const depCost = Number(d2d.dayLegs.depart.cost) || 20;
     dayTransit += depCost;
     timeline.push({ type: "airport", label: "Departure → Airport", detail: d2d.dayLegs.depart.route, cost: depCost });
   }
@@ -1936,7 +1912,7 @@ function computeByoDayTimeline(dest, stay, dayIdx, slotIds) {
 function populateByoDropdowns() {
   const dSel = document.getElementById("byo-dest-select");
   if (!dSel || !DESTINATIONS.length) return;
-  dSel.innerHTML = DESTINATIONS.map((d) => `<option value="${d.id}">${d.name} (All-In ~$${getAllInTotal(d).toLocaleString()})</option>`).join("");
+  dSel.innerHTML = DESTINATIONS.map((d) => `<option value="${d.id}">${d.name} (Total ~$${getAllInTotal(d).toLocaleString()})</option>`).join("");
   if (!DESTINATIONS.some((d) => d.id === state.byoDestId)) state.byoDestId = DESTINATIONS[0].id;
   dSel.value = state.byoDestId;
 
@@ -1944,13 +1920,13 @@ function populateByoDropdowns() {
   const stays = getStays(d);
   const sSel = document.getElementById("byo-stay-select");
   sSel.innerHTML = stays.map((s, idx) => `<option value="${idx}">${s.name} ($${getStayCost(s).toLocaleString()})</option>`).join("");
-  if (state.byoStayIdx >= stays.length) state.byoStayIdx = getBestFitStayIndex(d);
+  if (state.byoStayIdx >= stays.length) state.byoStayIdx = 0;
   sSel.value = String(state.byoStayIdx);
 }
 
 function getActivityCoord(dest, act, idx) {
   const base = dest.coords || [20, -80];
-  const radius = /Outskirts|Coastal|Excursion/i.test(act.zone) ? 0.04 : 0.015;
+  const radius = /Outskirts|Coastal|Park/i.test(act.zone) ? 0.04 : 0.015;
   const angle = ((idx * 137.5) % 360) * (Math.PI / 180);
   return [+(base[0] + Math.sin(angle) * radius).toFixed(5), +(base[1] + Math.cos(angle) * radius * 1.2).toFixed(5)];
 }
@@ -1970,7 +1946,7 @@ function renderByoMap(dest, stay, slotIds) {
   }
   byoMapLayer.clearLayers();
   const pts = [stayPt];
-  L.marker(stayPt, { icon: makeDivIcon("map-pin-home", "H") }).bindPopup(`<strong>Start / Stay:</strong><br>${stay?.name || dest.short}`).addTo(byoMapLayer);
+  L.marker(stayPt, { icon: makeDivIcon("map-pin-home", "H") }).bindPopup(`<strong>Start / Stay:</strong><br>${stay.name}`).addTo(byoMapLayer);
 
   const cat = getActivityCatalog(dest);
   const chosen = slotIds.map((id) => cat.find((a) => a.id === id)).filter(Boolean);
@@ -1999,8 +1975,8 @@ function renderItinMap(dest, stay) {
   itinMapLayer = L.layerGroup().addTo(itinMapInstance);
 
   const pts = [stayPt];
-  L.marker(stayPt, { icon: makeDivIcon("map-pin-home", "H") }).bindPopup(`<strong>Selected Stay:</strong><br>${stay?.name || dest.short}`).addTo(itinMapLayer);
-  getActivityCatalog(dest).slice(0, 5).forEach((act, i) => {
+  L.marker(stayPt, { icon: makeDivIcon("map-pin-home", "H") }).bindPopup(`<strong>Selected Stay:</strong><br>${stay.name}`).addTo(itinMapLayer);
+  getActivityCatalog(dest).slice(0, 6).forEach((act, i) => {
     const pt = getActivityCoord(dest, act, i);
     pts.push(pt);
     L.marker(pt, { icon: makeDivIcon("map-pin-poi", "★") }).bindPopup(`<strong>${act.name}</strong><br>${act.zone}`).addTo(itinMapLayer);
@@ -2013,27 +1989,26 @@ function renderItinMap(dest, stay) {
 }
 
 function renderBuilder() {
+  if (!DESTINATIONS.length) return;
   const d = DESTINATIONS.find((x) => x.id === state.byoDestId) || DESTINATIONS[0];
-  if (!d) return;
   const stays = getStays(d);
   const s = stays[state.byoStayIdx] || stays[0];
-  const dayCount = Math.min(d.nights || 7, 10);
-  const plan = getByoPlan(d.id, dayCount);
-  if (state.byoDayIdx >= dayCount) state.byoDayIdx = 0;
+  const plan = getByoPlan(d.id, d.nights);
+  if (state.byoDayIdx >= d.nights) state.byoDayIdx = 0;
   const activeSlots = plan[state.byoDayIdx] || [];
   const cat = getActivityCatalog(d);
 
   const pillsEl = document.getElementById("byo-day-pills");
-  pillsEl.innerHTML = Array.from({ length: dayCount }, (_, i) => {
+  pillsEl.innerHTML = Array.from({ length: d.nights }, (_, i) => {
     const cnt = (plan[i] || []).length;
     const active = i === state.byoDayIdx;
-    return `<button type="button" data-byo-day="${i}" class="byo-day-pill px-3 py-1.5 rounded-full text-xs font-bold border transition ${active ? "bg-slate-900 text-white border-slate-900" : "bg-white text-slate-700 border-slate-300 hover:border-teal-600"}">Day ${i + 1} <span class="opacity-75">(${cnt}/3)</span></button>`;
+    return `<button type="button" data-byo-day="${i}" class="byo-day-pill px-3 py-1.5 rounded-full text-xs font-bold border transition ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:border-teal-600'}">Day ${i + 1} <span class="opacity-75">(${cnt}/3)</span></button>`;
   }).join("");
   pillsEl.querySelectorAll(".byo-day-pill").forEach((btn) => btn.addEventListener("click", () => { state.byoDayIdx = Number(btn.dataset.byoDay); renderBuilder(); }));
 
   let weekTransit = 0, weekTickets = 0;
   const weekComputed = [];
-  for (let i = 0; i < dayCount; i++) {
+  for (let i = 0; i < d.nights; i++) {
     const res = computeByoDayTimeline(d, s, i, plan[i] || []);
     weekTransit += res.dayTransit; weekTickets += res.dayTickets;
     weekComputed.push(res);
@@ -2060,32 +2035,32 @@ function renderBuilder() {
       <p class="text-[10px] font-bold uppercase text-amber-800">Custom Tickets</p>
       <p class="text-base font-extrabold text-amber-900">$${weekTickets.toLocaleString()}</p>
     </div>
-    <div class="col-span-2 sm:col-span-1 p-2.5 rounded-xl ${underCap ? "bg-teal-50 border border-teal-300" : "bg-orange-50 border border-orange-300"} text-center">
-      <p class="text-[10px] font-bold uppercase ${underCap ? "text-teal-800" : "text-orange-800"}">Custom Ground</p>
-      <p class="text-base font-extrabold ${underCap ? "text-teal-900" : "text-orange-900"}">$${customGround.toLocaleString()}</p>
+    <div class="col-span-2 sm:col-span-1 p-2.5 rounded-xl ${underCap ? 'bg-teal-50 border border-teal-300' : 'bg-orange-50 border border-orange-300'} text-center">
+      <p class="text-[10px] font-bold uppercase ${underCap ? 'text-teal-800' : 'text-orange-800'}">Custom Ground</p>
+      <p class="text-base font-extrabold ${underCap ? 'text-teal-900' : 'text-orange-900'}">$${customGround.toLocaleString()}</p>
     </div>
   `;
 
   document.getElementById("byo-catalog-count").textContent = String(cat.length);
   document.getElementById("byo-active-day-label").textContent = `Day ${state.byoDayIdx + 1}`;
   const slotsLeft = Math.max(0, 3 - activeSlots.length);
-  document.getElementById("byo-slots-left").textContent = slotsLeft === 0 ? "Day full (3/3)" : `${slotsLeft} slot${slotsLeft > 1 ? "s" : ""} open`;
+  document.getElementById("byo-slots-left").textContent = slotsLeft === 0 ? "Day full (3/3)" : `${slotsLeft} slot${slotsLeft > 1 ? 's' : ''} open`;
 
   const catList = document.getElementById("byo-catalog-list");
   catList.innerHTML = cat.map((act) => {
     const added = activeSlots.includes(act.id);
     const disabled = added || activeSlots.length >= 3;
     return `
-      <div class="p-3 rounded-xl border ${added ? "border-teal-400 bg-teal-50/40" : "border-slate-200 bg-slate-50/50"} flex items-center justify-between gap-2.5">
+      <div class="p-3 rounded-xl border ${added ? 'border-teal-400 bg-teal-50/40' : 'border-slate-200 bg-slate-50/50'} flex items-center justify-between gap-2.5">
         <div class="min-w-0">
           <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
             <span class="px-1.5 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">${act.zone}</span>
-            <span class="text-[10px] text-slate-500 font-semibold">${(act.dur / 60).toFixed(1).replace(".0", "")}h · ${act.best}</span>
+            <span class="text-[10px] text-slate-500 font-semibold">${(act.dur/60).toFixed(1).replace('.0','')}h · ${act.best}</span>
           </div>
           <p class="text-xs font-bold text-slate-900 leading-snug">${act.name}</p>
-          <p class="text-[11px] text-slate-600 mt-0.5"><strong class="${act.ticket === 0 ? "text-emerald-700" : "text-amber-800"}">${act.ticket === 0 ? "$0 Free" : "$" + act.ticket + " tix"}</strong> · ${act.fromStay.mode} (${act.fromStay.min}m)</p>
+          <p class="text-[11px] text-slate-600 mt-0.5"><strong class="${act.ticket === 0 ? 'text-emerald-700' : 'text-amber-800'}">${act.ticket === 0 ? '$0 Free' : '$' + act.ticket + ' tix'}</strong> · From stay: ${act.fromStay.mode} (${act.fromStay.min}m)</p>
         </div>
-        <button type="button" data-add-act="${act.id}" ${disabled ? "disabled" : ""} class="byo-add-btn shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${added ? "bg-teal-100 text-teal-800 cursor-default" : disabled ? "bg-slate-200 text-slate-400 cursor-not-allowed" : "bg-slate-900 text-white hover:bg-teal-700"}">${added ? "Added ✓" : "+ Add"}</button>
+        <button type="button" data-add-act="${act.id}" ${disabled ? 'disabled' : ''} class="byo-add-btn shrink-0 px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${added ? 'bg-teal-100 text-teal-800 cursor-default' : (disabled ? 'bg-slate-200 text-slate-400 cursor-not-allowed' : 'bg-slate-900 text-white hover:bg-teal-700')}">${added ? 'Added ✓' : '+ Add'}</button>
       </div>
     `;
   }).join("");
@@ -2108,8 +2083,8 @@ function renderBuilder() {
   } else {
     tlBody.innerHTML = activeRes.timeline.map((item) => {
       if (item.type === "airport") return `<div class="p-3 rounded-xl bg-indigo-50 border border-indigo-200 flex items-center justify-between gap-2 text-xs"><div><p class="font-extrabold text-indigo-900">✈ ${item.label}</p><p class="text-indigo-800 text-[11px]">${item.detail}</p></div><span class="shrink-0 px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-900 font-extrabold">$${item.cost}</span></div>`;
-      if (item.type === "leg") return `<div class="ml-4 pl-3 border-l-2 border-dashed ${item.cost === 0 ? "border-emerald-400" : "border-sky-300"} py-1 flex items-center justify-between gap-2 text-[11px]"><p class="text-slate-600"><strong class="text-slate-800">${item.timeRange}</strong> · ${item.mode} (${item.min} min) ${item.savedNote ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${item.savedNote}</span>` : ""}</p><span class="shrink-0 font-extrabold ${item.cost === 0 ? "text-emerald-700" : "text-sky-800"}">${item.cost === 0 ? "$0" : "+$" + item.cost}</span></div>`;
-      if (item.type === "return") return `<div class="ml-4 pl-3 border-l-2 border-dashed border-slate-300 py-1 flex items-center justify-between gap-2 text-[11px]"><p class="text-slate-600"><strong class="text-slate-800">${item.timeRange}</strong> · ${item.label} via ${item.mode} (${item.min} min)</p><span class="shrink-0 font-extrabold text-sky-800">${item.cost === 0 ? "$0" : "+$" + item.cost}</span></div>`;
+      if (item.type === "leg") return `<div class="ml-4 pl-3 border-l-2 border-dashed ${item.cost === 0 ? 'border-emerald-400' : 'border-sky-300'} py-1 flex items-center justify-between gap-2 text-[11px]"><p class="text-slate-600"><strong class="text-slate-800">${item.timeRange}</strong> · ${item.mode} (${item.min} min) ${item.savedNote ? `<span class="ml-1 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-bold">${item.savedNote}</span>` : ''}</p><span class="shrink-0 font-extrabold ${item.cost === 0 ? 'text-emerald-700' : 'text-sky-800'}">${item.cost === 0 ? '$0' : '+$' + item.cost}</span></div>`;
+      if (item.type === "return") return `<div class="ml-4 pl-3 border-l-2 border-dashed border-slate-300 py-1 flex items-center justify-between gap-2 text-[11px]"><p class="text-slate-600"><strong class="text-slate-800">${item.timeRange}</strong> · ${item.label} via ${item.mode} (${item.min} min)</p><span class="shrink-0 font-extrabold text-sky-800">${item.cost === 0 ? '$0' : '+$' + item.cost}</span></div>`;
       const idx = item.slotIdx;
       return `
         <div class="p-3.5 rounded-xl bg-white border-2 border-teal-600/30 shadow-sm flex items-start justify-between gap-3">
@@ -2120,11 +2095,11 @@ function renderBuilder() {
               <span class="text-[11px] text-slate-500">(${item.durHrs}h · ${item.act.zone})</span>
             </div>
             <p class="text-sm font-extrabold text-slate-900">${item.act.name}</p>
-            <p class="text-[11px] text-slate-600">Tickets: <strong class="${item.tixScaled === 0 ? "text-emerald-700" : "text-amber-800"}">${item.tixScaled === 0 ? "$0 Free" : "$" + item.tixScaled}</strong></p>
+            <p class="text-[11px] text-slate-600">Tickets: <strong class="${item.tixScaled === 0 ? 'text-emerald-700' : 'text-amber-800'}">${item.tixScaled === 0 ? '$0 Free' : '$' + item.tixScaled}</strong></p>
           </div>
           <div class="flex items-center gap-1 shrink-0">
-            <button type="button" data-move-up="${idx}" ${idx === 0 ? "disabled" : ""} class="byo-up px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 disabled:opacity-30">↑</button>
-            <button type="button" data-move-dn="${idx}" ${idx === activeSlots.length - 1 ? "disabled" : ""} class="byo-dn px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 disabled:opacity-30">↓</button>
+            <button type="button" data-move-up="${idx}" ${idx === 0 ? 'disabled' : ''} class="byo-up px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 disabled:opacity-30">↑</button>
+            <button type="button" data-move-dn="${idx}" ${idx === activeSlots.length - 1 ? 'disabled' : ''} class="byo-dn px-2 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold hover:bg-slate-200 disabled:opacity-30">↓</button>
             <button type="button" data-rm-slot="${idx}" class="byo-rm px-2 py-1 rounded-lg bg-rose-50 text-rose-700 text-xs font-bold hover:bg-rose-100">✕</button>
           </div>
         </div>
@@ -2151,9 +2126,9 @@ function renderBuilder() {
     const names = (plan[i] || []).map((id) => (cat.find((a) => a.id === id) || {}).name).filter(Boolean);
     const active = i === state.byoDayIdx;
     return `
-      <button type="button" data-wk-day="${i}" class="byo-wk-btn text-left p-3 rounded-xl border transition ${active ? "border-teal-600 bg-teal-50/40 ring-1 ring-teal-200" : "border-slate-200 bg-slate-50/50 hover:border-teal-400"}">
+      <button type="button" data-wk-day="${i}" class="byo-wk-btn text-left p-3 rounded-xl border transition ${active ? 'border-teal-600 bg-teal-50/40 ring-1 ring-teal-200' : 'border-slate-200 bg-slate-50/50 hover:border-teal-400'}">
         <div class="flex items-center justify-between text-xs font-extrabold text-slate-900">
-          <span>Day ${i + 1}${i === 0 ? " (Arrive)" : i === dayCount - 1 ? " (Depart)" : ""}</span>
+          <span>Day ${i + 1}${i === 0 ? ' (Arrive)' : (i === d.nights - 1 ? ' (Depart)' : '')}</span>
           <span class="text-teal-800">+$${res.dayTransit + res.dayTickets}</span>
         </div>
         <p class="text-[11px] text-slate-600 mt-1 truncate">${names.length ? names.join(" → ") : "Open day (click to add stops)"}</p>
@@ -2164,152 +2139,151 @@ function renderBuilder() {
   renderByoMap(d, s, activeSlots);
 }
 
-// ==================== 11. PRICE & TRANSIT MATRIX ====================
+// =========================================================================
+// 7. VERIFICATION MATRIX
+// =========================================================================
 function renderMatrix() {
-  document.getElementById("matrix-flight-col").textContent = `${userConfig.airport} Flights (${userConfig.travelers})`;
-  document.getElementById("matrix-sub").textContent = `Live estimates for ${userConfig.startDate} → ${userConfig.endDate} (${userConfig.travelers} adults, ${getRoomsNeeded()} room${getRoomsNeeded() > 1 ? "s" : ""}).`;
+  document.getElementById("matrix-flight-col").textContent = `${userConfig.airport} Flights ↗`;
+  document.getElementById("matrix-sub").textContent = `Showing ${DESTINATIONS.length} cities from ${userConfig.airport} (${userConfig.startDate} → ${userConfig.endDate}, ${userConfig.travelers} adults). Click any fare or stay to verify live rates.`;
 
   const sorted = [...DESTINATIONS].sort((a, b) => {
     if (state.matrixSort === "ground") return getGroundTotal(a) - getGroundTotal(b);
     if (state.matrixSort === "flight") return getFlightCost(a) - getFlightCost(b);
-    if (state.matrixSort === "stay") return getStayCost(getStays(a)[getBestFitStayIndex(a)]) - getStayCost(getStays(b)[getBestFitStayIndex(b)]);
+    if (state.matrixSort === "stay") return getStayCost(getStays(a)[getFeaturedStayIndex(a)]) - getStayCost(getStays(b)[getFeaturedStayIndex(b)]);
     if (state.matrixSort === "reliability") return (b.transitIntel?.score || 0) - (a.transitIntel?.score || 0);
     return getAllInTotal(a) - getAllInTotal(b);
   });
 
   document.getElementById("matrix-tbody").innerHTML = sorted.map((d) => {
-    const idx = getBestFitStayIndex(d);
-    const s = getStays(d)[idx] || getStays(d)[0];
-    const fl = getFlightCost(d);
-    const gr = getGroundTotal(d, idx);
-    const allIn = fl + gr;
-    const extras = getFoodCost(d, s) + getTransportCost(d) + getAttractionsCost(d, "mixed");
-    const ti = d.transitIntel;
+    const idx = getFeaturedStayIndex(d);
+    const s = getStays(d)[idx], fl = getFlightCost(d), gr = getGroundTotal(d, idx), allIn = fl + gr, ti = d.transitIntel;
+    const stayUrl = buildStayUrl(d, s), flUrl = buildFlightsUrl(d);
     return `
       <tr class="hover:bg-slate-50">
         <td class="py-3 pr-3">
           <p class="font-bold text-slate-900">${d.name}</p>
-          <a href="${s?.url || "#"}" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-700 underline">${s?.name || ""} (${s?.rating || ""}) ↗</a>
+          <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-700 underline font-semibold">${s.name} (${s.rating}) ↗</a>
         </td>
-        <td class="py-3 pr-3 text-right font-mono font-semibold ${fl > userConfig.flightCap ? "text-orange-700" : "text-slate-900"}">
-          <a href="${buildFlightsUrl(d)}" target="_blank" rel="noopener noreferrer" class="hover:underline">$${fl.toLocaleString()}</a>
+        <td class="py-3 pr-3 text-right font-mono font-semibold ${fl > userConfig.flightCap ? 'text-orange-700' : 'text-slate-900'}">
+          <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline">$${fl.toLocaleString()} ↗</a><br>
+          <span class="text-[11px] font-sans text-slate-500">${d.airline || userConfig.airport}</span>
         </td>
-        <td class="py-3 pr-3 text-right font-mono font-semibold text-teal-800">$${getStayCost(s).toLocaleString()}</td>
-        <td class="py-3 pr-3 text-right font-mono text-slate-700">$${extras.toLocaleString()}</td>
-        <td class="py-3 pr-3 text-right font-mono font-bold ${gr <= userConfig.groundCap ? "text-emerald-700" : "text-orange-700"}">$${gr.toLocaleString()}</td>
+        <td class="py-3 pr-3 text-right font-mono font-semibold text-teal-800">
+          <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="hover:underline">$${getStayCost(s).toLocaleString()} ↗</a>
+        </td>
+        <td class="py-3 pr-3 text-right font-mono text-slate-700">$${(getFoodCost(d, s) + getTransportCost(d)).toLocaleString()}</td>
+        <td class="py-3 pr-3 text-right font-mono text-amber-700">$${getDestAttractionsCost(d, "mixed").toLocaleString()}</td>
         <td class="py-3 pr-3 text-right font-mono font-extrabold text-slate-900">$${allIn.toLocaleString()}</td>
         <td class="py-3 pr-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${ti ? ti.score + "/10" : "—"}</span></td>
-        <td class="py-3 text-xs text-slate-600">${ti ? ti.airportToStay : d.transportMode}</td>
+        <td class="py-3 text-xs text-slate-600"><strong>${ti ? ti.airportToStay : d.transportMode}</strong><br><span class="text-slate-500">${ti ? ti.missWarning : d.foodNote}</span></td>
       </tr>
     `;
   }).join("");
 
   document.getElementById("matrix-mobile-cards").innerHTML = sorted.map((d) => {
-    const idx = getBestFitStayIndex(d);
-    const s = getStays(d)[idx] || getStays(d)[0];
-    const fl = getFlightCost(d), gr = getGroundTotal(d, idx), allIn = fl + gr;
+    const idx = getFeaturedStayIndex(d);
+    const s = getStays(d)[idx], fl = getFlightCost(d), allIn = getAllInTotal(d, idx);
+    const stayUrl = buildStayUrl(d, s), flUrl = buildFlightsUrl(d);
     return `
       <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs">
         <div class="flex items-start justify-between gap-2">
-          <div><p class="font-extrabold text-slate-900 text-sm">${d.name}</p><a href="${s?.url || "#"}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-teal-700 underline font-semibold">${s?.name || ""} ↗</a></div>
+          <div><p class="font-extrabold text-slate-900 text-sm">${d.name}</p><a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-teal-700 underline font-semibold">${s.name} ↗</a></div>
           <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-900 text-white">$${allIn.toLocaleString()}</span>
         </div>
         <div class="grid grid-cols-3 gap-1.5 text-center bg-white p-2 rounded-xl border border-slate-200">
-          <div><p class="text-[10px] text-slate-500">${userConfig.airport} Flights</p><p class="font-bold text-slate-900">$${fl.toLocaleString()}</p></div>
-          <div><p class="text-[10px] text-slate-500">Stay</p><p class="font-bold text-teal-800">$${getStayCost(s).toLocaleString()}</p></div>
-          <div><p class="text-[10px] text-slate-500">Ground</p><p class="font-bold ${gr <= userConfig.groundCap ? "text-emerald-700" : "text-orange-700"}">$${gr.toLocaleString()}</p></div>
+          <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="block hover:text-sky-700"><p class="text-[10px] text-slate-500">✈ Flights ↗</p><p class="font-bold text-sky-800">$${fl.toLocaleString()}</p></a>
+          <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="block hover:text-teal-700"><p class="text-[10px] text-slate-500">Stay ↗</p><p class="font-bold text-teal-800">$${getStayCost(s).toLocaleString()}</p></a>
+          <div><p class="text-[10px] text-slate-500">Food+Tix</p><p class="font-bold text-slate-800">$${(getFoodCost(d, s) + getTransportCost(d) + getDestAttractionsCost(d, "mixed")).toLocaleString()}</p></div>
         </div>
       </div>
     `;
   }).join("");
 }
 
-// ==================== 12. EVENT WIRING & BOOTSTRAP ====================
+// =========================================================================
+// 8. EVENT WIRING & INITIALIZATION
+// =========================================================================
 function wireEvents() {
-  // Airport, Travelers, Dates -> immediately trigger live AI search
   document.getElementById("ctrl-airport").addEventListener("change", (e) => {
     userConfig.airport = e.target.value;
-    runLiveAiSearch({ forceRefresh: false });
+    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
   });
+
   document.getElementById("ctrl-travelers").addEventListener("change", (e) => {
     userConfig.travelers = Number(e.target.value) || 2;
-    runLiveAiSearch({ forceRefresh: false });
-  });
-  document.getElementById("ctrl-start-date").addEventListener("change", (e) => {
-    if (!e.target.value) return;
-    userConfig.startDate = e.target.value;
-    const endInput = document.getElementById("ctrl-end-date");
-    if (endInput.value <= userConfig.startDate) {
-      const nextEnd = new Date(new Date(userConfig.startDate + "T00:00:00Z").getTime() + 7 * 86400000).toISOString().slice(0, 10);
-      endInput.value = nextEnd;
-      userConfig.endDate = nextEnd;
-    }
-    updateHeaderMeta();
-    runLiveAiSearch({ forceRefresh: false });
-  });
-  document.getElementById("ctrl-end-date").addEventListener("change", (e) => {
-    if (!e.target.value) return;
-    userConfig.endDate = e.target.value;
-    const startInput = document.getElementById("ctrl-start-date");
-    if (userConfig.endDate <= startInput.value) {
-      const prevStart = new Date(new Date(userConfig.endDate + "T00:00:00Z").getTime() - 7 * 86400000).toISOString().slice(0, 10);
-      startInput.value = prevStart;
-      userConfig.startDate = prevStart;
-    }
-    updateHeaderMeta();
-    runLiveAiSearch({ forceRefresh: false });
+    updateTierBadges();
+    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
   });
 
-  // Sliders: update number live on 'input', trigger live AI re-evaluation on 'change' (mouse/touch release)
-  document.getElementById("ctrl-ground-cap").addEventListener("input", (e) => {
+  document.getElementById("ctrl-start-date").addEventListener("change", (e) => {
+    if (e.target.value) {
+      userConfig.startDate = e.target.value;
+      const endInput = document.getElementById("ctrl-end-date");
+      if (endInput && endInput.value && endInput.value <= userConfig.startDate) {
+        const nextEnd = new Date(new Date(userConfig.startDate + "T00:00:00Z").getTime() + 7 * 86400000).toISOString().slice(0, 10);
+        endInput.value = nextEnd;
+        userConfig.endDate = nextEnd;
+      }
+      updateTierBadges();
+      runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
+    }
+  });
+
+  document.getElementById("ctrl-end-date").addEventListener("change", (e) => {
+    if (e.target.value) {
+      userConfig.endDate = e.target.value;
+      updateTierBadges();
+      runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
+    }
+  });
+
+  const groundSlider = document.getElementById("ctrl-ground-cap");
+  groundSlider.addEventListener("input", (e) => {
     userConfig.groundCap = Number(e.target.value) || 1500;
     document.getElementById("ctrl-ground-val").textContent = "$" + userConfig.groundCap.toLocaleString();
-    updateHeaderMeta();
+    DATA_META.budgetTier = computeClientBudgetTier();
+    updateTierBadges();
   });
-  document.getElementById("ctrl-ground-cap").addEventListener("change", () => {
-    runLiveAiSearch({ forceRefresh: false });
+  groundSlider.addEventListener("change", () => {
+    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
   });
 
-  document.getElementById("ctrl-flight-cap").addEventListener("input", (e) => {
+  const flightSlider = document.getElementById("ctrl-flight-cap");
+  flightSlider.addEventListener("input", (e) => {
     userConfig.flightCap = Number(e.target.value) || 1800;
     document.getElementById("ctrl-flight-val").textContent = "$" + userConfig.flightCap.toLocaleString();
   });
-  document.getElementById("ctrl-flight-cap").addEventListener("change", () => {
-    runLiveAiSearch({ forceRefresh: false });
+  flightSlider.addEventListener("change", () => {
+    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
   });
 
-  document.getElementById("btn-search-ai").addEventListener("click", () => {
-    runLiveAiSearch({ forceRefresh: true });
+  document.getElementById("btn-search-now").addEventListener("click", () => {
+    runLiveAiSearch({ forceRefresh: true, excludeCurrent: false });
   });
-  document.getElementById("btn-retry-ai").addEventListener("click", () => {
-    runLiveAiSearch({ forceRefresh: true });
-  });
+
   document.getElementById("btn-discover-new").addEventListener("click", () => {
     userConfig.discoverySeed += 1;
     runLiveAiSearch({ forceRefresh: true, excludeCurrent: true });
   });
 
-  // Navigation & CTAs
+  document.getElementById("btn-retry-live").addEventListener("click", () => {
+    runLiveAiSearch({ forceRefresh: true, excludeCurrent: false });
+  });
+
   document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
   document.querySelectorAll(".mobile-nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.mtab)));
-  document.getElementById("cta-open-gallery").addEventListener("click", () => switchTab("gallery"));
   document.getElementById("cta-start-quiz").addEventListener("click", () => switchTab("quiz"));
+  document.getElementById("cta-open-summary").addEventListener("click", () => switchTab("summary"));
   document.getElementById("cta-open-itin").addEventListener("click", () => switchTab("itinerary"));
   document.getElementById("summary-jump-quiz").addEventListener("click", () => switchTab("quiz"));
 
-  // Chart mode & region filters
-  document.querySelectorAll(".cmode-btn").forEach((btn) => btn.addEventListener("click", () => {
-    state.chartMode = btn.dataset.cmode;
-    renderOverview();
-  }));
   document.querySelectorAll("#region-filter-bar .pill-btn").forEach((btn) => btn.addEventListener("click", () => {
     state.regionFilter = btn.dataset.region;
     document.querySelectorAll("#region-filter-bar .pill-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    runLiveAiSearch({ forceRefresh: false });
+    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
   }));
 
-  // Gallery filters
   document.querySelectorAll("#gallery-filter-bar .pill-btn").forEach((btn) => btn.addEventListener("click", () => {
     state.galleryFilter = btn.dataset.gfilter;
     document.querySelectorAll("#gallery-filter-bar .pill-btn").forEach((b) => b.classList.remove("active"));
@@ -2326,7 +2300,6 @@ function wireEvents() {
     renderGallery();
   });
 
-  // Quiz & Comparator
   document.getElementById("quiz-restart-btn").addEventListener("click", () => { state.quizStep = 0; state.quizAnswers = []; renderQuiz(); });
   document.getElementById("btn-load-quiz-matches").addEventListener("click", () => {
     if (state.lastQuizRanked.length > 0) { state.compareIds = state.lastQuizRanked.slice(0, 3).map((x) => x.id); renderSummary(); }
@@ -2337,11 +2310,9 @@ function wireEvents() {
     renderSummary();
   });
 
-  // Itinerary & BYO
   document.getElementById("itin-dest-select").addEventListener("change", (e) => {
     state.selectedDestId = e.target.value;
-    const d = DESTINATIONS.find((x) => x.id === state.selectedDestId);
-    state.selectedStayIdx = d ? getBestFitStayIndex(d) : 0;
+    state.selectedStayIdx = getFeaturedStayIndex(DESTINATIONS.find((x) => x.id === state.selectedDestId) || DESTINATIONS[0]);
     populateStayDropdown();
     renderItinerary();
   });
@@ -2349,8 +2320,7 @@ function wireEvents() {
   document.querySelectorAll(".pace-btn").forEach((btn) => btn.addEventListener("click", () => { state.itinPace = btn.dataset.pace; renderItinerary(); }));
   document.getElementById("byo-dest-select").addEventListener("change", (e) => {
     state.byoDestId = e.target.value;
-    const d = DESTINATIONS.find((x) => x.id === state.byoDestId);
-    state.byoStayIdx = d ? getBestFitStayIndex(d) : 0;
+    state.byoStayIdx = getFeaturedStayIndex(DESTINATIONS.find((x) => x.id === state.byoDestId) || DESTINATIONS[0]);
     state.byoDayIdx = 1;
     populateByoDropdowns();
     renderBuilder();
@@ -2359,7 +2329,7 @@ function wireEvents() {
   document.getElementById("byo-start-time").addEventListener("change", (e) => { state.byoStartMin = Number(e.target.value) || 540; renderBuilder(); });
   document.getElementById("byo-autofill-btn").addEventListener("click", () => {
     const d = DESTINATIONS.find((x) => x.id === state.byoDestId) || DESTINATIONS[0];
-    const cat = getActivityCatalog(d), plan = getByoPlan(d.id, Math.min(d.nights, 10));
+    const cat = getActivityCatalog(d), plan = getByoPlan(d.id, d.nights);
     const offset = (state.byoDayIdx * 2) % Math.max(1, cat.length);
     const picks = [];
     for (let k = 0; k < Math.min(3, cat.length); k++) picks.push(cat[(offset + k) % cat.length].id);
@@ -2368,28 +2338,32 @@ function wireEvents() {
   });
   document.getElementById("byo-clear-btn").addEventListener("click", () => {
     const d = DESTINATIONS.find((x) => x.id === state.byoDestId) || DESTINATIONS[0];
-    getByoPlan(d.id, Math.min(d.nights, 10))[state.byoDayIdx] = [];
+    getByoPlan(d.id, d.nights)[state.byoDayIdx] = [];
     renderBuilder();
   });
   document.getElementById("matrix-sort").addEventListener("change", (e) => { state.matrixSort = e.target.value; renderMatrix(); });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  document.getElementById("footer-year").textContent = String(new Date().getFullYear());
-  state.selectedDestId = DESTINATIONS[0].id;
-  state.byoDestId = DESTINATIONS[0].id;
-  state.compareIds = DESTINATIONS.map((d) => d.id);
+  try {
+    document.getElementById("footer-year").textContent = String(new Date().getFullYear());
+    state.selectedDestId = DESTINATIONS[0].id;
+    state.byoDestId = DESTINATIONS[0].id;
+    state.compareIds = DESTINATIONS.map((d) => d.id);
 
-  updateHeaderMeta();
-  populateDropdowns();
-  populateStayDropdown();
-  populateByoDropdowns();
-  wireEvents();
-  renderOverview();
-  if (window.lucide) lucide.createIcons();
+    updateTierBadges();
+    populateDropdowns();
+    populateStayDropdown();
+    populateByoDropdowns();
+    wireEvents();
+    renderOverview();
+    if (window.lucide) lucide.createIcons();
 
-  // Immediately run a live AI search for the default filters on load
-  runLiveAiSearch({ forceRefresh: false });
+    // Automatically run live 4-region AI search on load
+    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
+  } catch (err) {
+    console.error("Init error:", err);
+  }
 });
 </script>
 </body>
