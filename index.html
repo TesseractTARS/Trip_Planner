@@ -130,7 +130,7 @@
           <span>Search Live AI</span>
         </button>
 
-        <button type="button" id="btn-discover-new" title="Find 5 brand-new cities not currently shown" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-bold transition cursor-pointer">
+        <button type="button" id="btn-discover-new" title="Find 15+ brand-new cities not currently shown" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-teal-300 border border-slate-700 font-bold transition cursor-pointer">
           <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
           <span>New Cities</span>
         </button>
@@ -208,7 +208,7 @@
           </div>
         </div>
       </div>
-      <div class="relative h-[380px] sm:h-[440px]">
+      <div id="cost-chart-wrap" class="relative" style="height: 480px;">
         <canvas id="costChart"></canvas>
       </div>
     </div>
@@ -1094,6 +1094,11 @@ function renderOverview() {
     capLineMax + 300,
     ...sorted.map((d) => (state.chartMode === "allin" ? getAllInTotal(d) : getGroundTotal(d)) + 200)
   );
+
+  const costWrap = document.getElementById("cost-chart-wrap");
+  if (costWrap) {
+    costWrap.style.height = Math.max(420, sorted.length * 38) + "px";
+  }
 
   try {
     const ctx1 = document.getElementById("costChart").getContext("2d");
