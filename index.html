@@ -2254,7 +2254,11 @@ async function fetchLiveTrips({ forceRefresh = false } = {}) {
         region: state.regionFilter
       })
     });
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const errBody = await res.json().catch(() => null);
+      console.warn("/api/discover failed:", res.status, errBody);
+      return null;
+    }
     const data = await res.json();
     if (Array.isArray(data.destinations) && data.destinations.length > 0) {
       liveSearchCache.set(key, data);
