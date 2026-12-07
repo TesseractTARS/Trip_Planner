@@ -723,11 +723,8 @@ function getTransportCost(d) {
 
 function buildFlightsUrl(d) {
   if (d.flightUrl && d.flightUrl.startsWith("https://")) return d.flightUrl;
-  if (d.destAirport && /^[A-Z]{3}$/.test(d.destAirport) && userConfig.startDate && userConfig.endDate) {
-    return `https://www.kayak.com/flights/${userConfig.airport}-${d.destAirport}/${userConfig.startDate}/${userConfig.endDate}/${userConfig.travelers}adults?sort=price_a`;
-  }
   const destTarget = d.destAirport && /^[A-Z]{3}$/.test(d.destAirport) ? d.destAirport : d.short;
-  const q = `Flights from ${userConfig.airport} to ${destTarget} on ${userConfig.startDate} through ${userConfig.endDate} for ${userConfig.travelers} adults`;
+  const q = `Round-trip flights from ${userConfig.airport} to ${destTarget} (${d.short}) from ${userConfig.startDate} to ${userConfig.endDate} for ${userConfig.travelers} adult${userConfig.travelers > 1 ? "s" : ""}`;
   return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}`;
 }
 
@@ -1777,7 +1774,7 @@ function renderItinerary() {
           <p class="text-sm text-slate-700 mt-1"><strong>Selected Stay:</strong> <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="text-teal-700 underline font-semibold">${s.name} ↗</a> (${s.rating}) — ${s.highlight}</p>
           <p class="text-xs text-slate-600 mt-1.5"><strong>Airlines:</strong> ${d.airline || 'Major Carriers'} · <strong>Food &amp; Transit:</strong> ${d.foodNote} ${d.transportMode}</p>
           <div class="mt-3 flex flex-wrap gap-2">
-            <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-teal-700 transition">Book ${userConfig.airport} → ${d.destAirport || d.short} Flights on Kayak ↗</a>
+            <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-slate-900 text-white text-xs font-bold hover:bg-teal-700 transition">Search ${userConfig.airport} → ${d.destAirport || d.short} on Google Flights ↗</a>
             <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-lg bg-teal-600 text-white text-xs font-bold hover:bg-teal-500 transition">Book Stay on ${getStayPlatformLabel(s)} ↗</a>
           </div>
         </div>
@@ -2419,25 +2416,7 @@ function wireEvents() {
 
 document.addEventListener("DOMContentLoaded", () => {
   try {
-    document.getElementById("footer-year").textContent = String(new Date().getFullYear());
-    state.selectedDestId = DESTINATIONS[0].id;
-    state.byoDestId = DESTINATIONS[0].id;
-    state.compareIds = DESTINATIONS.map((d) => d.id);
-
-    updateTierBadges();
-    populateDropdowns();
-    populateStayDropdown();
-    populateByoDropdowns();
-    wireEvents();
-    renderOverview();
-    if (window.lucide) lucide.createIcons();
-
-    // Automatically run live 4-region AI search on load
-    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
-  } catch (err) {
-    console.error("Init error:", err);
-  }
-});
-</script>
-</body>
-</html>
+    // Run all 4 regional batches in parallel now that Pay-As-You-Go is enabled so cities stream in fast
+    await Promise.all([0, 1, 2, 3].map((idx) => runOneBatch(idx)));
+    stopElapsedTimer();
+// ... existing code ... -->
