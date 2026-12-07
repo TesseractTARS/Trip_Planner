@@ -270,9 +270,9 @@ Keep day descriptions concise (1 sentence each) and provide exactly ${Math.min(t
 function extractAndRepairJson(rawText) {
   if (!rawText) return null;
   let cleaned = String(rawText)
-    .replace(/^```json\s*/i, "")
-    .replace(/^```\s*/i, "")
-    .replace(/```\s*$/i, "")
+    .replace(/^\x60\x60\x60json\s*/i, "")
+    .replace(/^\x60\x60\x60\s*/i, "")
+    .replace(/\x60\x60\x60\s*$/i, "")
     .trim();
 
   const start = cleaned.indexOf("{");
@@ -283,7 +283,6 @@ function extractAndRepairJson(rawText) {
   try {
     return JSON.parse(cleaned);
   } catch (_) {
-    // Strip control characters inside strings and retry
     const sanitized = cleaned.replace(/[\u0000-\u0019]+/g, " ");
     return JSON.parse(sanitized);
   }
