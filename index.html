@@ -752,12 +752,6 @@ function getStayPlatformLabel(s) {
   return s.verifiedDirect ? "Hotel Site" : "Google Hotels";
 }
 
-function getStayPlatformLabel(s) {
-  if (s.platformLabel) return s.platformLabel;
-  if (s.type === "airbnb") return s.verifiedDirect ? "Airbnb Room" : "Airbnb Search";
-  return s.verifiedDirect ? "Hotel Site" : "Booking.com";
-}
-
 function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
   if (dayIdx === 0 || dayIdx === totalDays - 1) {
     return { label: "Arrival / Departure Day — Free Stroll", cost: 0 };
@@ -1059,9 +1053,10 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
       DESTINATIONS = [...mergedDestinations];
       DATA_META = {
         lastUpdated: lastMeta?.lastUpdated || new Date().toISOString().slice(0, 10),
-        source: mergedSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI",
+        source: lastMeta?.source || (mergedSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI"),
         budgetTier: lastMeta?.budgetTier || tierName,
-        grounded: mergedSources.length > 0,
+        grounded: Boolean(lastMeta?.grounded) || mergedSources.length > 0,
+        liveInventory: Boolean(lastMeta?.liveInventory),
         sources: mergedSources.slice(0, 8)
       };
       if (!DESTINATIONS.some((d) => d.id === state.selectedDestId)) state.selectedDestId = DESTINATIONS[0].id;
@@ -1104,9 +1099,10 @@ async function runLiveAiSearch({ forceRefresh = false, excludeCurrent = false } 
     const finalPayload = {
       meta: {
         lastUpdated: lastMeta?.lastUpdated || new Date().toISOString().slice(0, 10),
-        source: mergedSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI",
+        source: lastMeta?.source || (mergedSources.length > 0 ? "Live Gemini + Google Search" : "Live Gemini AI"),
         budgetTier: lastMeta?.budgetTier || tierName,
-        grounded: mergedSources.length > 0,
+        grounded: Boolean(lastMeta?.grounded) || mergedSources.length > 0,
+        liveInventory: Boolean(lastMeta?.liveInventory),
         sources: mergedSources.slice(0, 8)
       },
       destinations: mergedDestinations
@@ -1150,6 +1146,7 @@ function applyLiveResult(data, fromCache) {
     source: data.meta?.source || "Live Gemini AI",
     budgetTier: data.meta?.budgetTier || computeClientBudgetTier(),
     grounded: Boolean(data.meta?.grounded),
+    liveInventory: Boolean(data.meta?.liveInventory),
     sources: Array.isArray(data.meta?.sources) ? data.meta.sources : []
   };
 
