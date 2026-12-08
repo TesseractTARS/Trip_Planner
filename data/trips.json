@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-07",
+    "lastUpdated": "2026-12-08",
     "airports": [
       "ORD",
       "DFW",
@@ -21,7 +21,7 @@
       "region": "Americas",
       "nights": 7,
       "temp": "80°F sunny",
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-08",
       "nonstopFrom": [
         "ORD",
         "DFW",
@@ -33,13 +33,13 @@
       "noPassport": false,
       "flightsPerPerson": {
         "ORD": 430,
-        "DFW": 390,
+        "DFW": 360,
         "JFK": 460,
-        "LAX": 350,
-        "ATL": 440,
-        "MIA": 410,
-        "DEN": 420,
-        "SEA": 480
+        "LAX": 310,
+        "ATL": 420,
+        "MIA": 390,
+        "DEN": 380,
+        "SEA": 440
       },
       "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
       "foodCost": 420,
@@ -149,6 +149,16 @@
       "stays": [
         {
           "type": "hotel",
+          "name": "Hotel Mousai (South Zone)",
+          "rating": "4.8★ (1,250)",
+          "cost": 3200,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Guests love the ultra-luxurious suites featuring private plunge pools and stunning jungle-to-ocean views.",
+          "url": "https://www.google.com/travel/hotels?q=Hotel%20Mousai%20%28South%20Zone%29%20Puerto%20Vallarta",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
           "name": "Marigalante Suites (Hotel Zone)",
           "rating": "4.6★ (410)",
           "cost": 950,
@@ -176,16 +186,6 @@
           "highlight": "Rooftop jacuzzi 2 blocks from Los Muertos Beach in walkable Zona Romántica",
           "url": "https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes",
           "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "type": "resort",
-          "name": "Plaza Pelicanos Club — All-Inclusive",
-          "rating": "4.1★ (6,050)",
-          "cost": 1473,
-          "priceType": "Est. 7-night All-Inclusive total",
-          "highlight": "All meals, drinks, pools & beach club included under $1,500",
-          "url": "https://www.expedia.com/Hotel-Search?destination=Plaza+Pelicanos+Club+Puerto+Vallarta",
-          "img": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80"
         }
       ],
       "itineraries": {
@@ -2499,6 +2499,264 @@
       },
       "lastUpdated": "2026-12-07",
       "img": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "budapesthungary",
+      "name": "Budapest, Hungary",
+      "short": "Budapest",
+      "region": "Europe",
+      "nights": 6,
+      "temp": "55°F pleasant",
+      "nonstopFrom": [
+        "JFK"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 580,
+        "DFW": 640,
+        "JFK": 490,
+        "LAX": 660,
+        "ATL": 610,
+        "MIA": 620,
+        "DEN": 680,
+        "SEA": 690
+      },
+      "foodCost": 320,
+      "transportCost": 75,
+      "transportMode": "Efficient metro, trams, and affordable Bolt rides for quick city traversal",
+      "foodNote": "Hearty Hungarian cuisine and modern cafes offer incredible value for gourmet dining.",
+      "summary": "Stunning neo-Gothic architecture flanks the majestic Danube River, paired with legendary thermal baths and vibrant ruin bars. Travelers adore its blend of imperial grandeur and budget-friendly bohemian charm.",
+      "coords": [
+        47.4979,
+        19.0402
+      ],
+      "tags": {
+        "warmWater": false,
+        "mountain": false,
+        "europe": true,
+        "cheap": true,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 9.0,
+        "label": "9.0/10 · Exceptional Transit Hub",
+        "risk": "low",
+        "airportToStay": "Deák Ferenc Tér via 100E Airport Shuttle Bus (~$6 OW, 35 mins)",
+        "frequency": "Buses run every 10-20 minutes 24/7",
+        "localMoving": "Walkable historic center supported by world-class trams and metro lines",
+        "missWarning": "Always validate your metro and tram tickets to avoid steep on-the-spot inspector fines."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit Budapest Ferenc Liszt International Airport arrivals and board the direct 100E shuttle bus right outside.",
+          "Ride to Deák Ferenc Tér in the city center and take a short walk or quick metro connection to your accommodation."
+        ],
+        "groceries": "SPAR and Aldi supermarkets located throughout every central block",
+        "diningAccess": "Extremely walkable downtown with dense culinary strips in District V and VII",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Direct Bus 100E",
+            "time": "35 min",
+            "cost2": "$6 OW"
+          },
+          {
+            "to": "Szentendre Day Trip",
+            "mode": "HÉV Suburban Train",
+            "time": "40 min",
+            "cost2": "$6 RT"
+          },
+          {
+            "to": "Gellért Thermal Baths",
+            "mode": "Metro / Tram",
+            "time": "15 min",
+            "cost2": "$4 RT"
+          },
+          {
+            "to": "Main Central Market",
+            "mode": "Walk",
+            "time": "10 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Direct 100E Airport Express Bus to city center",
+            "cost": 6
+          },
+          "depart": {
+            "route": "100E Airport Express Bus back to airport",
+            "cost": 6
+          },
+          "walk": {
+            "route": "Extremely pedestrian-friendly Pest riverbanks & old town",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Combined 72-hour transit pass or single tram/metro tickets",
+            "cost": 24
+          },
+          "daytrip": {
+            "route": "HÉV train ticket to charming riverside town Szentendre",
+            "cost": 6
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "parliament|danube",
+          "label": "Hungarian Parliament Guided Tour (~$28/pp)",
+          "cost": 56
+        },
+        {
+          "kw": "baths|spa",
+          "label": "Széchenyi Thermal Baths Entry (~$26/pp)",
+          "cost": 52
+        },
+        {
+          "kw": "bastion|castle",
+          "label": "Fisherman's Bastion Panoramic View (~$8/pp)",
+          "cost": 16
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Casati Budapest Hotel (District VI)",
+          "rating": "4.8★ (920)",
+          "cost": 580,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Charming award-winning boutique hotel set in a 18th-century building near Opera.",
+          "url": "https://www.google.com/travel/hotels?q=Casati%20Budapest%20Hotel%20%28District%20VI%29%20Budapest",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Design Loft Apartment with Balcony (Jewish Quarter)",
+          "rating": "4.95★ (310)",
+          "cost": 520,
+          "priceType": "Est. 6-night total (all fees incl.)",
+          "highlight": "Steps away from Budapest's iconic ruin bars and top artisan bakeries.",
+          "url": "https://www.airbnb.com/s/Budapest%2C%20Hungary/homes",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Aria Hotel Budapest by Library Hotel Collection (District V)",
+          "rating": "4.9★ (540)",
+          "cost": 1450,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Luxury music-themed hotel featuring a phenomenal 360-degree rooftop sky bar.",
+          "url": "https://www.google.com/travel/hotels?q=Aria%20Hotel%20Budapest%20by%20Library%20Hotel%20Collection%20%28District%20V%29%20Budapest",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Riverside Stroll",
+            "Check into your central stay and unpack",
+            "Leisurely twilight walk along the illuminated Chain Bridge and Danube promenade"
+          ],
+          [
+            "Thermal Bath Day",
+            "Morning soak in the outdoor mineral pools of Széchenyi Baths",
+            "Relaxing dinner at a traditional Hungarian bistro in City Park"
+          ],
+          [
+            "Café Culture & Bookstores",
+            "Explore the grand historic New York Café and local bookshops",
+            "Quiet evening cruise on the Danube river watching the parliament glow"
+          ],
+          [
+            "Buda Castle Gardens",
+            "Gentle stroll through the Várkert Bazár and castle royal gardens",
+            "Scenic sunset views over the city from the Buda hills"
+          ],
+          [
+            "Margit Island Escape",
+            "Stroll through the peaceful green parks and Japanese gardens of Margaret Island",
+            "Cozy dinner in the quiet residential streets of District II"
+          ],
+          [
+            "Artisan Markets & Departure",
+            "Final morning browsing local crafts at the Great Market Hall",
+            "Souvenir shopping and departure transfer to the airport"
+          ]
+        ],
+        "mixed": [
+          [
+            "Pest Highlights",
+            "Explore St. Stephen's Basilica and Deák Ferenc Tér",
+            "Drinks at an iconic ruin bar like Szimpla Kert in the Jewish Quarter"
+          ],
+          [
+            "Buda Castle & Bastion",
+            "Tour Matthias Church and Fisherman's Bastion for panoramic views",
+            "Dinner in the historic cobblestone lanes of the Castle District"
+          ],
+          [
+            "Parliament & Shoes on the Danube",
+            "Guided interior tour of the magnificent Hungarian Parliament",
+            "Walk along the moving Holocaust memorial shoes sculpture by the river"
+          ],
+          [
+            "Day Trip to Szentendre",
+            "Take the suburban train north to the artistic riverside town of Szentendre",
+            "Explore local marzipan museums and artisan galleries before returning to Pest"
+          ],
+          [
+            "Gellért Hill & Thermal Spa",
+            "Hike up Gellért Hill for sweeping views followed by an afternoon spa session",
+            "Dinner tasting local goulash and Tokaji wine"
+          ],
+          [
+            "Museum & Departure",
+            "Visit the Hungarian National Museum or House of Terror",
+            "Last-minute pastries and departure transfer"
+          ]
+        ],
+        "attractions": [
+          [
+            "Iconic Landmarks",
+            "Climb the dome of St. Stephen's Basilica",
+            "Sunset photography session at Fisherman's Bastion"
+          ],
+          [
+            "Historic Interiors",
+            "Morning tour of the Hungarian Parliament Building",
+            "Afternoon exploration of the Great Synagogue in Dohány Street"
+          ],
+          [
+            "Buda Castle District",
+            "Explore the Hungarian National Gallery and Royal Palace",
+            "Evening subterranean tour of the Hospital in the Rock Nuclear Bunker"
+          ],
+          [
+            "Full Spa Experience",
+            "Full morning at Széchenyi Thermal Baths outdoor and indoor pools",
+            "Evening food tour sampling traditional chimney cake and local wines"
+          ],
+          [
+            "Szentendre Exploration",
+            "Day trip to Szentendre museums, alleyways, and craft shops",
+            "Return to Pest for vibrant nightlife in District VII"
+          ],
+          [
+            "Market & Viewpoints",
+            "Morning shopping at the Great Market Hall",
+            "Final panoramic views from the Citadel before heading to the airport"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-08",
+      "img": "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
