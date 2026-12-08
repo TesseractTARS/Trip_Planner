@@ -1074,6 +1074,7 @@ async function callGemini(apiKey, model, promptText, useGoogleSearch, timeoutMs 
     thinkingConfig: {
       thinkingLevel: "LOW"
     }
+  };
   // Avoid setting responseMimeType alongside google_search, which can cause HTTP 400
   if (!useGoogleSearch) {
     generationConfig.responseMimeType = "application/json";
