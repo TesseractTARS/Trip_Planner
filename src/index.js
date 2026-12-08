@@ -1,6 +1,6 @@
 // BreakRadar Cloudflare Worker Backend (src/index.js)
-// Handles /api/discover with Gemini + Google Search grounding, live SerpApi Flights/Hotels/Airbnb,
-// and safe JSON repair.
+// Combines Gemini destination/itinerary planning with live SerpApi Google Flights,
+// Google Hotels, and Google Vacation Rentals + Cloudflare Edge Caching.
 
 const PRIMARY_MODEL = "gemini-3.8-flash";
 const FALLBACK_MODELS = [
@@ -52,17 +52,77 @@ const STAY_IMAGES = {
   ]
 };
 
-function jsonResponse(obj, status = 200) {
+function jsonResponse(obj, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(obj), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Access-Control-Allow-Origin": "*",
-      "Cache-Control": "no-store"
+      "Cache-Control": "no-store",
+      ...extraHeaders
     }
   });
 }
 
+function sanitizeHttpsUrl(rawUrl) {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    parsed.protocol = "https:";
+    return parsed.toString();
+  } catch (_) {
+    return "";
+  }
+}
+
+function sanitizeDirectUrl(rawUrl, allowedDomains, requiredPathRegex = null) {
+  if (!rawUrl || typeof rawUrl !== "string") return "";
+  try {
+    const parsed = new URL(rawUrl.trim());
+    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
+    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
+    const domainOk = allowedDomains.some((d) => host === d || host.endsWith("." + d));
+    if (!domainOk) return "";
+    if (requiredPathRegex && !requiredPathRegex.test(parsed.pathname)) return "";
+    parsed.protocol = "https:";
+    return parsed.toString();
+  } catch (_) {
+    return "";
+  }
+}
+
+// =========================================================================
+// URL BUILDERS (Exact-Match Google Hotels, Google Vacation Rentals,
+// Google Flights, and Date-Prefilled Airbnb Search)
+// =========================================================================
+function buildGoogleFlightsUrl({ airport, destAirport, short, startDate, endDate, travelers }) {
+  const destTarget = destAirport && /^[A-Z]{3}$/.test(destAirport) ? destAirport : short;
+  const query = `flights ${airport} to ${destTarget} ${startDate} to ${endDate} ${travelers} adults`;
+  return `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`;
+}
+
+function buildGoogleHotelsExactUrl({ propertyName, cityName, startDate, endDate, travelers }) {
+  const q = `${propertyName} ${cityName} ${startDate} to ${endDate} ${travelers} adults`;
+  return `https://www.google.com/travel/hotels?q=${encodeURIComponent(q)}`;
+}
+
+function buildAirbnbSearchUrl({ cityName, startDate, endDate, travelers, maxNightlyPrice = 0 }) {
+  const slug = encodeURIComponent(cityName);
+  const params = new URLSearchParams({
+    checkin: startDate,
+    checkout: endDate,
+    adults: String(Math.max(1, travelers))
+  });
+  if (maxNightlyPrice > 25) {
+    params.set("price_max", String(Math.round(maxNightlyPrice)));
+  }
+  return `https://www.airbnb.com/s/${slug}/homes?${params.toString()}`;
+}
+
+// =========================================================================
+// SERPAPI LIVE INVENTORY HELPERS
+// =========================================================================
 async function fetchSerpApiJson(paramsObj, timeoutMs = 12000) {
   const qs = new URLSearchParams();
   for (const [k, v] of Object.entries(paramsObj)) {
@@ -75,16 +135,24 @@ async function fetchSerpApiJson(paramsObj, timeoutMs = 12000) {
   const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
   try {
     const resp = await fetch(url, { signal: controller ? controller.signal : undefined });
-    if (!resp.ok) {
-      return { ok: false, error: `SerpApi HTTP ${resp.status}` };
+    const text = await resp.text();
+    let json = null;
+    try {
+      json = JSON.parse(text);
+    } catch (_) {}
+
+    if (resp.status === 429 || (json?.error && /run out of searches|quota|limit/i.test(String(json.error)))) {
+      return { ok: false, quotaExceeded: true, error: String(json?.error || "SerpApi quota reached") };
     }
-    const json = await resp.json();
+    if (!resp.ok || !json) {
+      return { ok: false, quotaExceeded: false, error: `SerpApi HTTP ${resp.status}` };
+    }
     if (json.error) {
-      return { ok: false, error: String(json.error) };
+      return { ok: false, quotaExceeded: false, error: String(json.error) };
     }
-    return { ok: true, data: json };
+    return { ok: true, quotaExceeded: false, data: json };
   } catch (err) {
-    return { ok: false, error: String(err.message || err) };
+    return { ok: false, quotaExceeded: false, error: String(err.message || err) };
   } finally {
     if (timer) clearTimeout(timer);
   }
@@ -92,7 +160,7 @@ async function fetchSerpApiJson(paramsObj, timeoutMs = 12000) {
 
 async function lookupLiveSerpFlights({ apiKey, origin, destAirport, cityName, startDate, endDate, travelers }) {
   const arrivalId = destAirport && /^[A-Z]{3}$/.test(destAirport) ? destAirport : "";
-  if (!apiKey || !origin || (!arrivalId && !cityName)) return null;
+  if (!apiKey || !origin || (!arrivalId && !cityName)) return { data: null, quotaExceeded: false };
 
   const res = await fetchSerpApiJson({
     engine: "google_flights",
@@ -107,12 +175,15 @@ async function lookupLiveSerpFlights({ apiKey, origin, destAirport, cityName, st
     hl: "en"
   });
 
-  if (!res.ok || !res.data) return null;
+  if (res.quotaExceeded) return { data: null, quotaExceeded: true };
+  if (!res.ok || !res.data) return { data: null, quotaExceeded: false };
+
   const d = res.data;
   const candidates = [
     ...(Array.isArray(d.best_flights) ? d.best_flights : []),
     ...(Array.isArray(d.other_flights) ? d.other_flights : [])
   ];
+
   const priced = candidates
     .map((f) => ({ price: Number(f?.price), flight: f }))
     .filter((x) => Number.isFinite(x.price) && x.price > 40)
@@ -131,38 +202,53 @@ async function lookupLiveSerpFlights({ apiKey, origin, destAirport, cityName, st
     /^\/travel\/flights/
   );
 
-  if (!minTotalPrice && !directFlightUrl && !airline) return null;
+  if (!minTotalPrice && !directFlightUrl && !airline) {
+    return { data: null, quotaExceeded: false };
+  }
 
   return {
-    totalPrice: minTotalPrice > 0 ? Math.round(minTotalPrice) : 0,
-    perPerson: minTotalPrice > 0 ? Math.max(70, Math.round(minTotalPrice / Math.max(1, travelers))) : 0,
-    airline,
-    url: directFlightUrl || ""
+    quotaExceeded: false,
+    data: {
+      totalPrice: minTotalPrice > 0 ? Math.round(minTotalPrice) : 0,
+      perPerson: minTotalPrice > 0 ? Math.max(50, Math.round(minTotalPrice / Math.max(1, travelers))) : 0,
+      airline,
+      url: directFlightUrl || buildGoogleFlightsUrl({
+        airport: origin,
+        destAirport: arrivalId,
+        short: cityName,
+        startDate,
+        endDate,
+        travelers
+      })
+    }
   };
 }
 
-async function lookupLiveSerpHotels({ apiKey, queryText, startDate, endDate, travelers, nights }) {
-  if (!apiKey || !queryText) return [];
-  const res = await fetchSerpApiJson({
+async function lookupLiveSerpProperties({ apiKey, cityName, startDate, endDate, travelers, nights, vacationRentals = false, maxBudget = 0 }) {
+  if (!apiKey || !cityName) return { items: [], quotaExceeded: false };
+
+  const params = {
     engine: "google_hotels",
     api_key: apiKey,
-    q: queryText,
+    q: vacationRentals ? `vacation rentals in ${cityName}` : `hotels and resorts in ${cityName}`,
     check_in_date: startDate,
     check_out_date: endDate,
     adults: travelers,
     currency: "USD",
     hl: "en"
-  });
-  if (!res.ok || !res.data) return [];
+  };
+
+  if (vacationRentals) {
+    params.vacation_rentals = "true";
+  }
+
+  const res = await fetchSerpApiJson(params);
+  if (res.quotaExceeded) return { items: [], quotaExceeded: true };
+  if (!res.ok || !res.data) return { items: [], quotaExceeded: false };
 
   const props = Array.isArray(res.data.properties) ? res.data.properties : [];
-  const fallbackHotelsUrl = sanitizeDirectUrl(
-    res.data.search_metadata?.google_hotels_url || "",
-    ["google.com"],
-    /^\/travel\/(hotels|search)/
-  );
 
-  return props
+  const parsed = props
     .map((p) => {
       const extractedTotal = Number(p?.total_rate?.extracted_lowest) || 0;
       const extractedNightly = Number(p?.rate_per_night?.extracted_lowest) || 0;
@@ -170,85 +256,58 @@ async function lookupLiveSerpHotels({ apiKey, queryText, startDate, endDate, tra
         ? Math.round(extractedTotal)
         : (extractedNightly > 0 ? Math.round(extractedNightly * Math.max(1, nights)) : 0);
 
-      let directLink = "";
-      if (p?.link && typeof p.link === "string") {
-        try {
-          const parsedLink = new URL(p.link.trim());
-          if (parsedLink.protocol === "https:" || parsedLink.protocol === "http:") {
-            parsedLink.protocol = "https:";
-            directLink = parsedLink.toString();
-          }
-        } catch (_) {}
-      }
+      const name = String(p?.name || "").trim();
+      const ratingNum = Number(p?.overall_rating) || 0;
+      const reviewsNum = Number(p?.reviews) || 0;
+      const officialUrl = sanitizeHttpsUrl(p?.link || "");
+
+      // Option 2A: Always open Google Hotels pre-filled with exact property, dates & travelers
+      const googleHotelsExactUrl = buildGoogleHotelsExactUrl({
+        propertyName: name,
+        cityName,
+        startDate,
+        endDate,
+        travelers
+      });
+
+      const img = Array.isArray(p?.images) && p.images[0]?.original_image
+        ? sanitizeHttpsUrl(p.images[0].original_image)
+        : (Array.isArray(p?.images) && p.images[0]?.thumbnail ? sanitizeHttpsUrl(p.images[0].thumbnail) : "");
 
       return {
-        name: String(p?.name || "").trim(),
+        name,
         rateTotal,
         isExactTotal: extractedTotal > 0,
-        rating: p?.overall_rating ? `${p.overall_rating}★` : "",
-        reviews: p?.reviews ? `(${Number(p.reviews).toLocaleString()})` : "",
-        url: directLink || fallbackHotelsUrl,
-        isDirectPropertyUrl: Boolean(directLink),
-        img: Array.isArray(p?.images) && p.images[0]?.original_image ? String(p.images[0].original_image) : ""
+        ratingNum,
+        rating: ratingNum > 0 ? `${ratingNum.toFixed(1)}★` : "4.5★",
+        reviews: reviewsNum > 0 ? `(${reviewsNum.toLocaleString()})` : "",
+        url: googleHotelsExactUrl,
+        officialUrl,
+        img,
+        propertyType: String(p?.type || (vacationRentals ? "vacation rental" : "hotel")).toLowerCase()
       };
     })
     .filter((item) => item.name && item.rateTotal > 0);
-}
 
-async function lookupLiveSerpAirbnb({ apiKey, cityName, startDate, endDate, travelers, nights }) {
-  if (!apiKey || !cityName) return null;
-  const res = await fetchSerpApiJson({
-    engine: "google",
-    api_key: apiKey,
-    q: `site:airbnb.com/rooms "${cityName}"`,
-    hl: "en",
-    gl: "us",
-    num: 8
+  // Prefer well-rated stays that fit near the user's budget first
+  parsed.sort((a, b) => {
+    const aFits = maxBudget > 0 && a.rateTotal <= maxBudget ? 1 : 0;
+    const bFits = maxBudget > 0 && b.rateTotal <= maxBudget ? 1 : 0;
+    if (aFits !== bFits) return bFits - aFits;
+    if (a.ratingNum !== b.ratingNum) return b.ratingNum - a.ratingNum;
+    return a.rateTotal - b.rateTotal;
   });
-  if (!res.ok || !res.data) return null;
 
-  const organic = Array.isArray(res.data.organic_results) ? res.data.organic_results : [];
-  for (const r of organic) {
-    const cleanRoomUrl = sanitizeDirectUrl(r?.link || "", ["airbnb.com"], /^\/rooms\/\d+/);
-    if (!cleanRoomUrl) continue;
-
-    const u = new URL(cleanRoomUrl);
-    u.searchParams.set("check_in", startDate);
-    u.searchParams.set("check_out", endDate);
-    u.searchParams.set("adults", String(travelers));
-
-    const snippetText = `${r?.title || ""} ${r?.snippet || ""}`;
-    const priceMatch = snippetText.match(/\$\s?([0-9]{2,5}(?:,[0-9]{3})?)/);
-    let parsedCost = 0;
-    if (priceMatch) {
-      const num = Number(priceMatch[1].replace(/,/g, ""));
-      if (num >= 40 && num <= 25000) {
-        parsedCost = /per night|\/night|\bnight\b/i.test(snippetText) && !/total|for \d+ nights/i.test(snippetText)
-          ? Math.round(num * Math.max(1, nights))
-          : Math.round(num);
-      }
-    }
-
-    const cleanTitle = String(r?.title || `${cityName} Airbnb`)
-      .replace(/\s*-\s*Airbnb.*$/i, "")
-      .replace(/\s*\|\s*Airbnb.*$/i, "")
-      .trim();
-
-    return {
-      name: cleanTitle || `${cityName} Airbnb Listing`,
-      url: u.toString(),
-      cost: parsedCost
-    };
-  }
-  return null;
+  return { items: parsed, quotaExceeded: false };
 }
 
-async function enrichDestinationsWithSerpApi(destinations, payload, tripNights, rooms, apiKey) {
+async function enrichDestinationsWithSerpApi(destinations, payload, tripNights, apiKey) {
   if (!apiKey || !Array.isArray(destinations) || !destinations.length) {
-    return { destinations, serpUsed: false, serpSources: [] };
+    return { destinations, serpUsed: false, serpQuotaExceeded: false, serpSources: [] };
   }
 
   let serpUsed = false;
+  let serpQuotaExceeded = false;
   const serpSources = [];
   const addSource = (title, url) => {
     if (url && url.startsWith("https://") && !serpSources.some((s) => s.url === url)) {
@@ -256,134 +315,164 @@ async function enrichDestinationsWithSerpApi(destinations, payload, tripNights, 
     }
   };
 
-  const enriched = await Promise.all(
-    destinations.map(async (d) => {
-      const copy = { ...d, stays: Array.isArray(d.stays) ? d.stays.map((s) => ({ ...s })) : [] };
+  const stayBudgetTarget = Math.max(250, Math.round(payload.groundCap * 0.72));
+  const enriched = [];
 
-      // 1. Live Google Flights exact price + exact Google Flights URL
-      try {
-        const flightLive = await lookupLiveSerpFlights({
-          apiKey,
-          origin: payload.airport,
-          destAirport: copy.destAirport,
-          cityName: copy.short,
-          startDate: payload.startDate,
-          endDate: payload.endDate,
-          travelers: payload.travelers
-        });
+  for (const d of destinations) {
+    const copy = { ...d, stays: Array.isArray(d.stays) ? d.stays.map((s) => ({ ...s })) : [] };
+    const airbnbPrefillUrl = buildAirbnbSearchUrl({
+      cityName: copy.name,
+      startDate: payload.startDate,
+      endDate: payload.endDate,
+      travelers: payload.travelers,
+      maxNightlyPrice: Math.round(stayBudgetTarget / Math.max(1, tripNights))
+    });
+    copy.airbnbSearchUrl = airbnbPrefillUrl;
 
-        if (flightLive && flightLive.totalPrice > 0) {
-          serpUsed = true;
-          copy.flightTotal = flightLive.totalPrice;
-          copy.flightPerPerson = Math.max(50, Math.round(flightLive.totalPrice / Math.max(1, payload.travelers)));
-          if (flightLive.airline) copy.airline = flightLive.airline;
-          if (flightLive.url) {
-            copy.flightUrl = flightLive.url;
-            copy.flightVerifiedDirect = true;
-            addSource(`Google Flights · ${copy.short} ($${flightLive.totalPrice})`, flightLive.url);
-          }
-          copy.flightNote = `${copy.airline} · Live Google Flights total for ${payload.travelers} adult(s) from ${payload.airport}`;
-        }
-      } catch (_) {}
+    if (serpQuotaExceeded) {
+      enriched.push(copy);
+      continue;
+    }
 
-      // 2. Live Google Hotels exact properties, exact total prices & direct links
-      let hotelMatches = [];
-      try {
-        hotelMatches = await lookupLiveSerpHotels({
-          apiKey,
-          queryText: `hotels and resorts in ${copy.name}`,
-          startDate: payload.startDate,
-          endDate: payload.endDate,
-          travelers: payload.travelers,
-          nights: tripNights
-        });
-      } catch (_) {}
+    // Run Flights + Hotels + Vacation Rentals in parallel for this city (3 SerpApi calls per city)
+    const [flightRes, hotelRes, rentalRes] = await Promise.all([
+      lookupLiveSerpFlights({
+        apiKey,
+        origin: payload.airport,
+        destAirport: copy.destAirport,
+        cityName: copy.short,
+        startDate: payload.startDate,
+        endDate: payload.endDate,
+        travelers: payload.travelers
+      }),
+      lookupLiveSerpProperties({
+        apiKey,
+        cityName: copy.name,
+        startDate: payload.startDate,
+        endDate: payload.endDate,
+        travelers: payload.travelers,
+        nights: tripNights,
+        vacationRentals: false,
+        maxBudget: stayBudgetTarget
+      }),
+      lookupLiveSerpProperties({
+        apiKey,
+        cityName: copy.name,
+        startDate: payload.startDate,
+        endDate: payload.endDate,
+        travelers: payload.travelers,
+        nights: tripNights,
+        vacationRentals: true,
+        maxBudget: stayBudgetTarget
+      })
+    ]);
 
-      // 3. Live Airbnb exact /rooms/<id> listing with dates & adults attached
-      let liveAirbnb = null;
-      try {
-        liveAirbnb = await lookupLiveSerpAirbnb({
-          apiKey,
-          cityName: copy.short,
-          startDate: payload.startDate,
-          endDate: payload.endDate,
-          travelers: payload.travelers,
-          nights: tripNights
-        });
-      } catch (_) {}
+    if (flightRes.quotaExceeded || hotelRes.quotaExceeded || rentalRes.quotaExceeded) {
+      serpQuotaExceeded = true;
+    }
 
-      const finalStays = [];
+    // 1. Apply Live Google Flights
+    if (flightRes.data && flightRes.data.totalPrice > 0) {
+      serpUsed = true;
+      copy.flightTotal = flightRes.data.totalPrice;
+      copy.flightPerPerson = flightRes.data.perPerson;
+      if (flightRes.data.airline) copy.airline = flightRes.data.airline;
+      if (flightRes.data.url) {
+        copy.flightUrl = flightRes.data.url;
+        copy.flightVerifiedDirect = true;
+        addSource(`Google Flights · ${copy.short} ($${flightRes.data.totalPrice})`, flightRes.data.url);
+      }
+      copy.flightNote = `${copy.airline} · Live Google Flights total for ${payload.travelers} adult(s) from ${payload.airport}`;
+    }
 
-      // Keep Airbnb ONLY when we have a real verified airbnb.com/rooms/<id> URL
-      const existingAirbnb = copy.stays.find((s) => s.type === "airbnb" && s.verifiedDirect && /airbnb\.com\/rooms\/\d+/i.test(s.url));
-      if (liveAirbnb && liveAirbnb.url) {
-        serpUsed = true;
+    const finalStays = [];
+
+    // 2. Apply Live Google Vacation Rental (real availability + exact total price for dates)
+    if (rentalRes.items.length > 0) {
+      serpUsed = true;
+      const r = rentalRes.items[0];
+      finalStays.push({
+        type: "airbnb",
+        name: r.name,
+        neighborhood: copy.short,
+        rating: `${r.rating} ${r.reviews}`.trim(),
+        cost: r.rateTotal,
+        allInclusive: false,
+        platformLabel: "Google Vacation Rentals",
+        priceType: `${r.isExactTotal ? "Live Total" : "Live Rate"} · ${tripNights} nts (${payload.travelers} adults)`,
+        highlight: `Live available vacation rental for ${payload.startDate} → ${payload.endDate} (${payload.travelers} adults)`,
+        url: r.url,
+        officialUrl: r.officialUrl || "",
+        airbnbSearchUrl: airbnbPrefillUrl,
+        verifiedDirect: true,
+        img: r.img || STAY_IMAGES.airbnb[0]
+      });
+      addSource(`Vacation Rental · ${r.name} ($${r.rateTotal})`, r.url);
+    }
+
+    // 3. Apply Live Google Hotels (up to 2: Boutique Hotel + Resort/Upscale)
+    if (hotelRes.items.length > 0) {
+      serpUsed = true;
+      const pickedHotels = hotelRes.items.slice(0, 2);
+      pickedHotels.forEach((h, hIdx) => {
+        const isResort = /resort|all[- ]inclusive|spa|beach club/i.test(h.name);
         finalStays.push({
-          type: "airbnb",
-          name: liveAirbnb.name,
+          type: isResort || hIdx === 1 ? "resort" : "hotel",
+          name: h.name,
           neighborhood: copy.short,
-          rating: existingAirbnb?.rating || "4.9★ (Airbnb)",
-          cost: liveAirbnb.cost > 0 ? liveAirbnb.cost : (existingAirbnb?.cost || Math.round(payload.groundCap * 0.55)),
-          allInclusive: false,
-          platformLabel: "Airbnb Room",
-          priceType: liveAirbnb.cost > 0
-            ? `Airbnb Room · ${tripNights}-night total (${payload.travelers} adults)`
-            : `Verified Room Link · Check dates on Airbnb`,
-          highlight: `Exact Airbnb listing pre-filled for ${payload.startDate} → ${payload.endDate} (${payload.travelers} adults)`,
-          url: liveAirbnb.url,
+          rating: `${h.rating} ${h.reviews}`.trim(),
+          cost: h.rateTotal,
+          allInclusive: /all[- ]inclusive/i.test(h.name),
+          platformLabel: "Google Hotels",
+          priceType: `${h.isExactTotal ? "Live Total" : "Live Rate"} · ${tripNights} nts (${payload.travelers} adults)`,
+          highlight: `Exact Google Hotels live rate for ${payload.startDate} → ${payload.endDate} (${payload.travelers} adults)`,
+          url: h.url,
+          officialUrl: h.officialUrl || "",
           verifiedDirect: true,
-          img: existingAirbnb?.img || STAY_IMAGES.airbnb[0]
+          img: h.img || (isResort ? STAY_IMAGES.resort[hIdx % 2] : STAY_IMAGES.hotel[hIdx % 2])
         });
-        addSource(`Airbnb · ${liveAirbnb.name}`, liveAirbnb.url);
-      } else if (existingAirbnb) {
-        finalStays.push(existingAirbnb);
-      }
+        addSource(`Google Hotels · ${h.name} ($${h.rateTotal})`, h.url);
+      });
+    }
 
-      // Replace hotels/resorts with real SerpApi Google Hotels properties & exact total prices
-      if (hotelMatches.length > 0) {
-        serpUsed = true;
-        const pickedHotels = hotelMatches.slice(0, 2);
-        pickedHotels.forEach((h, hIdx) => {
-          const isResort = /resort|all[- ]inclusive|spa|beach club/i.test(h.name);
-          let host = "";
-          try {
-            host = h.url ? new URL(h.url).hostname.replace(/^www\./, "") : "";
-          } catch (_) {}
-          const label = host.includes("google.com")
-            ? "Google Hotels"
-            : (host ? host.split(".")[0].replace(/^./, (c) => c.toUpperCase()) : "Hotel Site");
+    // 4. Optional Airbnb historical recommendation card if Airbnb is typically a strong value
+    const aiAirbnb = copy.stays.find((s) => s.type === "airbnb");
+    if (aiAirbnb && aiAirbnb.cost > 0 && aiAirbnb.cost <= stayBudgetTarget * 1.15) {
+      finalStays.push({
+        type: "airbnb",
+        name: `Airbnb in ${copy.short} (Typical Value)`,
+        neighborhood: aiAirbnb.neighborhood || copy.short,
+        rating: "Historical Est.",
+        cost: aiAirbnb.cost,
+        allInclusive: false,
+        platformLabel: "Airbnb Search",
+        priceType: `Historical Est. · ${tripNights} nts (${payload.travelers} adults)`,
+        highlight: `Airbnb is historically competitive in ${copy.short} around $${aiAirbnb.cost.toLocaleString()} — click to check live Airbnb dates.`,
+        url: airbnbPrefillUrl,
+        verifiedDirect: false,
+        isAirbnbHistorical: true,
+        img: aiAirbnb.img || STAY_IMAGES.airbnb[1]
+      });
+    }
 
-          finalStays.push({
-            type: isResort || hIdx === 1 ? "resort" : "hotel",
-            name: h.name,
-            neighborhood: copy.short,
-            rating: `${h.rating || "4.6★"} ${h.reviews}`.trim(),
-            cost: h.rateTotal,
-            allInclusive: /all[- ]inclusive/i.test(h.name),
-            platformLabel: label,
-            priceType: `${h.isExactTotal ? "Live Total" : "Live Rate"} · ${tripNights} nts (${payload.travelers} adults)`,
-            highlight: `Live rate for ${payload.startDate} → ${payload.endDate} (${payload.travelers} adults)`,
-            url: h.url,
-            verifiedDirect: h.isDirectPropertyUrl,
-            img: h.img || (isResort ? STAY_IMAGES.resort[hIdx % 2] : STAY_IMAGES.hotel[hIdx % 2])
-          });
-          if (h.url) addSource(`${h.name} ($${h.rateTotal})`, h.url);
-        });
-      } else {
-        copy.stays.filter((s) => s.type !== "airbnb").forEach((s) => finalStays.push(s));
-      }
+    if (finalStays.length > 0) {
+      copy.stays = finalStays;
+    }
 
-      if (finalStays.length > 0) {
-        copy.stays = finalStays;
-      }
+    enriched.push(copy);
+  }
 
-      return copy;
-    })
-  );
-
-  return { destinations: enriched, serpUsed, serpSources: serpSources.slice(0, 8) };
+  return {
+    destinations: enriched,
+    serpUsed,
+    serpQuotaExceeded,
+    serpSources: serpSources.slice(0, 10)
+  };
 }
 
+// =========================================================================
+// TRIP MATH & GEMINI PROMPTING
+// =========================================================================
 function computeTripNights(startDate, endDate, fallbackNights) {
   if (startDate && endDate) {
     const diff = Math.round((new Date(endDate + "T00:00:00Z") - new Date(startDate + "T00:00:00Z")) / 86400000);
@@ -398,7 +487,7 @@ function computeBudgetTier(groundCap, nights, rooms) {
   if (perNightPerRoom < 175) {
     return {
       name: "Smart Value",
-      stayGuidance: "high-value boutique hotels, well-rated apartments/Airbnbs, and budget-friendly resorts",
+      stayGuidance: "high-value boutique hotels, well-rated vacation rentals, and budget-friendly resorts",
       foodGuidance: "casual local dining, street food/markets, and occasional sit-down meals"
     };
   }
@@ -427,9 +516,9 @@ function getRegionalSubBatch(region, batchIdx) {
   const b = ((Number(batchIdx) || 0) % 4 + 4) % 4;
   if (region === "Americas") {
     return [
-      { label: "Mexico & Central Coast", focus: "4 distinct cities in Mexico or Central America (e.g., Oaxaca, Mérida, Cabo San Lucas, Costa Rica)" },
+      { label: "Mexico & Central Coast", focus: "4 distinct cities in Mexico or Central America (e.g., Oaxaca, Mérida, Cabo San Lucas, Puerto Vallarta)" },
       { label: "Colonial & Mountain", focus: "4 distinct mountain or colonial cities in the Americas (e.g., Medellín, Antigua Guatemala, Guanajuato, Banff)" },
-      { label: "South America", focus: "4 distinct cities in South America (e.g., Buenos Aires, Cartagena, Lima, Cusco/Sacred Valley)" },
+      { label: "South America", focus: "4 distinct cities in South America (e.g., Buenos Aires, Cartagena, Lima, Cusco)" },
       { label: "US & Canada", focus: "4 distinct cities in the US or Canada (e.g., Santa Fe, Charleston, Montreal, Savannah)" }
     ][b];
   }
@@ -438,12 +527,12 @@ function getRegionalSubBatch(region, batchIdx) {
       { label: "Western Caribbean", focus: "4 distinct Western Caribbean destinations (e.g., Tulum, Isla Mujeres, Montego Bay, Grand Cayman)" },
       { label: "Eastern Caribbean", focus: "4 distinct Eastern Caribbean islands/cities (e.g., San Juan, St. Thomas, St. Lucia, Antigua)" },
       { label: "Southern Caribbean", focus: "4 distinct Southern Caribbean destinations (e.g., Aruba, Curaçao, Barbados, Grenada)" },
-      { label: "Northern Islands", focus: "4 distinct Northern Caribbean/Atlantic island spots (e.g., Nassau/Paradise Island, Turks & Caicos, Bermuda, Punta Cana)" }
+      { label: "Northern Islands", focus: "4 distinct Northern Caribbean/Atlantic spots (e.g., Nassau, Turks & Caicos, Bermuda, Punta Cana)" }
     ][b];
   }
   if (region === "Europe") {
     return [
-      { label: "Iberia", focus: "4 distinct cities in Portugal or Spain (e.g., Porto, Seville, Valencia, Málaga)" },
+      { label: "Iberia", focus: "4 distinct cities in Portugal or Spain (e.g., Lisbon, Porto, Seville, Valencia)" },
       { label: "Mediterranean", focus: "4 distinct Mediterranean cities (e.g., Palermo, Split, Athens, Nice)" },
       { label: "Western Europe", focus: "4 distinct Western European cities (e.g., Amsterdam, Bruges, Edinburgh, Lyon)" },
       { label: "Central Europe", focus: "4 distinct Central European cities (e.g., Prague, Vienna, Budapest, Krakow)" }
@@ -452,7 +541,7 @@ function getRegionalSubBatch(region, batchIdx) {
   if (region === "Global") {
     return [
       { label: "East Asia", focus: "4 distinct East Asian cities (e.g., Tokyo, Kyoto, Seoul, Taipei)" },
-      { label: "Southeast Asia", focus: "4 distinct Southeast Asian destinations (e.g., Bangkok, Chiang Mai, Da Nang, Ubud/Bali)" },
+      { label: "Southeast Asia", focus: "4 distinct Southeast Asian destinations (e.g., Bangkok, Chiang Mai, Da Nang, Ubud)" },
       { label: "Middle East & N. Africa", focus: "4 distinct Middle East or North Africa cities (e.g., Marrakech, Istanbul, Doha, Amman)" },
       { label: "Oceania & Africa", focus: "4 distinct Oceania or Africa destinations (e.g., Sydney, Queenstown, Cape Town, Honolulu)" }
     ][b];
@@ -473,7 +562,7 @@ function buildPrompt(payload, tier, tripNights, rooms) {
   const seedHint = payload.seed ? `\n- Discovery variety seed #${payload.seed}: prioritize fresh, distinct cities.` : "";
 
   return `You are a travel research assistant building a trip comparison dataset.
-Use Google Search to find realistic, up-to-date travel info and prices for:
+Find realistic, up-to-date travel info and estimates for:
 - Departure Airport: ${payload.airport}
 - Travelers: ${payload.travelers} adult(s) (${rooms} room${rooms > 1 ? "s" : ""} needed)
 - Dates: ${payload.startDate} to ${payload.endDate} (${tripNights} nights)
@@ -484,16 +573,10 @@ Use Google Search to find realistic, up-to-date travel info and prices for:
 
 Rules:
 1. Return ONLY a raw JSON object (no markdown fences, no commentary).
-2. Return 4 distinct destinations in this batch.
-3. 3 Stays Per City (up to 3 stays per city):
-   - "airbnb": Real Airbnb stay in the city; include an exact https://www.airbnb.com/rooms/<numeric-id> "sourceUrl" whenever found in Google Search results, or leave "sourceUrl" empty if not found.
-   - "hotel": Real boutique or luxury hotel with a search-grounded price estimate; include "sourceUrl" if an official hotel or booking URL appears in Google Search results.
-   - "resort": Real all-inclusive or luxury resort with a search-grounded price estimate; include "sourceUrl" if an official resort or booking URL appears in Google Search results.
-   Focus on ${tier.stayGuidance}.
-   In each stay object, "cost" MUST be the realistic TOTAL lodging cost for ALL ${tripNights} nights for ALL ${rooms} room${rooms > 1 ? "s" : ""} (including taxes/fees) in USD based on current web results/estimates.
-   Include "neighborhood" (e.g., "Zona Romantica"). NEVER invent fake URLs.
-4. Flights: Include "destAirport" (3-letter IATA code), "airline" (typical carrier(s)), and "flightPerPerson" (realistic round-trip economy fare PER PERSON in USD from ${payload.airport} based on current search results/estimates).
-5. Attractions & Itineraries: Provide 6 to 7 varied attractions per city and ${tripNights}-day arrays for "relaxing", "mixed", and "attractions" (each day: [Title, Daytime, Evening]).
+2. Return 4 distinct destinations in this batch that fit reasonably well within the flight and ground caps.
+3. For each city, provide an accurate 3-letter IATA airport code ("destAirport"), typical carrier ("airline"), and realistic round-trip economy fare PER PERSON ("flightPerPerson") from ${payload.airport}.
+4. Provide 3 representative stays per city ("airbnb", "hotel", "resort") where "cost" is the TOTAL lodging cost for ALL ${tripNights} nights for ALL ${payload.travelers} travelers (${rooms} room${rooms > 1 ? "s" : ""}) in USD.
+5. Provide 5 to 6 varied attractions per city and ${tripNights}-day arrays for "relaxing", "mixed", and "attractions" (each day: [Title, Daytime, Evening]).
 
 JSON Schema:
 {
@@ -550,36 +633,33 @@ JSON Schema:
       "stays": [
         {
           "type": "airbnb",
-          "name": "Airbnb Stay Title (Neighborhood)",
+          "name": "Airbnb Stay (Neighborhood)",
           "neighborhood": "Neighborhood",
-          "rating": "4.9★ (140)",
+          "rating": "4.9★",
           "cost": 850,
           "allInclusive": false,
           "priceType": "Est. · ${tripNights}-night total",
-          "highlight": "Key stay feature",
-          "sourceUrl": ""
+          "highlight": "Key stay feature"
         },
         {
           "type": "hotel",
           "name": "Hotel Name (Neighborhood)",
           "neighborhood": "Neighborhood",
-          "rating": "4.7★ (520)",
+          "rating": "4.7★",
           "cost": 790,
           "allInclusive": false,
-          "priceType": "Search Est. · ${tripNights}-night total",
-          "highlight": "Key hotel feature",
-          "sourceUrl": ""
+          "priceType": "Est. · ${tripNights}-night total",
+          "highlight": "Key hotel feature"
         },
         {
           "type": "resort",
           "name": "Resort Name (Area)",
           "neighborhood": "Area",
-          "rating": "4.6★ (890)",
+          "rating": "4.6★",
           "cost": 1450,
           "allInclusive": true,
-          "priceType": "Search Est. · ${tripNights}-night total",
-          "highlight": "Key resort feature",
-          "sourceUrl": ""
+          "priceType": "Est. · ${tripNights}-night total",
+          "highlight": "Key resort feature"
         }
       ],
       "itineraries": {
@@ -650,9 +730,7 @@ function extractAndRepairJson(rawText) {
   }
 
   let repaired = cleaned;
-  if (inString) {
-    repaired += '"';
-  }
+  if (inString) repaired += '"';
   repaired = repaired.replace(/,\s*$/, "");
   repaired = repaired.replace(/:\s*$/, ": null");
 
@@ -683,7 +761,8 @@ function extractAndRepairJson(rawText) {
       let cut = cleaned.slice(0, lastSafeIndex + 1).replace(/,\s*$/, "");
       if (cut.endsWith(":")) cut += " null";
       const s2 = [];
-      let q = false, e = false;
+      let q = false;
+      let e = false;
       for (let i = 0; i < cut.length; i++) {
         const c = cut[i];
         if (e) { e = false; continue; }
@@ -702,178 +781,12 @@ function extractAndRepairJson(rawText) {
   }
 }
 
-function sanitizeDirectUrl(rawUrl, allowedDomains, requiredPathRegex = null) {
-  if (!rawUrl || typeof rawUrl !== "string") return "";
-  try {
-    const parsed = new URL(rawUrl.trim());
-    if (parsed.protocol !== "https:" && parsed.protocol !== "http:") return "";
-    const host = parsed.hostname.toLowerCase().replace(/^www\./, "");
-    const domainOk = allowedDomains.some((d) => host === d || host.endsWith("." + d));
-    if (!domainOk) return "";
-    if (requiredPathRegex && !requiredPathRegex.test(parsed.pathname)) return "";
-    parsed.protocol = "https:";
-    return parsed.toString();
-  } catch (_) {
-    return "";
-  }
-}
-
-function extractGroundingSources(candidate) {
-  const chunks = candidate?.groundingMetadata?.groundingChunks;
-  if (!Array.isArray(chunks)) return { sources: [], airbnbRoomUrls: [], stayUrls: [], flightUrls: [] };
-  const seen = new Set();
-  const sources = [];
-  const airbnbRoomUrls = [];
-  const stayUrls = [];
-  const flightUrls = [];
-
-  for (const ch of chunks) {
-    const uri = ch?.web?.uri;
-    const title = ch?.web?.title;
-    const clean = sanitizeDirectUrl(uri, [
-      "airbnb.com",
-      "booking.com",
-      "expedia.com",
-      "hotels.com",
-      "kayak.com",
-      "skyscanner.com",
-      "tripadvisor.com",
-      "travel.usnews.com",
-      "lonelyplanet.com",
-      "marriott.com",
-      "hilton.com",
-      "hyatt.com",
-      "ihg.com",
-      "accor.com",
-      "wyndhamhotels.com",
-      "choicehotels.com",
-      "fourseasons.com",
-      "ritzcarlton.com",
-      "radissonhotels.com",
-      "iberostar.com",
-      "melia.com",
-      "aa.com",
-      "united.com",
-      "delta.com",
-      "southwest.com",
-      "alaskaair.com",
-      "jetblue.com"
-    ]);
-    if (clean && !seen.has(clean)) {
-      seen.add(clean);
-      sources.push({
-        title: (title && String(title).trim()) || new URL(clean).hostname.replace(/^www\./, ""),
-        url: clean
-      });
-    }
-    const roomUrl = sanitizeDirectUrl(uri, ["airbnb.com"], /^\/rooms\/\d+/);
-    if (roomUrl && !airbnbRoomUrls.includes(roomUrl)) {
-      airbnbRoomUrls.push(roomUrl);
-    }
-    if (clean && !/airbnb\.com\/rooms\/\d+/i.test(clean)) {
-      if (/flights|airline|aa\.com|united\.com|delta\.com|southwest\.com|alaskaair\.com|jetblue\.com|skyscanner|kayak/i.test(clean)) {
-        if (!flightUrls.includes(clean)) flightUrls.push(clean);
-      } else if (!stayUrls.includes(clean)) {
-        stayUrls.push(clean);
-      }
-    }
-  }
-
-  return { sources: sources.slice(0, 8), airbnbRoomUrls, stayUrls, flightUrls };
-}
-
-function buildVerifiedFlightUrl({ airport, destAirport, short, startDate, endDate, travelers, groundedFlightUrl = "" }) {
-  const directFlight = sanitizeDirectUrl(groundedFlightUrl, [
-    "aa.com",
-    "united.com",
-    "delta.com",
-    "southwest.com",
-    "alaskaair.com",
-    "jetblue.com",
-    "kayak.com",
-    "skyscanner.com"
-  ]);
-  if (directFlight) return { url: directFlight, verifiedDirect: true };
-
-  const destTarget = destAirport && /^[A-Z]{3}$/.test(destAirport) ? destAirport : short;
-  const query = `flights ${airport} to ${destTarget} ${startDate} to ${endDate} ${travelers} adults`;
-  return {
-    url: `https://www.google.com/travel/flights?q=${encodeURIComponent(query)}`,
-    verifiedDirect: false
-  };
-}
-
-function buildVerifiedStayUrl({ type, stayName, neighborhood, city, countryName, startDate, endDate, travelers, rooms, directUrl, fallbackRoomUrl, fallbackStayUrl }) {
-  if (type === "airbnb") {
-    const candidateUrl = directUrl || fallbackRoomUrl || "";
-    const verifiedAirbnb = sanitizeDirectUrl(candidateUrl, ["airbnb.com"], /^\/rooms\/\d+/);
-    if (verifiedAirbnb) {
-      const u = new URL(verifiedAirbnb);
-      u.searchParams.set("check_in", startDate);
-      u.searchParams.set("check_out", endDate);
-      u.searchParams.set("adults", String(travelers));
-      return { url: u.toString(), verifiedDirect: true, invalidAirbnb: false };
-    }
-    const q = encodeURIComponent(`${stayName} ${city}`);
-    const airbnbParams = new URLSearchParams({
-      query: `${stayName}, ${city}`,
-      checkin: startDate,
-      checkout: endDate,
-      adults: String(travelers)
-    });
-    return {
-      url: `https://www.airbnb.com/s/${q}/homes?${airbnbParams.toString()}`,
-      verifiedDirect: false,
-      invalidAirbnb: false
-    };
-  }
-
-  const officialOrBookingDirect = sanitizeDirectUrl(directUrl || fallbackStayUrl, [
-    "marriott.com",
-    "hilton.com",
-    "hyatt.com",
-    "ihg.com",
-    "accor.com",
-    "wyndhamhotels.com",
-    "choicehotels.com",
-    "fourseasons.com",
-    "ritzcarlton.com",
-    "radissonhotels.com",
-    "iberostar.com",
-    "melia.com",
-    "booking.com",
-    "expedia.com",
-    "hotels.com",
-    "tripadvisor.com"
-  ]);
-  if (officialOrBookingDirect) return { url: officialOrBookingDirect, verifiedDirect: true, invalidAirbnb: false };
-
-  const bookingParams = new URLSearchParams({
-    ss: `${stayName}, ${city}`,
-    checkin: startDate,
-    checkout: endDate,
-    group_adults: String(travelers),
-    no_rooms: String(Math.max(1, rooms || 1))
-  });
-  return {
-    url: `https://www.booking.com/searchresults.html?${bookingParams.toString()}`,
-    verifiedDirect: false,
-    invalidAirbnb: false
-  };
-}
-
-function normalizeDestinations(rawList, payload, nights, rooms, groundingData = {}) {
+function normalizeDestinations(rawList, payload, nights, rooms) {
   if (!Array.isArray(rawList) || rawList.length === 0) return [];
-  const groundedRoomUrls = Array.isArray(groundingData.airbnbRoomUrls) ? groundingData.airbnbRoomUrls : [];
-  const groundedStayUrls = Array.isArray(groundingData.stayUrls) ? groundingData.stayUrls : [];
-  const groundedFlightUrls = Array.isArray(groundingData.flightUrls) ? groundingData.flightUrls : [];
   const validRegions = ["Americas", "Caribbean", "Europe", "Global"];
   const batchIdx = Number(payload.batchIdx) || 0;
-  let roomUrlCursor = 0;
-  let stayUrlCursor = 0;
-  let flightUrlCursor = 0;
 
-  return rawList.slice(0, 5).map((d, idx) => {
+  return rawList.slice(0, 4).map((d, idx) => {
     const name = String(d.name || d.short || `Destination ${idx + 1}`).trim();
     const short = String(d.short || name.split(",")[0]).trim();
     const region = validRegions.includes(d.region)
@@ -890,63 +803,46 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundingData = 
       : (rawTotal > 100 ? Math.max(90, Math.round(rawTotal / Math.max(1, payload.travelers))) : 420);
 
     const rawStays = Array.isArray(d.stays) ? d.stays : [];
-    const stays = rawStays
-      .slice(0, 3)
-      .map((s, sIdx) => {
-        const rawType = String(s.type || "hotel").toLowerCase();
-        const type = rawType === "airbnb" || rawType === "resort" ? rawType : "hotel";
-        const stayName = String(s.name || `${short} Stay ${sIdx + 1}`).trim();
-        const neighborhood = String(s.neighborhood || "").trim();
-        const isAI = Boolean(s.allInclusive) || (type === "resort" && /all[- ]inclusive/i.test(stayName));
-        const imgPoolStay = STAY_IMAGES[type] || STAY_IMAGES.hotel;
-        const stayCost = Math.max(150, Math.round(Number(s.cost) || Math.round(payload.groundCap * 0.5)));
+    const stays = rawStays.slice(0, 3).map((s, sIdx) => {
+      const rawType = String(s.type || "hotel").toLowerCase();
+      const type = rawType === "airbnb" || rawType === "resort" ? rawType : "hotel";
+      const stayName = String(s.name || `${short} Stay ${sIdx + 1}`).trim();
+      const neighborhood = String(s.neighborhood || "").trim();
+      const isAI = Boolean(s.allInclusive) || (type === "resort" && /all[- ]inclusive/i.test(stayName));
+      const imgPoolStay = STAY_IMAGES[type] || STAY_IMAGES.hotel;
+      const stayCost = Math.max(150, Math.round(Number(s.cost) || Math.round(payload.groundCap * 0.5)));
 
-        const fallbackRoomUrl =
-          type === "airbnb" && groundedRoomUrls.length > 0
-            ? groundedRoomUrls[roomUrlCursor++ % groundedRoomUrls.length]
-            : "";
-        const fallbackStayUrl =
-          type !== "airbnb" && groundedStayUrls.length > 0
-            ? groundedStayUrls[stayUrlCursor++ % groundedStayUrls.length]
-            : "";
+      const stayUrl = type === "airbnb"
+        ? buildAirbnbSearchUrl({
+            cityName: name,
+            startDate: payload.startDate,
+            endDate: payload.endDate,
+            travelers: payload.travelers,
+            maxNightlyPrice: Math.round(stayCost / Math.max(1, nights))
+          })
+        : buildGoogleHotelsExactUrl({
+            propertyName: stayName,
+            cityName: short,
+            startDate: payload.startDate,
+            endDate: payload.endDate,
+            travelers: payload.travelers
+          });
 
-        const linkInfo = buildVerifiedStayUrl({
-          type,
-          stayName,
-          neighborhood,
-          city: short,
-          countryName: name,
-          startDate: payload.startDate,
-          endDate: payload.endDate,
-          travelers: payload.travelers,
-          rooms,
-          directUrl: s.sourceUrl || s.url || "",
-          fallbackRoomUrl,
-          fallbackStayUrl
-        });
-
-        const platformLabel =
-          type === "airbnb"
-            ? (linkInfo.verifiedDirect ? "Airbnb Room" : "Airbnb Search")
-            : (linkInfo.verifiedDirect ? "Hotel Site" : "Booking.com");
-
-        return {
-          type,
-          name: stayName,
-          neighborhood,
-          rating: String(s.rating || "4.7★"),
-          cost: stayCost,
-          allInclusive: isAI,
-          priceType: String(s.priceType || (type === "airbnb"
-            ? `${linkInfo.verifiedDirect ? "Room Link" : "Est."} · ${nights}-night total (${rooms} rm)`
-            : `${linkInfo.verifiedDirect ? "Hotel Link" : "Est."} · ${nights}-night total (${rooms} rm)`)),
-          highlight: String(s.highlight || "Top-rated stay matched to your budget tier."),
-          url: linkInfo.url,
-          verifiedDirect: linkInfo.verifiedDirect,
-          platformLabel,
-          img: imgPoolStay[(idx + batchIdx + sIdx) % imgPoolStay.length]
-        };
-      });
+      return {
+        type,
+        name: stayName,
+        neighborhood,
+        rating: String(s.rating || "4.7★"),
+        cost: stayCost,
+        allInclusive: isAI,
+        priceType: String(s.priceType || `Est. · ${nights}-night total (${rooms} rm)`),
+        highlight: String(s.highlight || "Top-rated stay matched to your budget tier."),
+        url: stayUrl,
+        verifiedDirect: false,
+        platformLabel: type === "airbnb" ? "Airbnb Search" : "Google Hotels",
+        img: imgPoolStay[(idx + batchIdx + sIdx) % imgPoolStay.length]
+      };
+    });
 
     const baseCoords = Array.isArray(d.coords) && d.coords.length === 2
       ? [Number(d.coords[0]) || 20.0, Number(d.coords[1]) || -80.0]
@@ -973,29 +869,19 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundingData = 
 
     const rawAttractions = Array.isArray(d.attractions) ? d.attractions : [];
     const attractions = rawAttractions.length
-      ? rawAttractions.slice(0, 8).map((a, aIdx) => ({
+      ? rawAttractions.slice(0, 7).map((a, aIdx) => ({
           kw: String(a.kw || `sight${aIdx}`),
           label: String(a.label || `Local Highlight ${aIdx + 1}`),
           cost: Math.max(0, Math.round(Number(a.cost) || 0))
         }))
       : [
           { kw: "historic|old town|plaza", label: `${short} Historic Walk (Free)`, cost: 0 },
-          { kw: "market|food|tasting", label: `Local Food & Market Tasting (~$25/pp)`, cost: 50 },
-          { kw: "view|sunset|boat|park", label: `Scenic Lookout or Boat Tour (~$30/pp)`, cost: 60 }
+          { kw: "market|food|tasting", label: "Local Food & Market Tasting (~$25/pp)", cost: 50 },
+          { kw: "view|sunset|boat|park", label: "Scenic Lookout or Boat Tour (~$30/pp)", cost: 60 }
         ];
 
     const d2d = d.doorToDoor && typeof d.doorToDoor === "object" ? d.doorToDoor : {};
     const dayLegs = d2d.dayLegs && typeof d2d.dayLegs === "object" ? d2d.dayLegs : {};
-
-    const flightLinkInfo = buildVerifiedFlightUrl({
-      airport: payload.airport,
-      destAirport,
-      short,
-      startDate: payload.startDate,
-      endDate: payload.endDate,
-      travelers: payload.travelers,
-      groundedFlightUrl: d.flightUrl || (groundedFlightUrls.length > 0 ? groundedFlightUrls[flightUrlCursor++ % groundedFlightUrls.length] : "")
-    });
 
     return {
       id: String(d.id || short.toLowerCase().replace(/[^a-z0-9]+/g, "-")).replace(/^-|-$/g, "") || `dest-${batchIdx}-${idx}`,
@@ -1010,9 +896,16 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundingData = 
       noPassport: Boolean(d.noPassport),
       flightPerPerson,
       flightTotal: flightPerPerson * Math.max(1, payload.travelers),
-      flightUrl: flightLinkInfo.url,
-      flightVerifiedDirect: flightLinkInfo.verifiedDirect,
-      flightNote: String(d.flightNote || `${airline} · ~$${flightPerPerson}/pp (${flightLinkInfo.verifiedDirect ? "search link" : "AI est."}) from ${payload.airport}`),
+      flightUrl: buildGoogleFlightsUrl({
+        airport: payload.airport,
+        destAirport,
+        short,
+        startDate: payload.startDate,
+        endDate: payload.endDate,
+        travelers: payload.travelers
+      }),
+      flightVerifiedDirect: false,
+      flightNote: String(d.flightNote || `${airline} · ~$${flightPerPerson}/pp (est.) from ${payload.airport}`),
       foodCost: Math.max(120, Math.round(Number(d.foodCost) || 380)),
       transportCost: Math.max(40, Math.round(Number(d.transportCost) || 110)),
       transportMode: String(d.transportMode || "Local transit + airport transfer"),
@@ -1066,27 +959,19 @@ function normalizeDestinations(rawList, payload, nights, rooms, groundingData = 
   });
 }
 
-async function callGemini(apiKey, model, promptText, useGoogleSearch, timeoutMs = 25000) {
+async function callGemini(apiKey, model, promptText, timeoutMs = 25000) {
   const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
-  const generationConfig = {
-    temperature: 0.7,
-    maxOutputTokens: 16384,
-    thinkingConfig: {
-      thinkingLevel: "LOW"
-    }
-  };
-  // Avoid setting responseMimeType alongside google_search, which can cause HTTP 400
-  if (!useGoogleSearch) {
-    generationConfig.responseMimeType = "application/json";
-  }
-
   const bodyObj = {
     contents: [{ role: "user", parts: [{ text: promptText }] }],
-    generationConfig
+    generationConfig: {
+      temperature: 0.7,
+      maxOutputTokens: 16384,
+      responseMimeType: "application/json",
+      thinkingConfig: {
+        thinkingLevel: "LOW"
+      }
+    }
   };
-  if (useGoogleSearch) {
-    bodyObj.tools = [{ google_search: {} }];
-  }
 
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
@@ -1103,7 +988,10 @@ async function callGemini(apiKey, model, promptText, useGoogleSearch, timeoutMs 
   }
 }
 
-async function handleDiscover(request, env) {
+// =========================================================================
+// MAIN API HANDLER WITH CLOUDFLARE EDGE CACHE (6 HOURS)
+// =========================================================================
+async function handleDiscover(request, env, ctx) {
   try {
     const apiKey = env.GEMINI_API_KEY;
     const serpApiKey = env.SERPAPI_API_KEY || "";
@@ -1134,8 +1022,32 @@ async function handleDiscover(request, env) {
       region: String(body.region || "all"),
       excludeCities: Array.isArray(body.excludeCities) ? body.excludeCities.slice(0, 40) : [],
       batchIdx: Number(body.batchIdx) || 0,
-      useSearch: body.useSearch !== false
+      forceRefresh: Boolean(body.forceRefresh)
     };
+
+    // Edge cache key (saves SerpApi & Gemini credits on repeated searches)
+    const cache = typeof caches !== "undefined" ? caches.default : null;
+    const cacheKeyUrl = new URL(request.url);
+    cacheKeyUrl.pathname = "/api/discover-cache-v1";
+    cacheKeyUrl.search = new URLSearchParams({
+      airport: payload.airport,
+      travelers: String(payload.travelers),
+      groundCap: String(payload.groundCap),
+      flightCap: String(payload.flightCap),
+      startDate: payload.startDate,
+      endDate: payload.endDate,
+      region: payload.region,
+      batchIdx: String(payload.batchIdx),
+      seed: String(payload.seed)
+    }).toString();
+    const cacheReq = new Request(cacheKeyUrl.toString(), { method: "GET" });
+
+    if (cache && !payload.forceRefresh && payload.excludeCities.length === 0) {
+      const cachedResp = await cache.match(cacheReq);
+      if (cachedResp) {
+        return cachedResp;
+      }
+    }
 
     const tripNights = computeTripNights(payload.startDate, payload.endDate, body.nights);
     const rooms = Math.max(1, Math.ceil(payload.travelers / 2));
@@ -1143,78 +1055,78 @@ async function handleDiscover(request, env) {
     const promptText = buildPrompt(payload, tier, tripNights, rooms);
 
     const modelsToTry = [PRIMARY_MODEL, ...FALLBACK_MODELS.filter((m) => m !== PRIMARY_MODEL)];
-    const attemptModes = payload.useSearch ? [true, false] : [false];
     const errors = [];
     let quotaExceeded = false;
 
     for (const model of modelsToTry) {
-      for (const useSearch of attemptModes) {
-        try {
-          const resp = await callGemini(apiKey, model, promptText, useSearch);
-          if (!resp.ok) {
-            const errText = await resp.text();
-            if (resp.status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(errText)) {
-              quotaExceeded = true;
-            }
-            errors.push(`${model}(search=${useSearch}) HTTP ${resp.status}: ${errText.slice(0, 180)}`);
-            continue;
+      try {
+        const resp = await callGemini(apiKey, model, promptText);
+        if (!resp.ok) {
+          const errText = await resp.text();
+          if (resp.status === 429 || /RESOURCE_EXHAUSTED|quota/i.test(errText)) {
+            quotaExceeded = true;
           }
-
-          const data = await resp.json();
-          const candidate = data?.candidates?.[0];
-          const parts = candidate?.content?.parts || [];
-          const text = parts.map((p) => p.text || "").join("\n").trim();
-
-          const parsed = extractAndRepairJson(text);
-          const grounding = useSearch ? extractGroundingSources(candidate) : { sources: [], airbnbRoomUrls: [], stayUrls: [], flightUrls: [] };
-          const destinations = normalizeDestinations(
-            parsed.destinations,
-            payload,
-            tripNights,
-            rooms,
-            grounding
-          );
-
-          if (!destinations.length) {
-            errors.push(`${model}(search=${useSearch}) returned 0 normalized destinations`);
-            continue;
-          }
-
-          const serpResult = await enrichDestinationsWithSerpApi(
-            destinations,
-            payload,
-            tripNights,
-            rooms,
-            serpApiKey
-          );
-
-          const finalDestinations = serpResult.destinations;
-          const combinedSources = [
-            ...serpResult.serpSources,
-            ...(useSearch ? grounding.sources : [])
-          ].slice(0, 8);
-
-          const hasSources = combinedSources.length > 0;
-          const sourceLabel = serpResult.serpUsed
-            ? (hasSources ? "Live SerpApi + Gemini + Search" : "Live SerpApi + Gemini AI")
-            : (hasSources ? "Live Gemini + Google Search" : "Live Gemini AI");
-
-          return jsonResponse({
-            meta: {
-              lastUpdated: new Date().toISOString().slice(0, 10),
-              source: sourceLabel,
-              modelUsed: model,
-              grounded: hasSources || serpResult.serpUsed,
-              liveInventory: serpResult.serpUsed,
-              sources: combinedSources,
-              budgetTier: tier.name,
-              batchIdx: payload.batchIdx
-            },
-            destinations: finalDestinations
-          });
-        } catch (err) {
-          errors.push(`${model}(search=${useSearch}) ${String(err.message || err).slice(0, 160)}`);
+          errors.push(`${model} HTTP ${resp.status}: ${errText.slice(0, 160)}`);
+          continue;
         }
+
+        const data = await resp.json();
+        const candidate = data?.candidates?.[0];
+        const parts = candidate?.content?.parts || [];
+        const text = parts.map((p) => p.text || "").join("\n").trim();
+
+        const parsed = extractAndRepairJson(text);
+        const destinations = normalizeDestinations(parsed.destinations, payload, tripNights, rooms);
+
+        if (!destinations.length) {
+          errors.push(`${model} returned 0 normalized destinations`);
+          continue;
+        }
+
+        const serpResult = await enrichDestinationsWithSerpApi(
+          destinations,
+          payload,
+          tripNights,
+          serpApiKey
+        );
+
+        const sourceLabel = serpResult.serpUsed
+          ? "Live SerpApi (Flights + Hotels + Rentals) + Gemini"
+          : (serpResult.serpQuotaExceeded
+              ? "Gemini AI (SerpApi Monthly Limit Reached)"
+              : "Live Gemini AI");
+
+        const resultObj = {
+          meta: {
+            lastUpdated: new Date().toISOString().slice(0, 10),
+            source: sourceLabel,
+            modelUsed: model,
+            grounded: serpResult.serpUsed,
+            liveInventory: serpResult.serpUsed,
+            serpQuotaExceeded: serpResult.serpQuotaExceeded,
+            sources: serpResult.serpSources,
+            budgetTier: tier.name,
+            batchIdx: payload.batchIdx
+          },
+          destinations: serpResult.destinations
+        };
+
+        const response = jsonResponse(resultObj, 200, {
+          "Cache-Control": "public, max-age=21600"
+        });
+
+        if (cache && payload.excludeCities.length === 0) {
+          const toCache = response.clone();
+          if (ctx && typeof ctx.waitUntil === "function") {
+            ctx.waitUntil(cache.put(cacheReq, toCache));
+          } else {
+            await cache.put(cacheReq, toCache);
+          }
+        }
+
+        return response;
+      } catch (err) {
+        errors.push(`${model} ${String(err.message || err).slice(0, 160)}`);
       }
     }
 
@@ -1234,7 +1146,7 @@ async function handleDiscover(request, env) {
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/discover") {
       if (request.method === "OPTIONS") {
@@ -1247,7 +1159,7 @@ export default {
           }
         });
       }
-      return handleDiscover(request, env);
+      return handleDiscover(request, env, ctx);
     }
     return env.ASSETS.fetch(request);
   }
