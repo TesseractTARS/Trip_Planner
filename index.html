@@ -99,18 +99,18 @@
           <input id="ctrl-start-date" type="date" value="2027-03-13" class="bg-slate-900 text-teal-300 font-bold focus:outline-none cursor-pointer">
           <span class="text-slate-500">→</span>
           <input id="ctrl-end-date" type="date" value="2027-03-20" class="bg-slate-900 text-teal-300 font-bold focus:outline-none cursor-pointer">
-        </label>
-
-        <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5">
+        <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 hover:border-amber-400 transition">
           <span class="text-slate-400 font-semibold">Ground Cap:</span>
-          <span id="ctrl-ground-val" class="text-amber-300 font-extrabold min-w-[46px]">$1,500</span>
-          <input id="ctrl-ground-cap" type="range" min="600" max="8000" step="100" value="1500" class="w-16 sm:w-20 accent-amber-400 cursor-pointer">
+          <span class="text-amber-300 font-extrabold">$</span>
+          <input id="ctrl-ground-input" type="number" min="300" max="25000" step="50" value="1500" aria-label="Ground cap amount in dollars" class="w-16 bg-slate-800 border border-slate-600 rounded-md px-1.5 py-0.5 text-amber-300 font-extrabold text-xs focus:outline-none focus:border-amber-400">
+          <input id="ctrl-ground-cap" type="range" min="300" max="8000" step="50" value="1500" aria-label="Ground cap slider" class="w-16 sm:w-20 accent-amber-400 cursor-pointer">
         </label>
 
-        <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5">
+        <label class="flex items-center gap-1.5 bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 hover:border-sky-400 transition">
           <span class="text-slate-400 font-semibold">Flight Cap:</span>
-          <span id="ctrl-flight-val" class="text-sky-300 font-extrabold min-w-[46px]">$1,800</span>
-          <input id="ctrl-flight-cap" type="range" min="400" max="8000" step="100" value="1800" class="w-16 sm:w-20 accent-sky-400 cursor-pointer">
+          <span class="text-sky-300 font-extrabold">$</span>
+          <input id="ctrl-flight-input" type="number" min="200" max="25000" step="50" value="1800" aria-label="Flight cap amount in dollars" class="w-16 bg-slate-800 border border-slate-600 rounded-md px-1.5 py-0.5 text-sky-300 font-extrabold text-xs focus:outline-none focus:border-sky-400">
+          <input id="ctrl-flight-cap" type="range" min="200" max="8000" step="50" value="1800" aria-label="Flight cap slider" class="w-16 sm:w-20 accent-sky-400 cursor-pointer">
         </label>
 
         <span id="budget-tier-badge-lg" class="hidden lg:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-teal-950 text-teal-300 border border-teal-800 font-bold">
@@ -784,6 +784,13 @@ function getDayAttraction(dest, pace, dayIdx, totalDays, dayArr) {
 
 function getDestAttractionsCost(dest, pace = "mixed") {
   const days = (dest.itineraries && (dest.itineraries[pace] || dest.itineraries.mixed)) || [];
+  let sum = 0;
+  days.forEach((dayArr, idx) => {
+    sum += getDayAttraction(dest, pace, idx, days.length, dayArr).cost;
+  });
+  return Math.round(sum);
+}
+
 // Picks the highest-value live stay in the city that fits within the ground cap (or lowest-cost stay if all exceed)
 function getFeaturedStayIndex(d) {
   const stays = getStays(d);
@@ -1885,83 +1892,251 @@ function renderItinerary() {
 }
 
 // =========================================================================
-// 8. EVENT WIRING & INITIALIZATION (Smart On-Demand: 0 Credits on Page Load)
+// 6. BUILD YOUR OWN (3/DAY) & LEAFLET MAPS
 // =========================================================================
-function wireEvents() {
-  document.getElementById("ctrl-airport").addEventListener("change", (e) => {
-    userConfig.airport = e.target.value;
-    markFiltersDirty();
+function formatClockMin(totalMin) {
+  const hrs24 = Math.floor(totalMin / 60) % 24;
+  const mins = totalMin % 60;
+  const suffix = hrs24 >= 12 ? "PM" : "AM";
+  const hrs12 = hrs24 % 12 === 0 ? 12 : hrs24 % 12;
+  return `${hrs12}:${String(mins).padStart(2, "0")} ${suffix}`;
+}
+
+function getActivityCatalog(dest) {
+  const baseLat = Array.isArray(dest.coords) ? Number(dest.coords[0]) : 20.0;
+  const baseLng = Array.isArray(dest.coords) ? Number(dest.coords[1]) : -80.0;
+  const raw = Array.isArray(dest.attractions) ? dest.attractions : [];
+  const zones = ["Old Town / Center", "Waterfront / Scenic", "Cultural Quarter", "Day-Trip Zone"];
+  const offsets = [
+    [0.012, 0.014], [-0.014, 0.018], [0.018, -0.015],
+    [-0.018, -0.012], [0.025, 0.008], [-0.009, -0.024], [0.022, -0.022]
+  ];
+  return raw.map((a, idx) => ({
+    id: `${dest.id}-act-${idx}`,
+    name: String(a.label || `Highlight ${idx + 1}`).replace(/\s*\([^)]*\)\s*$/, "").trim(),
+    label: a.label,
+    cost: Math.max(0, Number(a.cost) || 0),
+    zone: zones[idx % zones.length],
+    durHrs: idx % 3 === 0 ? 3 : 2,
+    coords: [baseLat + offsets[idx % offsets.length][0], baseLng + offsets[idx % offsets.length][1]]
+  }));
+}
+
+function getByoPlan(destId, nights) {
+  if (!state.byoPlans[destId] || state.byoPlans[destId].length !== nights) {
+    state.byoPlans[destId] = Array.from({ length: nights }, () => []);
+  }
+  return state.byoPlans[destId];
+}
+
+function computeByoDay(dest, dayIdx, slotIds, catalog) {
+  const timeline = [];
+  let curMin = state.byoStartMin;
+  let dayTransit = 0;
+  let dayTickets = 0;
+  const legs = dest.doorToDoor?.dayLegs || {};
+
+  if (dayIdx === 0) {
+    const arrCost = Number(legs.arrive?.cost) || 20;
+    dayTransit += arrCost;
+    timeline.push({ type: "airport", label: "Airport Arrival Transfer", detail: legs.arrive?.route || dest.transportMode, cost: arrCost });
+  }
+
+  let prevZone = "Stay";
+  slotIds.forEach((id, idx) => {
+    const act = catalog.find((a) => a.id === id);
+    if (!act) return;
+    const sameZone = prevZone === act.zone;
+    const legMin = sameZone ? 8 : (act.zone === "Day-Trip Zone" ? 40 : 18);
+    const legCost = sameZone ? 0 : (act.zone === "Day-Trip Zone" ? (Number(legs.daytrip?.cost) || 28) : (Number(legs.metro?.cost) || 10));
+    const legMode = sameZone ? "Walk" : (act.zone === "Day-Trip Zone" ? "Shuttle / Excursion" : "Local Transit / Rideshare");
+    dayTransit += legCost;
+    timeline.push({
+      type: "leg",
+      timeRange: `${formatClockMin(curMin)}–${formatClockMin(curMin + legMin)}`,
+      mode: legMode,
+      min: legMin,
+      cost: legCost,
+      savedNote: sameZone ? "Same zone · $0 walk!" : ""
+    });
+    curMin += legMin;
+
+    const durMin = act.durHrs * 60;
+    const tixScaled = Math.round(act.cost * (userConfig.travelers / 2));
+    dayTickets += tixScaled;
+    timeline.push({
+      type: "stop",
+      slotIdx: idx,
+      act,
+      durHrs: act.durHrs,
+      tixScaled,
+      timeRange: `${formatClockMin(curMin)}–${formatClockMin(curMin + durMin)}`
+    });
+    curMin += durMin;
+    prevZone = act.zone;
   });
 
-  document.getElementById("ctrl-travelers").addEventListener("change", (e) => {
-    userConfig.travelers = Number(e.target.value) || 2;
-    markFiltersDirty();
+  if (slotIds.length > 0) {
+    const retMin = 15;
+    const retCost = prevZone === "Old Town / Center" ? 0 : 8;
+    dayTransit += retCost;
+    timeline.push({
+      type: "return",
+      timeRange: `${formatClockMin(curMin)}–${formatClockMin(curMin + retMin)}`,
+      label: "Return to Stay",
+      mode: retCost === 0 ? "Walk" : "Short Ride",
+      min: retMin,
+      cost: retCost
+    });
+  }
+
+  if (dayIdx === dest.nights - 1) {
+    const depCost = Number(legs.depart?.cost) || 20;
+    dayTransit += depCost;
+    timeline.push({ type: "airport", label: "Departure Airport Transfer", detail: legs.depart?.route || dest.transportMode, cost: depCost });
+  }
+
+  return { timeline, dayTransit, dayTickets };
+}
+
+function populateByoDropdowns() {
+  if (!DESTINATIONS.length) return;
+  const destSel = document.getElementById("byo-dest-select");
+  if (!destSel) return;
+  destSel.innerHTML = DESTINATIONS.map((d) => `<option value="${d.id}">${d.name}</option>`).join("");
+  if (!DESTINATIONS.some((d) => d.id === state.byoDestId)) state.byoDestId = DESTINATIONS[0].id;
+  destSel.value = state.byoDestId;
+
+  const d = DESTINATIONS.find((x) => x.id === state.byoDestId) || DESTINATIONS[0];
+  const stays = getStays(d);
+  const staySel = document.getElementById("byo-stay-select");
+  if (staySel) {
+    staySel.innerHTML = stays.map((s, i) => `<option value="${i}">${s.name} ($${getStayCost(s).toLocaleString()})</option>`).join("");
+    if (state.byoStayIdx >= stays.length) state.byoStayIdx = 0;
+    staySel.value = String(state.byoStayIdx);
+  }
+}
+
+function renderItinMap(dest, stay) {
+  const el = document.getElementById("itin-map");
+  if (!el || typeof L === "undefined" || !Array.isArray(dest.coords)) return;
+  if (itinMapInstance) {
+    itinMapInstance.remove();
+    itinMapInstance = null;
+  }
+  itinMapInstance = L.map(el, { scrollWheelZoom: false }).setView(dest.coords, 12);
+  L.tileLayer(ARCGIS_TILES, { attribution: "&copy; Esri" }).addTo(itinMapInstance);
+  itinMapLayer = L.layerGroup().addTo(itinMapInstance);
+
+  const homeIcon = L.divIcon({ className: "", html: '<div class="map-pin-home">★</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
+  L.marker(dest.coords, { icon: homeIcon }).bindPopup(`<strong>${stay.name}</strong>`).addTo(itinMapLayer);
+
+  const cat = getActivityCatalog(dest);
+  const pts = [dest.coords];
+  cat.forEach((a, i) => {
+    const poiIcon = L.divIcon({ className: "", html: `<div class="map-pin-poi">${i + 1}</div>`, iconSize: [22, 22], iconAnchor: [11, 11] });
+    L.marker(a.coords, { icon: poiIcon }).bindPopup(`<strong>${a.name}</strong><br>${a.zone}`).addTo(itinMapLayer);
+    pts.push(a.coords);
+  });
+  if (pts.length > 1) itinMapInstance.fitBounds(pts, { padding: [26, 26], maxZoom: 13 });
+}
+
+function renderByoMap(dest, stay, activeSlots) {
+  const el = document.getElementById("byo-map");
+  if (!el || typeof L === "undefined" || !Array.isArray(dest.coords)) return;
+  if (!byoMapInstance) {
+    byoMapInstance = L.map(el, { scrollWheelZoom: false }).setView(dest.coords, 12);
+    L.tileLayer(ARCGIS_TILES, { attribution: "&copy; Esri" }).addTo(byoMapInstance);
+    byoMapLayer = L.layerGroup().addTo(byoMapInstance);
+  } else {
+    byoMapLayer.clearLayers();
+  }
+
+  const homeIcon = L.divIcon({ className: "", html: '<div class="map-pin-home">★</div>', iconSize: [28, 28], iconAnchor: [14, 14] });
+  L.marker(dest.coords, { icon: homeIcon }).bindPopup(`<strong>Stay:</strong> ${stay.name}`).addTo(byoMapLayer);
+
+  const cat = getActivityCatalog(dest);
+  const routePts = [dest.coords];
+  activeSlots.forEach((id, idx) => {
+    const act = cat.find((a) => a.id === id);
+    if (!act) return;
+    const stopIcon = L.divIcon({ className: "", html: `<div class="map-pin-stop">${idx + 1}</div>`, iconSize: [26, 26], iconAnchor: [13, 13] });
+    L.marker(act.coords, { icon: stopIcon }).bindPopup(`<strong>Stop ${idx + 1}:</strong> ${act.name}`).addTo(byoMapLayer);
+    routePts.push(act.coords);
   });
 
-  document.getElementById("ctrl-start-date").addEventListener("change", (e) => {
-    if (e.target.value) {
-      userConfig.startDate = e.target.value;
-      const endInput = document.getElementById("ctrl-end-date");
-      if (endInput && endInput.value && endInput.value <= userConfig.startDate) {
-        const nextEnd = new Date(new Date(userConfig.startDate + "T00:00:00Z").getTime() + 7 * 86400000).toISOString().slice(0, 10);
-        endInput.value = nextEnd;
-        userConfig.endDate = nextEnd;
-      }
-      markFiltersDirty();
+  if (routePts.length > 1) {
+    L.polyline([...routePts, dest.coords], { color: "#0D7A7A", weight: 3, dashArray: "6 6" }).addTo(byoMapLayer);
+    byoMapInstance.fitBounds(routePts, { padding: [30, 30], maxZoom: 14 });
+  } else {
+    byoMapInstance.setView(dest.coords, 12);
+  }
+  setTimeout(() => { if (byoMapInstance) byoMapInstance.invalidateSize(); }, 80);
+}
+
+function renderBuilder() {
+  if (!DESTINATIONS.length) return;
+  const d = DESTINATIONS.find((x) => x.id === state.byoDestId) || DESTINATIONS[0];
+  const stays = getStays(d);
+  const s = stays[state.byoStayIdx] || stays[0];
+  const cat = getActivityCatalog(d);
+  const plan = getByoPlan(d.id, d.nights);
+  if (state.byoDayIdx >= d.nights) state.byoDayIdx = 0;
+
+  const dayPills = document.getElementById("byo-day-pills");
+  dayPills.innerHTML = Array.from({ length: d.nights }, (_, i) => {
+    const cnt = (plan[i] || []).length;
+    const active = i === state.byoDayIdx;
+    return `<button type="button" data-day="${i}" class="byo-day-btn px-3 py-1.5 rounded-full text-xs font-bold border transition ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300 hover:border-teal-600'}">Day ${i + 1}${cnt ? ` (${cnt})` : ''}</button>`;
+  }).join("");
+  dayPills.querySelectorAll(".byo-day-btn").forEach((b) => b.addEventListener("click", () => {
+    state.byoDayIdx = Number(b.dataset.day);
+    renderBuilder();
+  }));
+
+  const weekComputed = plan.map((slots, i) => computeByoDay(d, i, slots, cat));
+  const totalWeekTransit = weekComputed.reduce((sum, r) => sum + r.dayTransit, 0);
+  const totalWeekTickets = weekComputed.reduce((sum, r) => sum + r.dayTickets, 0);
+  const stayCost = getStayCost(s);
+  const foodCost = getFoodCost(d, s);
+  const groundTotal = stayCost + foodCost + totalWeekTransit + totalWeekTickets;
+  const fl = getFlightCost(d);
+  const underCap = groundTotal <= userConfig.groundCap;
+
+  document.getElementById("byo-budget-strip").innerHTML = `
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center"><p class="text-[10px] text-slate-500 font-bold uppercase">Flights</p><p class="text-sm font-extrabold text-slate-900">$${fl.toLocaleString()}</p></div>
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center"><p class="text-[10px] text-slate-500 font-bold uppercase">Stay</p><p class="text-sm font-extrabold text-teal-800">$${stayCost.toLocaleString()}</p></div>
+    <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200 text-center"><p class="text-[10px] text-slate-500 font-bold uppercase">Food</p><p class="text-sm font-extrabold text-slate-900">$${foodCost.toLocaleString()}</p></div>
+    <div class="p-2.5 rounded-xl bg-amber-50 border border-amber-200 text-center"><p class="text-[10px] text-amber-800 font-bold uppercase">Custom Transit+Tix</p><p class="text-sm font-extrabold text-amber-900">$${(totalWeekTransit + totalWeekTickets).toLocaleString()}</p></div>
+    <div class="col-span-2 sm:col-span-1 p-2.5 rounded-xl ${underCap ? 'bg-teal-50 border border-teal-200' : 'bg-orange-50 border border-orange-200'} text-center"><p class="text-[10px] font-bold uppercase ${underCap ? 'text-teal-800' : 'text-orange-800'}">Custom Ground</p><p class="text-sm font-extrabold ${underCap ? 'text-teal-900' : 'text-orange-900'}">$${groundTotal.toLocaleString()}</p></div>
+  `;
+
+  const activeSlots = plan[state.byoDayIdx] || [];
+  const activeRes = weekComputed[state.byoDayIdx];
+  document.getElementById("byo-catalog-count").textContent = String(cat.length);
+  document.getElementById("byo-slots-left").textContent = `${Math.max(0, 3 - activeSlots.length)} slots open`;
+  document.getElementById("byo-active-day-label").textContent = `Day ${state.byoDayIdx + 1}`;
+
+  const catList = document.getElementById("byo-catalog-list");
+  catList.innerHTML = cat.map((a) => {
+    const picked = activeSlots.includes(a.id);
+    const full = activeSlots.length >= 3;
+    const tixScaled = Math.round(a.cost * (userConfig.travelers / 2));
+    return `
+      <div class="p-3 rounded-xl border ${picked ? 'border-teal-500 bg-teal-50/40' : 'border-slate-200 bg-slate-50/50'} flex items-center justify-between gap-2 text-xs">
+        <div>
+          <p class="font-bold text-slate-900">${a.name}</p>
+          <p class="text-[11px] text-slate-500">${a.zone} · ${a.durHrs}h · ${tixScaled === 0 ? 'Free' : '$' + tixScaled}</p>
+        </div>
+        <button type="button" data-add-act="${a.id}" ${picked || full ? 'disabled' : ''} class="byo-add-btn shrink-0 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition ${picked ? 'bg-teal-100 text-teal-800' : 'bg-slate-900 text-white hover:bg-teal-700 disabled:opacity-30'}">${picked ? 'Added' : '+ Add'}</button>
+      </div>
+    `;
+  }).join("");
+  catList.querySelectorAll(".byo-add-btn").forEach((b) => b.addEventListener("click", () => {
+    if (activeSlots.length < 3 && !activeSlots.includes(b.dataset.addAct)) {
+      plan[state.byoDayIdx] = [...activeSlots, b.dataset.addAct];
+      renderBuilder();
     }
-  });
-
-  document.getElementById("ctrl-end-date").addEventListener("change", (e) => {
-    if (e.target.value) {
-      userConfig.endDate = e.target.value;
-      markFiltersDirty();
-    }
-  });
-
-  const groundSlider = document.getElementById("ctrl-ground-cap");
-  groundSlider.addEventListener("input", (e) => {
-    userConfig.groundCap = Number(e.target.value) || 1500;
-    document.getElementById("ctrl-ground-val").textContent = "$" + userConfig.groundCap.toLocaleString();
-    DATA_META.budgetTier = computeClientBudgetTier();
-    updateTierBadges();
-  });
-  groundSlider.addEventListener("change", () => {
-    markFiltersDirty();
-  });
-
-  const flightSlider = document.getElementById("ctrl-flight-cap");
-  flightSlider.addEventListener("input", (e) => {
-    userConfig.flightCap = Number(e.target.value) || 1800;
-    document.getElementById("ctrl-flight-val").textContent = "$" + userConfig.flightCap.toLocaleString();
-  });
-  flightSlider.addEventListener("change", () => {
-    markFiltersDirty();
-  });
-
-  document.getElementById("btn-search-now").addEventListener("click", () => {
-    runLiveAiSearch({ forceRefresh: false, appendNextBatch: false });
-  });
-
-  document.getElementById("btn-load-more").addEventListener("click", () => {
-    runLiveAiSearch({ forceRefresh: false, appendNextBatch: true });
-  });
-
-  document.getElementById("btn-retry-live").addEventListener("click", () => {
-    runLiveAiSearch({ forceRefresh: false, appendNextBatch: false });
-  });
-
-  document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
-  document.querySelectorAll(".mobile-nav-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.mtab)));
-  document.getElementById("cta-start-quiz").addEventListener("click", () => switchTab("quiz"));
-  document.getElementById("cta-open-summary").addEventListener("click", () => switchTab("summary"));
-  document.getElementById("cta-open-itin").addEventListener("click", () => switchTab("itinerary"));
-  document.getElementById("summary-jump-quiz").addEventListener("click", () => switchTab("quiz"));
-
-  document.querySelectorAll("#region-filter-bar .pill-btn").forEach((btn) => btn.addEventListener("click", () => {
-    state.regionFilter = btn.dataset.region;
-    document.querySelectorAll("#region-filter-bar .pill-btn").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    markFiltersDirty();
   }));
 
   document.getElementById("byo-timeline-title").textContent = `Day ${state.byoDayIdx + 1} (${d.short}) — Order-Aware Route & Cost`;
@@ -2033,79 +2208,18 @@ function wireEvents() {
 }
 
 // =========================================================================
-// 7. VERIFICATION MATRIX
-// =========================================================================
-function renderMatrix() {
-  document.getElementById("matrix-flight-col").textContent = `${userConfig.airport} Flights ↗`;
-  document.getElementById("matrix-sub").textContent = `Showing ${DESTINATIONS.length} cities from ${userConfig.airport} (${userConfig.startDate} → ${userConfig.endDate}, ${userConfig.travelers} adults). Click any fare or stay to verify live rates.`;
-
-  const sorted = [...DESTINATIONS].sort((a, b) => {
-    if (state.matrixSort === "ground") return getGroundTotal(a) - getGroundTotal(b);
-    if (state.matrixSort === "flight") return getFlightCost(a) - getFlightCost(b);
-    if (state.matrixSort === "stay") return getStayCost(getStays(a)[getFeaturedStayIndex(a)]) - getStayCost(getStays(b)[getFeaturedStayIndex(b)]);
-    if (state.matrixSort === "reliability") return (b.transitIntel?.score || 0) - (a.transitIntel?.score || 0);
-    return getAllInTotal(a) - getAllInTotal(b);
-  });
-
-  document.getElementById("matrix-tbody").innerHTML = sorted.map((d) => {
-    const idx = getFeaturedStayIndex(d);
-    const s = getStays(d)[idx], fl = getFlightCost(d), gr = getGroundTotal(d, idx), allIn = fl + gr, ti = d.transitIntel;
-    const stayUrl = buildStayUrl(d, s), flUrl = buildFlightsUrl(d);
-    return `
-      <tr class="hover:bg-slate-50">
-        <td class="py-3 pr-3">
-          <p class="font-bold text-slate-900">${d.name}</p>
-          <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="text-xs text-teal-700 underline font-semibold">${s.name} (${s.rating}) ↗</a>
-        </td>
-        <td class="py-3 pr-3 text-right font-mono font-semibold ${fl > userConfig.flightCap ? 'text-orange-700' : 'text-slate-900'}">
-          <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="text-sky-700 hover:underline">$${fl.toLocaleString()} ↗</a><br>
-          <span class="text-[11px] font-sans text-slate-500">~$${getFlightPerPerson(d)}/pp · ${d.airline || userConfig.airport}</span>
-        </td>
-        <td class="py-3 pr-3 text-right font-mono font-semibold text-teal-800">
-          <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="hover:underline">$${getStayCost(s).toLocaleString()} ↗</a>
-        </td>
-        <td class="py-3 pr-3 text-right font-mono text-slate-700">$${(getFoodCost(d, s) + getTransportCost(d)).toLocaleString()}</td>
-        <td class="py-3 pr-3 text-right font-mono text-amber-700">$${getDestAttractionsCost(d, "mixed").toLocaleString()}</td>
-        <td class="py-3 pr-3 text-right font-mono font-extrabold text-slate-900">$${allIn.toLocaleString()}</td>
-        <td class="py-3 pr-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">${ti ? ti.score + "/10" : "—"}</span></td>
-        <td class="py-3 text-xs text-slate-600"><strong>${ti ? ti.airportToStay : d.transportMode}</strong><br><span class="text-slate-500">${ti ? ti.missWarning : d.foodNote}</span></td>
-      </tr>
-    `;
-  }).join("");
-
-  document.getElementById("matrix-mobile-cards").innerHTML = sorted.map((d) => {
-    const idx = getFeaturedStayIndex(d);
-    const s = getStays(d)[idx], fl = getFlightCost(d), allIn = getAllInTotal(d, idx);
-    const stayUrl = buildStayUrl(d, s), flUrl = buildFlightsUrl(d);
-    return `
-      <div class="p-3.5 rounded-2xl border border-slate-200 bg-slate-50/70 space-y-2 text-xs">
-        <div class="flex items-start justify-between gap-2">
-          <div><p class="font-extrabold text-slate-900 text-sm">${d.name}</p><a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="text-[11px] text-teal-700 underline font-semibold">${s.name} ↗</a></div>
-          <span class="shrink-0 px-2 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-900 text-white">$${allIn.toLocaleString()}</span>
-        </div>
-        <div class="grid grid-cols-3 gap-1.5 text-center bg-white p-2 rounded-xl border border-slate-200">
-          <a href="${flUrl}" target="_blank" rel="noopener noreferrer" class="block hover:text-sky-700"><p class="text-[10px] text-slate-500">✈ Flights ↗</p><p class="font-bold text-sky-800">$${fl.toLocaleString()}</p></a>
-          <a href="${stayUrl}" target="_blank" rel="noopener noreferrer" class="block hover:text-teal-700"><p class="text-[10px] text-slate-500">Stay ↗</p><p class="font-bold text-teal-800">$${getStayCost(s).toLocaleString()}</p></a>
-          <div><p class="text-[10px] text-slate-500">Food+Tix</p><p class="font-bold text-slate-800">$${(getFoodCost(d, s) + getTransportCost(d) + getDestAttractionsCost(d, "mixed")).toLocaleString()}</p></div>
-        </div>
-      </div>
-    `;
-  }).join("");
-}
-
-// =========================================================================
-// 8. EVENT WIRING & INITIALIZATION
+// 8. EVENT WIRING & INITIALIZATION (Smart On-Demand: 0 Credits on Page Load)
 // =========================================================================
 function wireEvents() {
   document.getElementById("ctrl-airport").addEventListener("change", (e) => {
     userConfig.airport = e.target.value;
-    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
+    markFiltersDirty();
   });
 
   document.getElementById("ctrl-travelers").addEventListener("change", (e) => {
     userConfig.travelers = Number(e.target.value) || 2;
-    updateTierBadges();
-    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
+    DATA_META.budgetTier = computeClientBudgetTier();
+    markFiltersDirty();
   });
 
   document.getElementById("ctrl-start-date").addEventListener("change", (e) => {
@@ -2117,50 +2231,74 @@ function wireEvents() {
         endInput.value = nextEnd;
         userConfig.endDate = nextEnd;
       }
-      updateTierBadges();
-      runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
+      DATA_META.budgetTier = computeClientBudgetTier();
+      markFiltersDirty();
     }
   });
 
   document.getElementById("ctrl-end-date").addEventListener("change", (e) => {
     if (e.target.value) {
       userConfig.endDate = e.target.value;
-      updateTierBadges();
-      runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
+      DATA_META.budgetTier = computeClientBudgetTier();
+      markFiltersDirty();
     }
   });
 
+  // Ground Cap: synced Slider + Precise Number Box
   const groundSlider = document.getElementById("ctrl-ground-cap");
-  groundSlider.addEventListener("input", (e) => {
-    userConfig.groundCap = Number(e.target.value) || 1500;
-    document.getElementById("ctrl-ground-val").textContent = "$" + userConfig.groundCap.toLocaleString();
+  const groundInput = document.getElementById("ctrl-ground-input");
+  const applyGroundCap = (rawVal, syncInput = true, syncSlider = true, rerender = false) => {
+    const val = Math.min(25000, Math.max(300, Math.round(Number(rawVal) || 1500)));
+    userConfig.groundCap = val;
+    if (syncInput && groundInput) groundInput.value = String(val);
+    if (syncSlider && groundSlider) groundSlider.value = String(Math.min(8000, Math.max(300, val)));
     DATA_META.budgetTier = computeClientBudgetTier();
     updateTierBadges();
-  });
-  groundSlider.addEventListener("change", () => {
-    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
-  });
+    if (rerender) markFiltersDirty();
+  };
 
+  groundSlider.addEventListener("input", (e) => applyGroundCap(e.target.value, true, false, true));
+  groundInput.addEventListener("input", (e) => {
+    const parsed = Number(e.target.value);
+    if (Number.isFinite(parsed) && parsed >= 300) {
+      applyGroundCap(parsed, false, true, true);
+    }
+  });
+  groundInput.addEventListener("change", (e) => applyGroundCap(e.target.value, true, true, true));
+
+  // Flight Cap: synced Slider + Precise Number Box
   const flightSlider = document.getElementById("ctrl-flight-cap");
-  flightSlider.addEventListener("input", (e) => {
-    userConfig.flightCap = Number(e.target.value) || 1800;
-    document.getElementById("ctrl-flight-val").textContent = "$" + userConfig.flightCap.toLocaleString();
+  const flightInput = document.getElementById("ctrl-flight-input");
+  const applyFlightCap = (rawVal, syncInput = true, syncSlider = true, rerender = false) => {
+    const val = Math.min(25000, Math.max(200, Math.round(Number(rawVal) || 1800)));
+    userConfig.flightCap = val;
+    if (syncInput && flightInput) flightInput.value = String(val);
+    if (syncSlider && flightSlider) flightSlider.value = String(Math.min(8000, Math.max(200, val)));
+    if (rerender) markFiltersDirty();
+  };
+
+  flightSlider.addEventListener("input", (e) => applyFlightCap(e.target.value, true, false, true));
+  flightInput.addEventListener("input", (e) => {
+    const parsed = Number(e.target.value);
+    if (Number.isFinite(parsed) && parsed >= 200) {
+      applyFlightCap(parsed, false, true, true);
+    }
   });
-  flightSlider.addEventListener("change", () => {
-    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
-  });
+  flightInput.addEventListener("change", (e) => applyFlightCap(e.target.value, true, true, true));
 
   document.getElementById("btn-search-now").addEventListener("click", () => {
-    runLiveAiSearch({ forceRefresh: true, excludeCurrent: false });
+    runLiveAiSearch({ forceRefresh: false, appendNextBatch: false });
   });
 
-  document.getElementById("btn-discover-new").addEventListener("click", () => {
-    userConfig.discoverySeed += 1;
-    runLiveAiSearch({ forceRefresh: true, excludeCurrent: true });
-  });
+  const loadMoreBtn = document.getElementById("btn-load-more");
+  if (loadMoreBtn) {
+    loadMoreBtn.addEventListener("click", () => {
+      runLiveAiSearch({ forceRefresh: false, appendNextBatch: true });
+    });
+  }
 
   document.getElementById("btn-retry-live").addEventListener("click", () => {
-    runLiveAiSearch({ forceRefresh: true, excludeCurrent: false });
+    runLiveAiSearch({ forceRefresh: false, appendNextBatch: false });
   });
 
   document.querySelectorAll(".tab-btn").forEach((btn) => btn.addEventListener("click", () => switchTab(btn.dataset.tab)));
@@ -2174,7 +2312,7 @@ function wireEvents() {
     state.regionFilter = btn.dataset.region;
     document.querySelectorAll("#region-filter-bar .pill-btn").forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
-    runLiveAiSearch({ forceRefresh: false, excludeCurrent: false });
+    markFiltersDirty();
   }));
 
   document.querySelectorAll("#gallery-filter-bar .pill-btn").forEach((btn) => btn.addEventListener("click", () => {
