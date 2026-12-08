@@ -1,6 +1,6 @@
 // BreakRadar Cloudflare Worker Backend (src/index.js)
-// Handles /api/discover with Gemini + Google Search grounding, real Airbnb /rooms/ URL verification,
-// grounded hotel/resort price estimates, and safe JSON repair.
+// Handles /api/discover with Gemini + Google Search grounding, live SerpApi Flights/Hotels/Airbnb,
+// and safe JSON repair.
 
 const PRIMARY_MODEL = "gemini-3.8-flash";
 const FALLBACK_MODELS = [
@@ -170,27 +170,16 @@ async function lookupLiveSerpHotels({ apiKey, queryText, startDate, endDate, tra
         ? Math.round(extractedTotal)
         : (extractedNightly > 0 ? Math.round(extractedNightly * Math.max(1, nights)) : 0);
 
-      const directLink = sanitizeDirectUrl(p?.link || "", [
-        "google.com",
-        "booking.com",
-        "expedia.com",
-        "hotels.com",
-        "marriott.com",
-        "hilton.com",
-        "hyatt.com",
-        "ihg.com",
-        "accor.com",
-        "wyndhamhotels.com",
-        "choicehotels.com",
-        "fourseasons.com",
-        "ritzcarlton.com",
-        "radissonhotels.com",
-        "iberostar.com",
-        "melia.com",
-        "agoda.com",
-        "trip.com",
-        "priceline.com"
-      ]);
+      let directLink = "";
+      if (p?.link && typeof p.link === "string") {
+        try {
+          const parsedLink = new URL(p.link.trim());
+          if (parsedLink.protocol === "https:" || parsedLink.protocol === "http:") {
+            parsedLink.protocol = "https:";
+            directLink = parsedLink.toString();
+          }
+        } catch (_) {}
+      }
 
       return {
         name: String(p?.name || "").trim(),
@@ -211,7 +200,7 @@ async function lookupLiveSerpAirbnb({ apiKey, cityName, startDate, endDate, trav
   const res = await fetchSerpApiJson({
     engine: "google",
     api_key: apiKey,
-    q: `site:airbnb.com/rooms "${cityName}" "${nights} nights" OR "total"`,
+    q: `site:airbnb.com/rooms "${cityName}"`,
     hl: "en",
     gl: "us",
     num: 8
@@ -356,7 +345,10 @@ async function enrichDestinationsWithSerpApi(destinations, payload, tripNights, 
         const pickedHotels = hotelMatches.slice(0, 2);
         pickedHotels.forEach((h, hIdx) => {
           const isResort = /resort|all[- ]inclusive|spa|beach club/i.test(h.name);
-          const host = h.url ? new URL(h.url).hostname.replace(/^www\./, "") : "";
+          let host = "";
+          try {
+            host = h.url ? new URL(h.url).hostname.replace(/^www\./, "") : "";
+          } catch (_) {}
           const label = host.includes("google.com")
             ? "Google Hotels"
             : (host ? host.split(".")[0].replace(/^./, (c) => c.toUpperCase()) : "Hotel Site");
@@ -1082,18 +1074,18 @@ async function callGemini(apiKey, model, promptText, useGoogleSearch, timeoutMs 
     thinkingConfig: {
       thinkingLevel: "LOW"
     }
-  };
-
-  // Avoid setting responseMimeType alongside google_search, which can suppress live grounding
+  // Avoid setting responseMimeType alongside google_search, which can cause HTTP 400
   if (!useGoogleSearch) {
     generationConfig.responseMimeType = "application/json";
   }
 
   const bodyObj = {
     contents: [{ role: "user", parts: [{ text: promptText }] }],
-    generationConfig,
-    tools: [{ google_search: {} }]
+    generationConfig
   };
+  if (useGoogleSearch) {
+    bodyObj.tools = [{ google_search: {} }];
+  }
 
   const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
   const timer = controller ? setTimeout(() => controller.abort(), timeoutMs) : null;
