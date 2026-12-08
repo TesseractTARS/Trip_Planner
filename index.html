@@ -742,14 +742,14 @@ function buildStayUrl(d, s) {
     });
     return `https://www.airbnb.com/s/${q}/homes?${params.toString()}`;
   }
-  const bookingParams = new URLSearchParams({
-    ss: `${s.name}, ${d.short}`,
-    checkin: userConfig.startDate,
-    checkout: userConfig.endDate,
-    group_adults: String(userConfig.travelers),
-    no_rooms: String(getRoomsNeeded())
-  });
-  return `https://www.booking.com/searchresults.html?${bookingParams.toString()}`;
+  const googleHotelsQuery = `${s.name} ${d.short} ${userConfig.startDate} to ${userConfig.endDate} ${userConfig.travelers} adults`;
+  return `https://www.google.com/travel/hotels?q=${encodeURIComponent(googleHotelsQuery)}`;
+}
+
+function getStayPlatformLabel(s) {
+  if (s.platformLabel) return s.platformLabel;
+  if (s.type === "airbnb") return s.verifiedDirect ? "Airbnb Room" : "Airbnb Search";
+  return s.verifiedDirect ? "Hotel Site" : "Google Hotels";
 }
 
 function getStayPlatformLabel(s) {
@@ -1378,8 +1378,8 @@ function renderGallery() {
       const numRating = parseFloat(String(s.rating).replace(/[^0-9.]/g, "")) || 0;
       if (state.galleryTopOnly && numRating < 4.7) return;
       const typeLabel = s.type === "airbnb"
-        ? (s.verifiedDirect ? "Airbnb Room Link" : "Airbnb Search")
-        : (s.verifiedDirect ? "Live Hotel Link" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive" : "Resort") : "Hotel"));
+        ? (s.verifiedDirect ? "Verified Airbnb Room" : "Airbnb Search")
+        : (s.verifiedDirect ? "Live Property Link" : (s.type === "resort" ? (s.allInclusive ? "All-Inclusive" : "Resort") : "Hotel"));
       const badgeCls = s.type === "resort" ? "bg-slate-900/85" : (s.type === "airbnb" ? "bg-teal-800/90" : "bg-sky-800/90");
       const platform = getStayPlatformLabel(s);
       cards.push(`
