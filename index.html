@@ -729,7 +729,7 @@ function getTransportCost(d) {
 function buildFlightsUrl(d) {
   if (d.flightUrl && d.flightUrl.startsWith("https://")) return d.flightUrl;
   const destTarget = d.destAirport && /^[A-Z]{3}$/.test(d.destAirport) ? d.destAirport : d.short;
-  const q = `flights ${userConfig.airport} to ${destTarget} ${userConfig.startDate} to ${userConfig.endDate} ${userConfig.travelers} adults`;
+  const q = `flights ${userConfig.airport} to ${destTarget} ${userConfig.startDate} to ${userConfig.endDate} ${userConfig.travelers} adults American Airlines`;
   return `https://www.google.com/travel/flights?q=${encodeURIComponent(q)}`;
 }
 
@@ -737,24 +737,16 @@ function buildStayUrl(d, s) {
   if (s.url && s.url.startsWith("https://")) {
     return s.url;
   }
-  if (s.type === "airbnb") {
-    const q = encodeURIComponent(`${s.name} ${d.short}`);
-    const params = new URLSearchParams({
-      query: `${s.name}, ${d.short}`,
-      checkin: userConfig.startDate,
-      checkout: userConfig.endDate,
-      adults: String(userConfig.travelers)
-    });
-    return `https://www.airbnb.com/s/${q}/homes?${params.toString()}`;
+  if (s.googleFilteredUrl && s.googleFilteredUrl.startsWith("https://")) {
+    return s.googleFilteredUrl;
   }
-  const googleHotelsQuery = `${s.name} ${d.short} ${userConfig.startDate} to ${userConfig.endDate} ${userConfig.travelers} adults`;
-  return `https://www.google.com/travel/hotels?q=${encodeURIComponent(googleHotelsQuery)}`;
+  const q = s.type === "airbnb" ? `vacation rentals in ${d.name}` : `hotels in ${d.name}`;
+  return `https://www.google.com/travel/hotels?q=${encodeURIComponent(q)}`;
 }
 
 function getStayPlatformLabel(s) {
   if (s.platformLabel) return s.platformLabel;
-  if (s.isAirbnbHistorical) return "Airbnb Search";
-  if (s.type === "airbnb") return s.verifiedDirect ? "Google Vacation Rentals" : "Airbnb Search";
+  if (s.type === "airbnb") return "Vacation Rental";
   return "Google Hotels";
 }
 
@@ -961,7 +953,7 @@ const CACHE_TTL_MS = 6 * 60 * 60 * 1000;
 function readPersistentCache(key) {
   if (liveSearchCache.has(key)) return liveSearchCache.get(key);
   try {
-    const raw = localStorage.getItem("breakradar_v5_" + key);
+    const raw = localStorage.getItem("breakradar_v6_aa_" + key);
     if (!raw) return null;
     const parsed = JSON.parse(raw);
     if (parsed && parsed.ts && Date.now() - parsed.ts < CACHE_TTL_MS && Array.isArray(parsed.data?.destinations)) {
@@ -975,7 +967,7 @@ function readPersistentCache(key) {
 function writePersistentCache(key, data) {
   liveSearchCache.set(key, data);
   try {
-    localStorage.setItem("breakradar_v5_" + key, JSON.stringify({ ts: Date.now(), data }));
+    localStorage.setItem("breakradar_v6_aa_" + key, JSON.stringify({ ts: Date.now(), data }));
   } catch (_) {}
 }
 
@@ -1026,7 +1018,7 @@ async function runLiveAiSearch({ forceRefresh = false, appendNextBatch = false }
     pct: 35,
     pillText: `Batch ${batchIdx + 1} / 4`,
     showAction: false,
-    message: `Fetching 4 live ${currentLabel} cities with real Google Flights, Hotels & Vacation Rentals from ${userConfig.airport}…`
+    message: `Fetching 4 live ${currentLabel} cities with American Airlines flights, Hotels & Vacation Rentals from ${userConfig.airport}…`
   });
 
   try {
@@ -1259,7 +1251,7 @@ function renderOverview() {
   `;
 
   document.getElementById("cost-chart-title").textContent = `Cities Ranked by Total Trip Price vs. $${(userConfig.flightCap + userConfig.groundCap).toLocaleString()} Combined Cap`;
-  document.getElementById("flight-chart-title").textContent = `Round-Trip Flights from ${userConfig.airport} (${userConfig.travelers} Adults) vs. $${userConfig.flightCap.toLocaleString()} Cap`;
+  document.getElementById("flight-chart-title").textContent = `American Airlines Round-Trip Flights from ${userConfig.airport} (${userConfig.travelers} Adults) vs. $${userConfig.flightCap.toLocaleString()} Cap`;
 
   if (typeof Chart === "undefined") return;
 
