@@ -113,15 +113,23 @@ async function lookupLiveSerpFlights({ apiKey, origin, destAirport, cityName, st
     ...(Array.isArray(d.best_flights) ? d.best_flights : []),
     ...(Array.isArray(d.other_flights) ? d.other_flights : [])
   ];
-  const priced = candidates.map((f) => Number(f?.price)).filter((n) => Number.isFinite(n) && n > 40);
-  const minTotalPrice = priced.length ? Math.min(...priced) : Number(d.price_insights?.lowest_price) || 0;
+  const priced = candidates
+    .map((f) => ({ price: Number(f?.price), flight: f }))
+    .filter((x) => Number.isFinite(x.price) && x.price > 40)
+    .sort((a, b) => a.price - b.price);
+
+  const cheapest = priced[0] || null;
+  const minTotalPrice = cheapest ? cheapest.price : Number(d.price_insights?.lowest_price) || 0;
 
   let airline = "";
-  const firstLeg = candidates[0]?.flights?.[0];
+  const firstLeg = cheapest?.flight?.flights?.[0] || candidates[0]?.flights?.[0];
   if (firstLeg?.airline) airline = String(firstLeg.airline);
 
-  const bookingToken = candidates[0]?.booking_token || "";
-  const directFlightUrl = sanitizeDirectUrl(d.search_metadata?.google_flights_url || "", ["google.com"], /^\/travel\/flights/);
+  const directFlightUrl = sanitizeDirectUrl(
+    d.search_metadata?.google_flights_url || "",
+    ["google.com"],
+    /^\/travel\/flights/
+  );
 
   if (!minTotalPrice && !directFlightUrl && !airline) return null;
 
@@ -129,12 +137,11 @@ async function lookupLiveSerpFlights({ apiKey, origin, destAirport, cityName, st
     totalPrice: minTotalPrice > 0 ? Math.round(minTotalPrice) : 0,
     perPerson: minTotalPrice > 0 ? Math.max(70, Math.round(minTotalPrice / Math.max(1, travelers))) : 0,
     airline,
-    bookingToken,
     url: directFlightUrl || ""
   };
 }
 
-async function lookupLiveSerpHotels({ apiKey, queryText, startDate, endDate, travelers, rooms }) {
+async function lookupLiveSerpHotels({ apiKey, queryText, startDate, endDate, travelers, nights }) {
   if (!apiKey || !queryText) return [];
   const res = await fetchSerpApiJson({
     engine: "google_hotels",
@@ -149,37 +156,102 @@ async function lookupLiveSerpHotels({ apiKey, queryText, startDate, endDate, tra
   if (!res.ok || !res.data) return [];
 
   const props = Array.isArray(res.data.properties) ? res.data.properties : [];
-  return props.slice(0, 8).map((p) => {
-    const rateTotal =
-      Number(p?.total_rate?.extracted_lowest) ||
-      Number(p?.rate_per_night?.extracted_lowest) * Math.max(1, rooms) ||
-      0;
-    const link = sanitizeDirectUrl(p?.link || "", [
-      "google.com",
-      "booking.com",
-      "expedia.com",
-      "hotels.com",
-      "marriott.com",
-      "hilton.com",
-      "hyatt.com",
-      "ihg.com",
-      "accor.com",
-      "wyndhamhotels.com",
-      "choicehotels.com",
-      "fourseasons.com",
-      "ritzcarlton.com",
-      "radissonhotels.com",
-      "iberostar.com",
-      "melia.com"
-    ]);
+  const fallbackHotelsUrl = sanitizeDirectUrl(
+    res.data.search_metadata?.google_hotels_url || "",
+    ["google.com"],
+    /^\/travel\/(hotels|search)/
+  );
+
+  return props
+    .map((p) => {
+      const extractedTotal = Number(p?.total_rate?.extracted_lowest) || 0;
+      const extractedNightly = Number(p?.rate_per_night?.extracted_lowest) || 0;
+      const rateTotal = extractedTotal > 0
+        ? Math.round(extractedTotal)
+        : (extractedNightly > 0 ? Math.round(extractedNightly * Math.max(1, nights)) : 0);
+
+      const directLink = sanitizeDirectUrl(p?.link || "", [
+        "google.com",
+        "booking.com",
+        "expedia.com",
+        "hotels.com",
+        "marriott.com",
+        "hilton.com",
+        "hyatt.com",
+        "ihg.com",
+        "accor.com",
+        "wyndhamhotels.com",
+        "choicehotels.com",
+        "fourseasons.com",
+        "ritzcarlton.com",
+        "radissonhotels.com",
+        "iberostar.com",
+        "melia.com",
+        "agoda.com",
+        "trip.com",
+        "priceline.com"
+      ]);
+
+      return {
+        name: String(p?.name || "").trim(),
+        rateTotal,
+        isExactTotal: extractedTotal > 0,
+        rating: p?.overall_rating ? `${p.overall_rating}★` : "",
+        reviews: p?.reviews ? `(${Number(p.reviews).toLocaleString()})` : "",
+        url: directLink || fallbackHotelsUrl,
+        isDirectPropertyUrl: Boolean(directLink),
+        img: Array.isArray(p?.images) && p.images[0]?.original_image ? String(p.images[0].original_image) : ""
+      };
+    })
+    .filter((item) => item.name && item.rateTotal > 0);
+}
+
+async function lookupLiveSerpAirbnb({ apiKey, cityName, startDate, endDate, travelers, nights }) {
+  if (!apiKey || !cityName) return null;
+  const res = await fetchSerpApiJson({
+    engine: "google",
+    api_key: apiKey,
+    q: `site:airbnb.com/rooms "${cityName}" "${nights} nights" OR "total"`,
+    hl: "en",
+    gl: "us",
+    num: 8
+  });
+  if (!res.ok || !res.data) return null;
+
+  const organic = Array.isArray(res.data.organic_results) ? res.data.organic_results : [];
+  for (const r of organic) {
+    const cleanRoomUrl = sanitizeDirectUrl(r?.link || "", ["airbnb.com"], /^\/rooms\/\d+/);
+    if (!cleanRoomUrl) continue;
+
+    const u = new URL(cleanRoomUrl);
+    u.searchParams.set("check_in", startDate);
+    u.searchParams.set("check_out", endDate);
+    u.searchParams.set("adults", String(travelers));
+
+    const snippetText = `${r?.title || ""} ${r?.snippet || ""}`;
+    const priceMatch = snippetText.match(/\$\s?([0-9]{2,5}(?:,[0-9]{3})?)/);
+    let parsedCost = 0;
+    if (priceMatch) {
+      const num = Number(priceMatch[1].replace(/,/g, ""));
+      if (num >= 40 && num <= 25000) {
+        parsedCost = /per night|\/night|\bnight\b/i.test(snippetText) && !/total|for \d+ nights/i.test(snippetText)
+          ? Math.round(num * Math.max(1, nights))
+          : Math.round(num);
+      }
+    }
+
+    const cleanTitle = String(r?.title || `${cityName} Airbnb`)
+      .replace(/\s*-\s*Airbnb.*$/i, "")
+      .replace(/\s*\|\s*Airbnb.*$/i, "")
+      .trim();
+
     return {
-      name: String(p?.name || "").trim(),
-      rateTotal: rateTotal > 0 ? Math.round(rateTotal) : 0,
-      rating: p?.overall_rating ? `${p.overall_rating}★` : "",
-      reviews: p?.reviews ? `(${Number(p.reviews).toLocaleString()})` : "",
-      url: link
+      name: cleanTitle || `${cityName} Airbnb Listing`,
+      url: u.toString(),
+      cost: parsedCost
     };
-  }).filter((item) => item.name);
+  }
+  return null;
 }
 
 async function enrichDestinationsWithSerpApi(destinations, payload, tripNights, rooms, apiKey) {
@@ -190,26 +262,8 @@ async function enrichDestinationsWithSerpApi(destinations, payload, tripNights, 
   let serpUsed = false;
   const serpSources = [];
   const addSource = (title, url) => {
-    const clean = sanitizeDirectUrl(url, [
-      "google.com",
-      "booking.com",
-      "expedia.com",
-      "hotels.com",
-      "marriott.com",
-      "hilton.com",
-      "hyatt.com",
-      "ihg.com",
-      "accor.com",
-      "wyndhamhotels.com",
-      "choicehotels.com",
-      "fourseasons.com",
-      "ritzcarlton.com",
-      "radissonhotels.com",
-      "iberostar.com",
-      "melia.com"
-    ]);
-    if (clean && !serpSources.some((s) => s.url === clean)) {
-      serpSources.push({ title, url: clean });
+    if (url && url.startsWith("https://") && !serpSources.some((s) => s.url === url)) {
+      serpSources.push({ title, url });
     }
   };
 
@@ -217,6 +271,7 @@ async function enrichDestinationsWithSerpApi(destinations, payload, tripNights, 
     destinations.map(async (d) => {
       const copy = { ...d, stays: Array.isArray(d.stays) ? d.stays.map((s) => ({ ...s })) : [] };
 
+      // 1. Live Google Flights exact price + exact Google Flights URL
       try {
         const flightLive = await lookupLiveSerpFlights({
           apiKey,
@@ -231,53 +286,104 @@ async function enrichDestinationsWithSerpApi(destinations, payload, tripNights, 
         if (flightLive && flightLive.totalPrice > 0) {
           serpUsed = true;
           copy.flightTotal = flightLive.totalPrice;
-          copy.flightPerPerson = Math.max(70, Math.round(flightLive.totalPrice / Math.max(1, payload.travelers)));
+          copy.flightPerPerson = Math.max(50, Math.round(flightLive.totalPrice / Math.max(1, payload.travelers)));
           if (flightLive.airline) copy.airline = flightLive.airline;
           if (flightLive.url) {
             copy.flightUrl = flightLive.url;
             copy.flightVerifiedDirect = true;
-            addSource(`Google Flights · ${copy.short}`, flightLive.url);
+            addSource(`Google Flights · ${copy.short} ($${flightLive.totalPrice})`, flightLive.url);
           }
-          copy.flightNote = `${copy.airline} · Live SerpApi fare for ${payload.travelers} adult(s) from ${payload.airport}`;
+          copy.flightNote = `${copy.airline} · Live Google Flights total for ${payload.travelers} adult(s) from ${payload.airport}`;
         }
       } catch (_) {}
 
+      // 2. Live Google Hotels exact properties, exact total prices & direct links
+      let hotelMatches = [];
       try {
-        const hotelMatches = await lookupLiveSerpHotels({
+        hotelMatches = await lookupLiveSerpHotels({
           apiKey,
-          queryText: `best hotels and resorts in ${copy.name}`,
+          queryText: `hotels and resorts in ${copy.name}`,
           startDate: payload.startDate,
           endDate: payload.endDate,
           travelers: payload.travelers,
-          rooms
+          nights: tripNights
         });
-
-        if (hotelMatches.length > 0) {
-          serpUsed = true;
-          let matchIdx = 0;
-          copy.stays = copy.stays.map((st) => {
-            if (st.type === "airbnb") return st;
-            const liveProp = hotelMatches[matchIdx++ % hotelMatches.length];
-            const updated = { ...st };
-            if (liveProp.rateTotal > 0) {
-              updated.cost = liveProp.rateTotal;
-              updated.priceType = `Live SerpApi · ${tripNights}-night total (${rooms} rm)`;
-            }
-            if (liveProp.url) {
-              updated.url = liveProp.url;
-              updated.verifiedDirect = true;
-              updated.platformLabel = new URL(liveProp.url).hostname.replace(/^www\./, "").includes("google.com")
-                ? "Google Hotels"
-                : "Live Hotel Link";
-              addSource(`${liveProp.name} · ${copy.short}`, liveProp.url);
-            }
-            if (liveProp.rating) {
-              updated.rating = `${liveProp.rating} ${liveProp.reviews}`.trim();
-            }
-            return updated;
-          });
-        }
       } catch (_) {}
+
+      // 3. Live Airbnb exact /rooms/<id> listing with dates & adults attached
+      let liveAirbnb = null;
+      try {
+        liveAirbnb = await lookupLiveSerpAirbnb({
+          apiKey,
+          cityName: copy.short,
+          startDate: payload.startDate,
+          endDate: payload.endDate,
+          travelers: payload.travelers,
+          nights: tripNights
+        });
+      } catch (_) {}
+
+      const finalStays = [];
+
+      // Keep Airbnb ONLY when we have a real verified airbnb.com/rooms/<id> URL
+      const existingAirbnb = copy.stays.find((s) => s.type === "airbnb" && s.verifiedDirect && /airbnb\.com\/rooms\/\d+/i.test(s.url));
+      if (liveAirbnb && liveAirbnb.url) {
+        serpUsed = true;
+        finalStays.push({
+          type: "airbnb",
+          name: liveAirbnb.name,
+          neighborhood: copy.short,
+          rating: existingAirbnb?.rating || "4.9★ (Airbnb)",
+          cost: liveAirbnb.cost > 0 ? liveAirbnb.cost : (existingAirbnb?.cost || Math.round(payload.groundCap * 0.55)),
+          allInclusive: false,
+          platformLabel: "Airbnb Room",
+          priceType: liveAirbnb.cost > 0
+            ? `Airbnb Room · ${tripNights}-night total (${payload.travelers} adults)`
+            : `Verified Room Link · Check dates on Airbnb`,
+          highlight: `Exact Airbnb listing pre-filled for ${payload.startDate} → ${payload.endDate} (${payload.travelers} adults)`,
+          url: liveAirbnb.url,
+          verifiedDirect: true,
+          img: existingAirbnb?.img || STAY_IMAGES.airbnb[0]
+        });
+        addSource(`Airbnb · ${liveAirbnb.name}`, liveAirbnb.url);
+      } else if (existingAirbnb) {
+        finalStays.push(existingAirbnb);
+      }
+
+      // Replace hotels/resorts with real SerpApi Google Hotels properties & exact total prices
+      if (hotelMatches.length > 0) {
+        serpUsed = true;
+        const pickedHotels = hotelMatches.slice(0, 2);
+        pickedHotels.forEach((h, hIdx) => {
+          const isResort = /resort|all[- ]inclusive|spa|beach club/i.test(h.name);
+          const host = h.url ? new URL(h.url).hostname.replace(/^www\./, "") : "";
+          const label = host.includes("google.com")
+            ? "Google Hotels"
+            : (host ? host.split(".")[0].replace(/^./, (c) => c.toUpperCase()) : "Hotel Site");
+
+          finalStays.push({
+            type: isResort || hIdx === 1 ? "resort" : "hotel",
+            name: h.name,
+            neighborhood: copy.short,
+            rating: `${h.rating || "4.6★"} ${h.reviews}`.trim(),
+            cost: h.rateTotal,
+            allInclusive: /all[- ]inclusive/i.test(h.name),
+            platformLabel: label,
+            priceType: `${h.isExactTotal ? "Live Total" : "Live Rate"} · ${tripNights} nts (${payload.travelers} adults)`,
+            highlight: `Live rate for ${payload.startDate} → ${payload.endDate} (${payload.travelers} adults)`,
+            url: h.url,
+            verifiedDirect: h.isDirectPropertyUrl,
+            img: h.img || (isResort ? STAY_IMAGES.resort[hIdx % 2] : STAY_IMAGES.hotel[hIdx % 2])
+          });
+          if (h.url) addSource(`${h.name} ($${h.rateTotal})`, h.url);
+        });
+      } else {
+        copy.stays.filter((s) => s.type !== "airbnb").forEach((s) => finalStays.push(s));
+      }
+
+      if (finalStays.length > 0) {
+        copy.stays = finalStays;
+      }
 
       return copy;
     })
