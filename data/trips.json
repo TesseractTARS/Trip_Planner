@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-08",
+    "lastUpdated": "2026-12-09",
     "airports": [
       "ORD",
       "DFW",
@@ -309,7 +309,7 @@
       "region": "Americas",
       "nights": 7,
       "temp": "75°F sunny",
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-09",
       "nonstopFrom": [
         "ORD",
         "DFW",
@@ -321,14 +321,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 360,
-        "DFW": 325,
-        "JFK": 390,
-        "LAX": 310,
-        "ATL": 350,
-        "MIA": 330,
-        "DEN": 345,
-        "SEA": 410
+        "ORD": 420,
+        "DFW": 350,
+        "JFK": 450,
+        "LAX": 380,
+        "ATL": 390,
+        "MIA": 320,
+        "DEN": 440,
+        "SEA": 480
       },
       "img": "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80",
       "foodCost": 350,
@@ -446,6 +446,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Ignacia Guest House (Roma Norte)",
+          "rating": "4.9★ (245)",
+          "cost": 2100,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "An exquisite boutique bed and breakfast offering personalized luxury, stunning Mexican design, and a tranquil garden in the vibrant heart of Roma Norte.",
+          "url": "https://www.google.com/travel/hotels?q=Ignacia%20Guest%20House%20%28Roma%20Norte%29%20Mexico%20City",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Condesa Suites Hotel (Kitchenettes)",
@@ -2757,6 +2767,283 @@
       },
       "lastUpdated": "2026-12-08",
       "img": "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "nassaubahamas",
+      "name": "Nassau, Bahamas",
+      "short": "Nassau",
+      "region": "Caribbean",
+      "nights": 7,
+      "temp": "78°F sunny",
+      "nonstopFrom": [
+        "DFW",
+        "MIA",
+        "ATL",
+        "JFK",
+        "ORD"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 410,
+        "DFW": 395,
+        "JFK": 340,
+        "LAX": 450,
+        "ATL": 310,
+        "MIA": 250,
+        "DEN": 460,
+        "SEA": 490
+      },
+      "foodCost": 420,
+      "transportCost": 150,
+      "transportMode": "Licensed airport taxis, affordable local jitney buses, and walkable downtown streets.",
+      "foodNote": "Enjoy fresh conch salad and local seafood at the Fish Fry, with casual meals around $15-$25.",
+      "summary": "Travelers love Nassau for its powdery white-sand beaches, crystal-clear turquoise waters, and vibrant Bahamian culture. It blends historic colonial charm with world-class resort amenities.",
+      "coords": [
+        25.048,
+        -77.3554
+      ],
+      "tags": {
+        "warmWater": true,
+        "mountain": false,
+        "europe": false,
+        "cheap": false,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": true
+      },
+      "transitIntel": {
+        "score": 8.0,
+        "label": "8.0/10 · Direct Island Gateway",
+        "risk": "low",
+        "airportToStay": "Lynden Pindling International Airport to Downtown Nassau → Taxi, ~$35 flat rate, 20 mins",
+        "frequency": "Taxis available instantly outside arrivals; jitney buses run daily from 6:30 AM to 7 PM ($1.50/ride)",
+        "localMoving": "Walk downtown historic areas, take local jitney buses to Cable Beach, or hire taxis for evening trips.",
+        "missWarning": "Always agree on taxi fares before departing the airport, as many do not use meters."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit Lynden Pindling International Airport customs and proceed to the ground transportation desk.",
+          "Take a pre-arranged or airport taxi directly to your accommodation in downtown or Cable Beach."
+        ],
+        "groceries": "Super Value grocery store is located in downtown Nassau, roughly 5 minutes from the central square.",
+        "diningAccess": "Highly walkable around Downtown, Junkanoo Beach, and the Arawak Cay Fish Fry strip.",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Downtown",
+            "mode": "Taxi",
+            "time": "20 min",
+            "cost2": "$35 OW"
+          },
+          {
+            "to": "Blue Lagoon Island",
+            "mode": "Ferry",
+            "time": "40 min",
+            "cost2": "$45 RT"
+          },
+          {
+            "to": "Cable Beach",
+            "mode": "Jitney Bus",
+            "time": "15 min",
+            "cost2": "$3 RT"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk",
+            "time": "10 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport taxi directly to hotel",
+            "cost": 35
+          },
+          "depart": {
+            "route": "Hotel taxi back to airport",
+            "cost": 35
+          },
+          "walk": {
+            "route": "Walking downtown Nassau and historic sites",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Local jitney buses for island hopping",
+            "cost": 10
+          },
+          "daytrip": {
+            "route": "Day excursion ferry to nearby cays",
+            "cost": 45
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "beach|snorkeling",
+          "label": "Blue Lagoon Island Day Pass (~$45/pp)",
+          "cost": 90
+        },
+        {
+          "kw": "history|culture",
+          "label": "Pirates of Nassau Museum (~$15/pp)",
+          "cost": 30
+        },
+        {
+          "kw": "gardens|stairs",
+          "label": "Queen's Staircase & Fort Fincastle (~$10/pp)",
+          "cost": 20
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "British Colonial Nassau (Downtown)",
+          "rating": "4.5★ (820)",
+          "cost": 1100,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Historic beachfront hotel with private beach access right in downtown Nassau.",
+          "url": "https://www.google.com/travel/hotels?q=British%20Colonial%20Nassau%20%28Downtown%29%20Nassau",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Sunny Oceanview Condo (Cable Beach)",
+          "rating": "4.8★ (150)",
+          "cost": 950,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Steps from Cable Beach with a full kitchen and private balcony.",
+          "url": "https://www.airbnb.com/s/Nassau%2C%20Bahamas/homes",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Margaritaville Beach Resort (Downtown)",
+          "rating": "4.6★ (1200)",
+          "cost": 1450,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Modern resort featuring a waterpark, private beach, and entertainment zone.",
+          "url": "https://www.google.com/travel/hotels?q=Margaritaville%20Beach%20Resort%20%28Downtown%29%20Nassau",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Beach Chill",
+            "Check in to your hotel and unwind at Junkanoo Beach",
+            "Dinner by the harbor with local snapper"
+          ],
+          [
+            "Cable Beach Day",
+            "Lounge on the white sands of Cable Beach",
+            "Sunset drinks at a beachfront lounge"
+          ],
+          [
+            "Pool & Spa Day",
+            "Enjoy resort amenities and spa treatments",
+            "Quiet dinner at a downtown bistro"
+          ],
+          [
+            "Blue Lagoon Escape",
+            "Relax on the tranquil shores of Blue Lagoon Island",
+            "Casual dining at the hotel terrace"
+          ],
+          [
+            "Cabbage Beach Stroll",
+            "Take a short ferry across to Paradise Island's famous beach",
+            "Seafood dinner near Marina Village"
+          ],
+          [
+            "Harbor Cruise",
+            "Take a peaceful late-afternoon sunset catamaran cruise",
+            "Fine dining overlooking Nassau Harbour"
+          ],
+          [
+            "Departure Morning",
+            "Final morning coffee and souvenir shopping on Bay Street",
+            "Transfer to airport for return flight"
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Exploration",
+            "Settle into your accommodation and walk downtown Bay Street",
+            "Sample fresh conch at Arawak Cay Fish Fry"
+          ],
+          [
+            "Historical Nassau",
+            "Visit the Queen's Staircase and Fort Fincastle",
+            "Explore the Pirates of Nassau Museum"
+          ],
+          [
+            "Island Day Trip",
+            "Take a boat tour to see the swimming pigs and snorkel reefs",
+            "Dinner at a local Bahamian restaurant"
+          ],
+          [
+            "Culture & Markets",
+            "Browse the Nassau Straw Market and National Art Gallery",
+            "Happy hour cocktails at a local rum distillery"
+          ],
+          [
+            "Paradise Island",
+            "Explore the Atlantis resort grounds and marine habitats",
+            "Dinner at Marina Village"
+          ],
+          [
+            "Beach & Shopping",
+            "Relax on Cable Beach and shop duty-free luxury goods",
+            "Live music and dinner downtown"
+          ],
+          [
+            "Farewell Bahamas",
+            "Morning beach walk and final photos",
+            "Head to Lynden Pindling International Airport"
+          ]
+        ],
+        "attractions": [
+          [
+            "Arrival & Orientation",
+            "Arrive and check in, then stroll the historic downtown core",
+            "Dinner at a popular local seafood joint"
+          ],
+          [
+            "Forts & Stairs Tour",
+            "Tour Fort Fincastle, Water Tower, and Queen's Staircase",
+            "Dinner near Parliament Square"
+          ],
+          [
+            "National History",
+            "Visit the Pompey Museum and National Art Gallery of the Bahamas",
+            "Evening walk along Prince George Wharf"
+          ],
+          [
+            "Full Day Excursion",
+            "Guided snorkeling and island hopping tour to Rose Island",
+            "Casual dinner back in town"
+          ],
+          [
+            "Atlantis Adventure",
+            "Experience Aquaventure waterpark and marine exhibits",
+            "Dinner at Marina Village"
+          ],
+          [
+            "Cultural Immersive",
+            "Take a guided Bahamian food and history walking tour",
+            "Sunset drinks overlooking the cruise port"
+          ],
+          [
+            "Departure Day",
+            "Last-minute souvenir pickups and final island views",
+            "Airport transfer for departure"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-09",
+      "img": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
