@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-09",
+    "lastUpdated": "2026-12-10",
     "airports": [
       "ORD",
       "DFW",
@@ -608,7 +608,7 @@
       "region": "Americas",
       "nights": 7,
       "temp": "74°F sunny",
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-10",
       "nonstopFrom": [
         "DFW",
         "MIA",
@@ -617,13 +617,13 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 465,
-        "DFW": 450,
-        "JFK": 470,
-        "LAX": 415,
-        "ATL": 430,
-        "MIA": 355,
-        "DEN": 480,
+        "ORD": 450,
+        "DFW": 410,
+        "JFK": 430,
+        "LAX": 480,
+        "ATL": 390,
+        "MIA": 320,
+        "DEN": 460,
         "SEA": 510
       },
       "img": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80",
@@ -737,6 +737,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Lakul Atitlan (Santa Cruz La Laguna)",
+          "rating": "4.9★ (145)",
+          "cost": 1250,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Stunning modern architecture seamlessly blends with lush jungle surroundings, offering breathtaking direct lake views from every room.",
+          "url": "https://www.google.com/travel/hotels?q=Lakul%20Atitlan%20%28Santa%20Cruz%20La%20Laguna%29%20Lake%20Atitl%C3%A1n",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "airbnb",
           "name": "Níspero II Private Studio in Cabin (Panajachel)",
@@ -3044,6 +3054,264 @@
       },
       "lastUpdated": "2026-12-09",
       "img": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "valenciaspain",
+      "name": "Valencia, Spain",
+      "short": "Valencia",
+      "region": "Europe",
+      "nights": 6,
+      "temp": "72°F sunny",
+      "nonstopFrom": [
+        "JFK"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 520,
+        "DFW": 550,
+        "JFK": 460,
+        "LAX": 580,
+        "ATL": 530,
+        "MIA": 490,
+        "DEN": 590,
+        "SEA": 610
+      },
+      "foodCost": 380,
+      "transportCost": 90,
+      "transportMode": "Direct metro from airport to city center, plus a network of bike lanes and buses",
+      "foodNote": "Enjoy authentic Valencian paella and tapas at local bistros where a 3-course menu del día costs around €15-€20 per person.",
+      "summary": "Valencia brilliantly blends futuristic architecture, medieval history, and miles of sandy Mediterranean beaches into an affordable coastal getaway. Travelers love its laid-back cycling culture, incredible culinary scene, and vibrant plazas without the massive crowds of Madrid or Barcelona.",
+      "coords": [
+        39.4699,
+        -0.3763
+      ],
+      "tags": {
+        "warmWater": true,
+        "mountain": false,
+        "europe": true,
+        "cheap": true,
+        "privacy": true,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 9.1,
+        "label": "9.1/10 · Seamless Airport & Bike Transit",
+        "risk": "low",
+        "airportToStay": "Airport Metro Lines 3 or 5 to Xàtiva or Alameda (~$5 OW, 20 min)",
+        "frequency": "Trains every 10-15 minutes from early morning until midnight",
+        "localMoving": "Extremely bike-friendly city with Valenbisi bike shares, extensive metro, and highly walkable historic center",
+        "missWarning": "Validate your metro card upon entry and exit to avoid automated barriers locking your ticket."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit Valencia Airport arrivals and follow signs downstairs to the Metro station",
+          "Board Line 3 or Line 5 directly into the city center (stop at Xàtiva or Colón)"
+        ],
+        "groceries": "Mercadona supermarkets located throughout every neighborhood, typically within a 5-minute walk",
+        "diningAccess": "El Carmen and Ruzafa neighborhoods offer endless tapas bars, cafes, and fine dining within steps",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Metro",
+            "time": "20 min",
+            "cost2": "$10 RT"
+          },
+          {
+            "to": "Albufera Natural Park",
+            "mode": "Bus",
+            "time": "40 min",
+            "cost2": "$5 RT"
+          },
+          {
+            "to": "Malvarrosa Beach",
+            "mode": "Tram",
+            "time": "15 min",
+            "cost2": "$4 RT"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk",
+            "time": "4 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport Metro direct to city center station",
+            "cost": 10
+          },
+          "depart": {
+            "route": "City center Metro back to airport terminal",
+            "cost": 10
+          },
+          "walk": {
+            "route": "Exploring Ciutat Vella and Turia Gardens on foot",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Multi-trip metro and tram transit pass for 6 days",
+            "cost": 35
+          },
+          "daytrip": {
+            "route": "Round-trip regional bus to Albufera Lake",
+            "cost": 10
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "architecture|science",
+          "label": "City of Arts and Sciences (~$25/pp)",
+          "cost": 50
+        },
+        {
+          "kw": "history|cathedral",
+          "label": "Valencia Cathedral & Holy Grail Chapel (~$10/pp)",
+          "cost": 20
+        },
+        {
+          "kw": "silk|museum",
+          "label": "La Lonja de la Seda Silk Exchange (~$8/pp)",
+          "cost": 16
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Vincci Palace (Ciutat Vella)",
+          "rating": "4.6★ (1240)",
+          "cost": 720,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Chic design hotel situated right in the historic center near Plaza del Ayuntamiento",
+          "url": "https://www.google.com/travel/hotels?q=Vincci%20Palace%20%28Ciutat%20Vella%29%20Valencia",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Ruzafa Bright Designer Loft (Ruzafa)",
+          "rating": "4.9★ (310)",
+          "cost": 690,
+          "priceType": "Est. 6-night total (all fees incl.)",
+          "highlight": "Trendy bohemian neighborhood packed with cafes, artisan bakeries, and brunch spots",
+          "url": "https://www.airbnb.com/s/Valencia%2C%20Spain/homes",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Only YOU Hotel Valencia (Plaza del Ayuntamiento)",
+          "rating": "4.8★ (890)",
+          "cost": 1180,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Luxury boutique property featuring upscale dining and stunning city-view rooms",
+          "url": "https://www.google.com/travel/hotels?q=Only%20YOU%20Hotel%20Valencia%20%28Plaza%20del%20Ayuntamiento%29%20Valencia",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Plaza Stroll",
+            "Check into your hotel and settle in",
+            "Enjoy a relaxed evening drink at Plaza de la Virgen"
+          ],
+          [
+            "Turia Gardens Day",
+            "Stroll through the lush 9km park built in an old riverbed",
+            "Savor authentic paella dinner by the park"
+          ],
+          [
+            "Beach Day",
+            "Take the tram out to Malvarrosa Beach for sea breezes",
+            "Oceanfront seafood dinner as the sun sets"
+          ],
+          [
+            "Ruzafa Neighborhood",
+            "Sleep in and explore bohemian cafes and vintage shops",
+            "Dine at a trendy neighborhood bistro in Ruzafa"
+          ],
+          [
+            "Central Market Morning",
+            "Wander through Mercado Central admiring fresh produce",
+            "Quiet afternoon reading in the botanical gardens"
+          ],
+          [
+            "Sunset Panorama",
+            "Climb the Miguelete Tower for golden hour views",
+            "Farewell Mediterranean dinner in El Carmen"
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Orientation",
+            "Airport metro transfer and hotel check-in",
+            "Tapas crawl through the winding streets of El Carmen"
+          ],
+          [
+            "Historic Center",
+            "Visit Valencia Cathedral, Silk Exchange, and Central Market",
+            "Dinner at a traditional plaza terrace"
+          ],
+          [
+            "City of Arts & Sciences",
+            "Explore the futuristic Hemisfèric and Science Museum",
+            "Walk through the stunning Umbracle botanical walkway"
+          ],
+          [
+            "Beach & Marina",
+            "Morning stroll along Malvarrosa Beach promenade",
+            "Afternoon exploration of the historic Grao district"
+          ],
+          [
+            "Albufera Day Trip",
+            "Take a short bus ride to Albufera Natural Park for a boat ride",
+            "Return to the city for evening cocktails"
+          ],
+          [
+            "Palace & Departure",
+            "Visit Palacio del Marqués de Dos Aguas",
+            "Final souvenir shopping before heading to the airport"
+          ]
+        ],
+        "attractions": [
+          [
+            "Arrival & First Sights",
+            "Arrive and check into your central accommodation",
+            "Evening walk illuminated by historic city landmarks"
+          ],
+          [
+            "Gothic Valencia",
+            "Tour Valencia Cathedral, Serranos Towers, and Quart Towers",
+            "Dinner near Plaza de la Reina"
+          ],
+          [
+            "Futuristic Complex",
+            "Full immersion at Oceanogràfic and City of Arts & Sciences",
+            "Dine near the Santiago Calatrava structures"
+          ],
+          [
+            "Museums & Markets",
+            "Explore Silk Exchange, Ceramics Museum, and Mercado Central",
+            "Tapas dinner in the Carmen district"
+          ],
+          [
+            "Coastal Treasures",
+            "Visit Marina de Valencia and the beaches of El Cabanyal",
+            "Seafood feast overlooking the Mediterranean Sea"
+          ],
+          [
+            "Final Explorations",
+            "Stroll the Central Market one last time and pick up local wine",
+            "Depart for Valencia Airport"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-10",
+      "img": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
