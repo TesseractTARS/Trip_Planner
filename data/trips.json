@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-10",
+    "lastUpdated": "2026-12-11",
     "airports": [
       "ORD",
       "DFW",
@@ -899,7 +899,7 @@
       "region": "Americas",
       "nights": 7,
       "temp": "75°F spring",
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-11",
       "nonstopFrom": [
         "MIA",
         "JFK",
@@ -907,14 +907,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 415,
-        "DFW": 385,
-        "JFK": 380,
-        "LAX": 445,
-        "ATL": 365,
-        "MIA": 280,
-        "DEN": 440,
-        "SEA": 485
+        "ORD": 450,
+        "DFW": 410,
+        "JFK": 430,
+        "LAX": 480,
+        "ATL": 390,
+        "MIA": 320,
+        "DEN": 490,
+        "SEA": 520
       },
       "img": "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=900&q=80",
       "foodCost": 340,
@@ -1026,6 +1026,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Click Clack Hotel Medellín (El Poblado)",
+          "rating": "4.7★ (1450)",
+          "cost": 1260,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Trendsetting industrial-chic design paired with a vibrant rooftop pool and bar scene in the heart of El Poblado.",
+          "url": "https://www.google.com/travel/hotels?q=Click%20Clack%20Hotel%20Medell%C3%ADn%20%28El%20Poblado%29%20Medell%C3%ADn",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "The Somos Central Hotel Poblado",
@@ -3312,6 +3322,281 @@
       },
       "lastUpdated": "2026-12-10",
       "img": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "cartagenacolombia",
+      "name": "Cartagena, Colombia",
+      "short": "Cartagena",
+      "region": "Americas",
+      "nights": 7,
+      "temp": "88°F tropical",
+      "nonstopFrom": [
+        "MIA",
+        "JFK",
+        "ATL"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 420,
+        "DFW": 395,
+        "JFK": 340,
+        "LAX": 450,
+        "ATL": 320,
+        "MIA": 260,
+        "DEN": 460,
+        "SEA": 490
+      },
+      "foodCost": 350,
+      "transportCost": 90,
+      "transportMode": "Official airport taxis and ultra-affordable local Ubers or walking within the Walled City",
+      "foodNote": "Enjoy incredible fresh Caribbean seafood, tropical fruit juices, and gourmet Colombian dining for a fraction of US prices.",
+      "summary": "Step back in time within a stunning UNESCO-listed walled colonial city right on the warm Caribbean coast. Savor vibrant culture, sun-soaked nearby islands, and incredible boutique luxury on a budget.",
+      "coords": [
+        10.391,
+        -75.4794
+      ],
+      "tags": {
+        "warmWater": true,
+        "mountain": false,
+        "europe": false,
+        "cheap": true,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 8.2,
+        "label": "8.2/10 · Direct & Walkable Center",
+        "risk": "low",
+        "airportToStay": "Rafael Núñez International Airport → Walled City, ~$8–$12 USD via official taxi (10-15 min)",
+        "frequency": "Taxis available 24/7 right outside arrivals; rideshare apps widely accessible",
+        "localMoving": "The historic center and Getsemaní are fully pedestrianized and best explored on foot; use Uber for beaches and longer hops.",
+        "missWarning": "Agree on taxi fares before stepping into cabs if they lack a meter, or simply use the Uber app for fixed pricing."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit Rafael Núñez International Airport arrivals hall",
+          "Take an official airport taxi or ordered Uber directly to your hotel in the Walled City or Getsemaní"
+        ],
+        "groceries": "Exito Express and local fruit markets located directly within the historic center neighborhoods",
+        "diningAccess": "Endless open-air cafes, historic courtyards, and vibrant street food spots just steps away everywhere",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Taxi/Uber",
+            "time": "15 min",
+            "cost2": "$10 OW"
+          },
+          {
+            "to": "Rosario Islands Day Trip",
+            "mode": "Speedboat",
+            "time": "45 min",
+            "cost2": "$50 RT"
+          },
+          {
+            "to": "Castillo San Felipe",
+            "mode": "Walk/Taxi",
+            "time": "10 min",
+            "cost2": "$6 RT"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk",
+            "time": "5 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport taxi straight to hotel door",
+            "cost": 10
+          },
+          "depart": {
+            "route": "Taxi back to Rafael Núñez Airport",
+            "cost": 10
+          },
+          "walk": {
+            "route": "Exploring historic colored streets on foot",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Occasional Uber rides across neighborhoods",
+            "cost": 15
+          },
+          "daytrip": {
+            "route": "Speedboat excursion to Playa Blanca or Rosario Islands",
+            "cost": 50
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "castillo|fortress",
+          "label": "Castillo San Felipe de Barajas (~$8/pp)",
+          "cost": 16
+        },
+        {
+          "kw": "islands|boat",
+          "label": "Rosario Islands Speedboat Tour (~$50/pp)",
+          "cost": 100
+        },
+        {
+          "kw": "museum|historic",
+          "label": "Palacio de la Inquisición (~$5/pp)",
+          "cost": 10
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Hotel Capellán de San Fernando (Getsemaní)",
+          "rating": "4.8★ (510)",
+          "cost": 720,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Stunning rooftop pool and courtyard design in the trendiest arts district.",
+          "url": "https://www.google.com/travel/hotels?q=Hotel%20Capell%C3%A1n%20de%20San%20Fernando%20%28Getseman%C3%AD%29%20Cartagena",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Historic Colonial Balcony Loft (Walled City)",
+          "rating": "4.9★ (145)",
+          "cost": 650,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Private bougainvillea-draped balcony overlooking picturesque cobblestone streets.",
+          "url": "https://www.airbnb.com/s/Cartagena%2C%20Colombia/homes",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Casa Pestagua Relais & Chateaux (Centro)",
+          "rating": "4.9★ (380)",
+          "cost": 1400,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Exquisite 17th-century mansion featuring lush tropical gardens and top-tier spa.",
+          "url": "https://www.google.com/travel/hotels?q=Casa%20Pestagua%20Relais%20%26%20Chateaux%20%28Centro%29%20Cartagena",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Sunset",
+            "Check into your boutique hotel and unpack",
+            "Sunset drinks on Cafe del Mar overlooking the Caribbean"
+          ],
+          [
+            "Playa Tranquila",
+            "Relax on white sands at a secluded beach club",
+            "Casual dinner of fresh coconut rice and fried fish"
+          ],
+          [
+            "Spa & Stroll",
+            "Indulge in a local fruit-infused spa treatment",
+            "Gentle evening stroll through illuminated colonial plazas"
+          ],
+          [
+            "Pool Day",
+            "Lounging by the rooftop pool with tropical cocktails",
+            "Dinner at a quiet courtyard restaurant in Getsemaní"
+          ],
+          [
+            "Cartagena Coffee",
+            "Specialty Colombian coffee tasting masterclass",
+            "Sunset catamaran cruise around the bay"
+          ],
+          [
+            "Artisan Shopping",
+            "Browse local emeralds and artisan crafts",
+            "Relaxed rooftop dinner with panoramic city views"
+          ],
+          [
+            "Departure",
+            "Final morning Colombian breakfast and farewell",
+            "Transfer to Rafael Núñez Airport for flight home"
+          ]
+        ],
+        "mixed": [
+          [
+            "Walled City Intro",
+            "Walking tour of colorful plazas and colonial facades",
+            "Dinner in the vibrant Plaza Santa Teresa"
+          ],
+          [
+            "Getsemaní Vibe",
+            "Explore street art, music, and local culture",
+            "Street food crawl and salsa dancing evening"
+          ],
+          [
+            "Castillo San Felipe",
+            "Explore the massive Spanish fortress overlooking the city",
+            "Relaxed evening dining in San Diego neighborhood"
+          ],
+          [
+            "Rosario Islands",
+            "Full-day boat trip to crystal-clear Caribbean waters",
+            "Fresh seafood dinner back in the historic center"
+          ],
+          [
+            "Museum & History",
+            "Visit Naval Museum and Palace of the Inquisition",
+            "Craft cocktail tasting at a hidden speakeasy"
+          ],
+          [
+            "Bocagrande Beach",
+            "Morning beach stroll in the modern hotel zone",
+            "Fine dining tasting menu at a top-rated culinary spot"
+          ],
+          [
+            "Departure",
+            "Last-minute souvenir shopping",
+            "Transfer to airport for departure flight"
+          ]
+        ],
+        "attractions": [
+          [
+            "Historic Orientation",
+            "Guided walking tour of the historic walled center",
+            "Dinner at a historic indoor courtyard restaurant"
+          ],
+          [
+            "Fortress & Monasteries",
+            "Visit Castillo San Felipe and Convento de la Popa",
+            "Evening drinks at a bohemian rooftop bar"
+          ],
+          [
+            "Island Adventure",
+            "Speedboat tour to Islas del Rosario and snorkeling",
+            "Casual beachfront dinner"
+          ],
+          [
+            "Cultural Immersive",
+            "Cartagena Gold Museum and Inquisition Palace tour",
+            "Live salsa music show in Getsemaní"
+          ],
+          [
+            "Botanical & Nature",
+            "Visit Cartagena Botanical Garden or Aviary",
+            "Dinner featuring modern Colombian gastronomy"
+          ],
+          [
+            "Market Exploration",
+            "Mercado de Bazurto cultural and culinary tour",
+            "Farewell gourmet dinner in the Walled City"
+          ],
+          [
+            "Departure",
+            "Final photographs of colonial balconies",
+            "Transfer to airport for return journey"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-11",
+      "img": "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
