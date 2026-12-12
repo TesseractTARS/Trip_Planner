@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-11",
+    "lastUpdated": "2026-12-12",
     "airports": [
       "ORD",
       "DFW",
@@ -1178,7 +1178,7 @@
       "region": "Caribbean",
       "nights": 7,
       "temp": "82°F sunny",
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-12",
       "nonstopFrom": [
         "ORD",
         "DFW",
@@ -1188,14 +1188,14 @@
       ],
       "noPassport": true,
       "flightsPerPerson": {
-        "ORD": 340,
-        "DFW": 365,
-        "JFK": 280,
-        "LAX": 470,
-        "ATL": 295,
-        "MIA": 220,
-        "DEN": 410,
-        "SEA": 495
+        "ORD": 430,
+        "DFW": 450,
+        "JFK": 360,
+        "LAX": 510,
+        "ATL": 390,
+        "MIA": 280,
+        "DEN": 480,
+        "SEA": 530
       },
       "img": "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80",
       "foodCost": 480,
@@ -1312,6 +1312,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "O:LV Fifty Five Hotel (Condado)",
+          "rating": "4.7★ (412)",
+          "cost": 2850,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Travelers love the stunning adults-only rooftop pool, chic luxury design, and prime waterfront location in Condado.",
+          "url": "https://www.google.com/travel/hotels?q=O%3ALV%20Fifty%20Five%20Hotel%20%28Condado%29%20San%20Juan",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Casa Del Caribe Inn (Condado)",
@@ -3597,6 +3607,283 @@
       },
       "lastUpdated": "2026-12-11",
       "img": "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "montegobayjamaica",
+      "name": "Montego Bay, Jamaica",
+      "short": "Montego Bay",
+      "region": "Caribbean",
+      "nights": 7,
+      "temp": "82°F sunny",
+      "nonstopFrom": [
+        "DFW",
+        "MIA",
+        "ATL",
+        "JFK",
+        "ORD"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 420,
+        "DFW": 410,
+        "JFK": 380,
+        "LAX": 490,
+        "ATL": 340,
+        "MIA": 290,
+        "DEN": 460,
+        "SEA": 510
+      },
+      "foodCost": 390,
+      "transportCost": 150,
+      "transportMode": "Licensed airport shuttles and route taxis for budget local transit",
+      "foodNote": "Enjoy iconic Jamaican jerk chicken, fresh seafood, and tropical fruits with affordable local spots and casual beach shacks.",
+      "summary": "Travelers love Montego Bay for its powdery white-sand beaches, vibrant reggae culture, and crystal-clear turquoise waters. It offers an effortless mix of all-inclusive relaxation and authentic Jamaican hospitality.",
+      "coords": [
+        17.7697,
+        -77.828
+      ],
+      "tags": {
+        "warmWater": true,
+        "mountain": false,
+        "europe": false,
+        "cheap": true,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": false,
+        "noPassport": false,
+        "winter": true
+      },
+      "transitIntel": {
+        "score": 8.0,
+        "label": "8.0/10 · Direct Airport Access",
+        "risk": "low",
+        "airportToStay": "MBJ Airport → Resort/Hotel via taxi or shuttle, $20-$40, 15-25 min",
+        "frequency": "Shuttles and private taxis available 24/7 upon arrival",
+        "localMoving": "Licensed JUTA taxis, shared route taxis, and hotel shuttles",
+        "missWarning": "Always agree on the fare with taxi drivers before starting your trip."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Clear customs at Sangster International Airport (MBJ)",
+          "Meet your pre-arranged hotel shuttle or licensed JUTA taxi outside arrivals"
+        ],
+        "groceries": "SuperValu and Progressive supermarket in downtown MoBay, ~10 mins",
+        "diningAccess": "Hip Strip (Gloucester Ave) offers dense clusters of oceanfront dining",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Hip Strip",
+            "mode": "Taxi",
+            "time": "10 min",
+            "cost2": "$25 OW"
+          },
+          {
+            "to": "Doctor's Cave Beach",
+            "mode": "Walk/Taxi",
+            "time": "5 min",
+            "cost2": "$10 RT"
+          },
+          {
+            "to": "Rose Hall Great House",
+            "mode": "Taxi",
+            "time": "20 min",
+            "cost2": "$35 RT"
+          },
+          {
+            "to": "Main Supermarket",
+            "mode": "Taxi",
+            "time": "10 min",
+            "cost2": "$12 RT"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport taxi to resort",
+            "cost": 30
+          },
+          "depart": {
+            "route": "Hotel taxi back to MBJ",
+            "cost": 30
+          },
+          "walk": {
+            "route": "Walking along Gloucester Avenue",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Shared route taxis for local errands",
+            "cost": 10
+          },
+          "daytrip": {
+            "route": "Excursion transport to Dunn's River",
+            "cost": 50
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "beach|snorkeling",
+          "label": "Doctor's Cave Bathing Club (~$8/pp)",
+          "cost": 16
+        },
+        {
+          "kw": "history|tour",
+          "label": "Rose Hall Great House Tour (~$25/pp)",
+          "cost": 50
+        },
+        {
+          "kw": "rafting|river",
+          "label": "Martha Brae River Rafting (~$90/couple)",
+          "cost": 90
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Deja Resort (Hip Strip)",
+          "rating": "4.3★ (850)",
+          "cost": 890,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Steps from Doctor's Cave Beach with outdoor pool and breakfast included",
+          "url": "https://www.google.com/travel/hotels?q=Deja%20Resort%20%28Hip%20Strip%29%20Montego%20Bay",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Seaview Studio Apartment with Balcony (Ironshore)",
+          "rating": "4.8★ (150)",
+          "cost": 720,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Stunning Caribbean Sea views and private community pool access",
+          "url": "https://www.airbnb.com/s/Montego%20Bay%2C%20Jamaica/homes",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "S Hotel Jamaica (Gloucester Ave)",
+          "rating": "4.6★ (720)",
+          "cost": 2100,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Luxury boutique beachfront resort with rooftop pool and modern spa",
+          "url": "https://www.google.com/travel/hotels?q=S%20Hotel%20Jamaica%20%28Gloucester%20Ave%29%20Montego%20Bay",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Sunset",
+            "Check into your Montego Bay stay and unpack",
+            "Dine on the Hip Strip overlooking the Caribbean Sea"
+          ],
+          [
+            "Doctor's Cave Beach",
+            "Spend the day lounging on the famous white sands",
+            "Casual dinner at a beachfront jerk shack"
+          ],
+          [
+            "Resort Pool Day",
+            "Relax by the pool with tropical cocktails",
+            "Quiet dinner at your hotel restaurant"
+          ],
+          [
+            "Aquatic Leisure",
+            "Gentle morning swim and beach stroll",
+            "Sunset catamaran cruise with drinks"
+          ],
+          [
+            "Spa & Wellness",
+            "Indulge in a Jamaican massage treatment",
+            "Stargaze from your balcony or patio"
+          ],
+          [
+            "Craft Market",
+            "Browse local artisan crafts and souvenirs",
+            "Relaxing dinner of fresh grilled fish"
+          ],
+          [
+            "Departure",
+            "Final morning ocean breeze and coffee",
+            "Transfer to MBJ airport for flight home"
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Welcome",
+            "Check in and get oriented along Gloucester Ave",
+            "Sample authentic jerk chicken for dinner"
+          ],
+          [
+            "Doctor's Cave Beach",
+            "Swim in the mineral-rich turquoise waters",
+            "Drinks and dinner at Margaritaville MoBay"
+          ],
+          [
+            "Rose Hall Tour",
+            "Explore the historic haunted Rose Hall Great House",
+            "Dinner at a local seaside restaurant"
+          ],
+          [
+            "Snorkel Excursion",
+            "Boat trip to vibrant offshore coral reefs",
+            "Casual dinner in downtown Montego Bay"
+          ],
+          [
+            "Martha Brae Rafting",
+            "Bamboo raft ride down a lush jungle river",
+            "Return to MoBay for dinner"
+          ],
+          [
+            "Shopping & Culture",
+            "Explore local markets and boutique shops",
+            "Live reggae music night at a beach club"
+          ],
+          [
+            "Farewell Morning",
+            "Final swim and souvenir pickup",
+            "Head to Sangster International Airport"
+          ]
+        ],
+        "attractions": [
+          [
+            "Arrival",
+            "Arrive and settle into your Montego Bay accommodation",
+            "Dinner near the Hip Strip"
+          ],
+          [
+            "Beach & Reef",
+            "Morning at Doctor's Cave Beach, afternoon snorkeling",
+            "Dinner at a popular local seafood grill"
+          ],
+          [
+            "Rose Hall & Cinnamon Hill",
+            "Guided historical tour of the plantation estate",
+            "Dinner in the historic district"
+          ],
+          [
+            "Martha Brae Adventure",
+            "Guided bamboo rafting trip through tropical foliage",
+            "Traditional Jamaican dinner"
+          ],
+          [
+            "Lethe Village",
+            "Limestone foot massage and river tubing",
+            "Dinner at a countryside eatery"
+          ],
+          [
+            "Day Trip to Ocho Rios",
+            "Visit Dunn's River Falls and Blue Hole",
+            "Return to Montego Bay for dinner"
+          ],
+          [
+            "Departure",
+            "Last-minute photos and airport transfer",
+            "Depart via MBJ airport"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-12",
+      "img": "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
