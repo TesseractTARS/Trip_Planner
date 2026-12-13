@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-12",
+    "lastUpdated": "2026-12-13",
     "airports": [
       "ORD",
       "DFW",
@@ -1464,7 +1464,7 @@
       "region": "Caribbean",
       "nights": 7,
       "temp": "83°F dry sun",
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-13",
       "nonstopFrom": [
         "MIA",
         "JFK",
@@ -1472,14 +1472,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 520,
-        "DFW": 495,
-        "JFK": 445,
-        "LAX": 585,
-        "ATL": 430,
-        "MIA": 350,
-        "DEN": 545,
-        "SEA": 600
+        "ORD": 460,
+        "DFW": 440,
+        "JFK": 410,
+        "LAX": 520,
+        "ATL": 390,
+        "MIA": 310,
+        "DEN": 490,
+        "SEA": 550
       },
       "img": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80",
       "foodCost": 420,
@@ -1586,6 +1586,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Renaissance Wind Creek Curaçao Resort (Willemstad)",
+          "rating": "4.5★ (1250)",
+          "cost": 1850,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Travelers love the unique man-made beach infinity pool and its prime downtown location near the floating bridge.",
+          "url": "https://www.google.com/travel/hotels?q=Renaissance%20Wind%20Creek%20Cura%C3%A7ao%20Resort%20%28Willemstad%29%20Cura%C3%A7ao",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Saint Joris Boutique Resort",
@@ -3884,6 +3894,264 @@
       },
       "lastUpdated": "2026-12-12",
       "img": "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "sevillespain",
+      "name": "Seville, Spain",
+      "short": "Seville",
+      "region": "Europe",
+      "nights": 6,
+      "temp": "75°F sunny",
+      "nonstopFrom": [
+        "MIA"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 540,
+        "DFW": 570,
+        "JFK": 460,
+        "LAX": 610,
+        "ATL": 520,
+        "MIA": 490,
+        "DEN": 620,
+        "SEA": 640
+      },
+      "foodCost": 390,
+      "transportCost": 90,
+      "transportMode": "Airport bus (EA) or taxi to city center, highly walkable historic quarters with buses and trams",
+      "foodNote": "Tapas culture thrives here, allowing you to sample incredible Iberian ham, local cheeses, and small plates for a fraction of standard European dining costs.",
+      "summary": "Immerse yourself in the soulful flamenco rhythms, sun-drenched Andalusian architecture, and world-class tapas bars of Seville. Travelers love its intoxicating blend of Moorish history, vibrant street life, and unmatched southern Spanish charm.",
+      "coords": [
+        37.3891,
+        -5.9845
+      ],
+      "tags": {
+        "warmWater": false,
+        "mountain": false,
+        "europe": true,
+        "cheap": true,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 9.0,
+        "label": "9.0/10 · Highly Walkable & Connected",
+        "risk": "low",
+        "airportToStay": "Seville Airport (SVQ) to City Center via EA Airport Bus (~$5 OW, 35 mins) or Taxi (~$25 flat rate, 20 mins)",
+        "frequency": "Airport buses run every 15-25 minutes from early morning until midnight.",
+        "localMoving": "The historic center (Santa Cruz, El Arenal, Triana) is best explored entirely on foot; an efficient tram and bike lane network covers wider distances.",
+        "missWarning": "Avoid renting a car, as narrow medieval streets and pedestrianized zones make driving in the center extremely difficult and parking costly."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit Seville Airport arrivals hall and locate the EA bus stop directly outside.",
+          "Board the EA bus to Prado de San Sebastián or Plaza de Armas, then walk or take a brief taxi to your accommodation."
+        ],
+        "groceries": "Supermercados MAS and Carrefour Express are located throughout the old town, typically within a 5-minute walk.",
+        "diningAccess": "Extraordinary concentration of tapas bars and traditional bodegas in Santa Cruz, Triana, and Alameda de Hércules.",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Airport Bus (EA)",
+            "time": "35 min",
+            "cost2": "$10 RT"
+          },
+          {
+            "to": "Top Day Trip (Córdoba)",
+            "mode": "High-Speed Train",
+            "time": "45 min",
+            "cost2": "$32 RT"
+          },
+          {
+            "to": "María Luisa Park",
+            "mode": "Walk",
+            "time": "15 min",
+            "cost2": "$0"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk",
+            "time": "5 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport bus transfer to city center",
+            "cost": 10
+          },
+          "depart": {
+            "route": "City center to airport taxi",
+            "cost": 25
+          },
+          "walk": {
+            "route": "Exploring historic Santa Cruz and Triana on foot",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Occasional bus or tram rides across districts",
+            "cost": 10
+          },
+          "daytrip": {
+            "route": "Renfe high-speed train round trip to Córdoba",
+            "cost": 32
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "Alcazar|Palace",
+          "label": "Real Alcázar Palace Skip-the-Line (~$18/pp)",
+          "cost": 36
+        },
+        {
+          "kw": "Cathedral|Giralda",
+          "label": "Seville Cathedral & Giralda Tower (~$15/pp)",
+          "cost": 30
+        },
+        {
+          "kw": "Flamenco|Show",
+          "label": "Authentic Triana Flamenco Performance (~$25/pp)",
+          "cost": 50
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Hotel Casa 1800 Sevilla (Santa Cruz)",
+          "rating": "4.8★ (920)",
+          "cost": 890,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Restored 19th-century mansion featuring a rooftop pool with views of the Giralda tower.",
+          "url": "https://www.google.com/travel/hotels?q=Hotel%20Casa%201800%20Sevilla%20%28Santa%20Cruz%29%20Seville",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Sunny Historic Apartment with Balcony (El Arenal)",
+          "rating": "4.9★ (310)",
+          "cost": 720,
+          "priceType": "Est. 6-night total (all fees incl.)",
+          "highlight": "Charming wrought-iron balconies overlooking a quiet cobblestone street near the river.",
+          "url": "https://www.airbnb.com/s/Seville%2C%20Spain/homes",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Hotel Alfonso XIII, a Luxury Collection Hotel (Centro)",
+          "rating": "4.9★ (1100)",
+          "cost": 1650,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Iconic historic luxury property built for royalty with stunning Andalusian courtyard architecture.",
+          "url": "https://www.google.com/travel/hotels?q=Hotel%20Alfonso%20XIII%2C%20a%20Luxury%20Collection%20Hotel%20%28Centro%29%20Seville",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Riverside Stroll",
+            "Check into your hotel and settle into the Seville pace.",
+            "Stroll along the Guadalquivir River and watch the sunset near Torre del Oro."
+          ],
+          [
+            "María Luisa Park & Plaza de España",
+            "Spend a leisurely morning wandering the lush gardens and tiled pavilions of Parque de María Luisa.",
+            "Enjoy slow evening tapas at a shaded outdoor terrace in El Arenal."
+          ],
+          [
+            "Triana District Morning",
+            "Cross the bridge into the vibrant, authentic neighborhood of Triana.",
+            "Browse local ceramic shops and sip vermouth at a historic tavern."
+          ],
+          [
+            "Baños Árabes Spa Experience",
+            "Indulge in a tranquil session at Aire Ancient Baths in the historic Jewish quarter.",
+            "Dine quietly at a romantic candlelit courtyard restaurant."
+          ],
+          [
+            "Palace Gardens Leisure",
+            "Stroll through the manicured gardens of the Real Alcázar at your own pace.",
+            "Sip local Rioja wine paired with jamón ibérico as the evening cools down."
+          ],
+          [
+            "Departure Morning",
+            "Enjoy a final leisurely café con leche and traditional tostada with tomato and olive oil.",
+            "Head to the airport for your return journey home."
+          ]
+        ],
+        "mixed": [
+          [
+            "Welcome to Seville",
+            "Arrive, check-in, and get oriented with a walk through the charming alleys of Santa Cruz.",
+            "Sample an assortment of traditional tapas near Plaza Salvador."
+          ],
+          [
+            "Royal Alcázar & Cathedral",
+            "Explore the breathtaking Moorish-Renaissance halls and orange tree courtyards of the Real Alcázar.",
+            "Climb the Giralda Tower for sweeping panoramic city views before dinner."
+          ],
+          [
+            "Triana Market & Flamenco",
+            "Discover fresh local produce and snacks at Mercado de Triana.",
+            "Experience an electrifying, intimate live flamenco guitar and dance show in Triana."
+          ],
+          [
+            "Plaza de España & Architecture",
+            "Marvel at the architectural grandeur of Plaza de España and the Maria Luisa Park museums.",
+            "Explore the avant-garde Metropol Parasol (Las Setas) at sunset."
+          ],
+          [
+            "Day Trip to Córdoba",
+            "Take a short high-speed train to Córdoba to tour the mesmerizing Mosque-Cathedral (Mezquita).",
+            "Return to Seville for a late-night stroll through illuminated plazas."
+          ],
+          [
+            "Final Souvenir Hunt",
+            "Pick up artisanal crafts and local sweets from convent bakeries.",
+            "Depart Seville with unforgettable memories of Andalusia."
+          ]
+        ],
+        "attractions": [
+          [
+            "Historic Core Introduction",
+            "Walk the labyrinthine streets of the former Jewish quarter, Barrio Santa Cruz.",
+            "Dine on modern Andalusian fusion in the trendy Alameda district."
+          ],
+          [
+            "Monumental Seville",
+            "Book early entry for the majestic Seville Cathedral and Christopher Columbus's tomb.",
+            "Tour the sprawling state rooms and gardens of the Real Alcázar."
+          ],
+          [
+            "Museum of Fine Arts & River",
+            "Visit the Museo de Bellas Artes, housing masterpieces of the Spanish Golden Age.",
+            "Walk across to the Castillo de San Jorge Museum of the Inquisition in Triana."
+          ],
+          [
+            "Palacio de Dueñas & Las Setas",
+            "Tour Palacio de Dueñas, the historic noble residence of the House of Alba.",
+            "Ascend to the wooden walkways of Metropol Parasol for nighttime city lights."
+          ],
+          [
+            "Italica Roman Ruins Day Trip",
+            "Take a quick local bus to Santiponce to explore the massive Roman amphitheater of Italica.",
+            "Return to Seville for a traditional dinner of rabo de toro (oxtail stew)."
+          ],
+          [
+            "Final Look Around",
+            "Visit the historic Hospital de los Venerables art gallery.",
+            "Enjoy a farewell dinner of tapas and crisp Andalusian sherry."
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-13",
+      "img": "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
