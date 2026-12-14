@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-13",
+    "lastUpdated": "2026-12-14",
     "airports": [
       "ORD",
       "DFW",
@@ -1738,21 +1738,21 @@
       "region": "Europe",
       "nights": 6,
       "temp": "65°F sunny",
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-14",
       "nonstopFrom": [
         "JFK",
         "MIA"
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 495,
-        "DFW": 520,
-        "JFK": 410,
-        "LAX": 560,
-        "ATL": 505,
-        "MIA": 470,
-        "DEN": 545,
-        "SEA": 575
+        "ORD": 720,
+        "DFW": 790,
+        "JFK": 580,
+        "LAX": 750,
+        "ATL": 710,
+        "MIA": 650,
+        "DEN": 810,
+        "SEA": 830
       },
       "img": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80",
       "foodCost": 425,
@@ -1864,6 +1864,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Valverde Hotel - Relais & Châteaux (Avenida da Liberdade)",
+          "rating": "4.8★ (412)",
+          "cost": 2450,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Guests love the luxurious townhouse atmosphere, tranquil private courtyard garden, and exceptional central location.",
+          "url": "https://www.google.com/travel/hotels?q=Valverde%20Hotel%20-%20Relais%20%26%20Ch%C3%A2teaux%20%28Avenida%20da%20Liberdade%29%20Lisbon",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "airbnb",
           "name": "Design Flat w/ Private Garden (Av. Liberdade)",
@@ -4152,6 +4162,279 @@
       },
       "lastUpdated": "2026-12-13",
       "img": "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "oaxacamexico",
+      "name": "Oaxaca, Mexico",
+      "short": "Oaxaca",
+      "region": "Americas",
+      "nights": 7,
+      "temp": "80°F sunny",
+      "nonstopFrom": [
+        "DFW"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 420,
+        "DFW": 360,
+        "JFK": 410,
+        "LAX": 380,
+        "ATL": 390,
+        "MIA": 340,
+        "DEN": 440,
+        "SEA": 470
+      },
+      "foodCost": 280,
+      "transportCost": 90,
+      "transportMode": "Official airport taxi or affordable local buses and walkable historic center",
+      "foodNote": "World-class culinary scene blending vibrant street food markets, tlayudas, and upscale tasting menus at very reasonable prices.",
+      "summary": "Oaxaca enchants visitors with its rich indigenous heritage, colorful colonial architecture, and legendary gastronomy. Travelers love its artistic soul, vibrant markets, and nearby ancient ruins.",
+      "coords": [
+        17.0732,
+        -96.7266
+      ],
+      "tags": {
+        "warmWater": false,
+        "mountain": true,
+        "europe": false,
+        "cheap": true,
+        "privacy": true,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 8.7,
+        "label": "8.7/10 · Highly Walkable Historic Core",
+        "risk": "low",
+        "airportToStay": "Xoxocotlán Airport → Centro via official taxi ($20, 20 min)",
+        "frequency": "Taxis readily available 24/7; local buses run frequently during daytime",
+        "localMoving": "Primarily on foot within the center, with affordable taxis and colectivos for day trips",
+        "missWarning": "Always agree on taxi fares before entering cabs as they do not use meters."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit OAX arrivals hall and purchase an official airport taxi voucher at the designated booth",
+          "Board the taxi directly to your hotel in the historic center"
+        ],
+        "groceries": "Mercado de Abastos and local Oxxo convenience stores scattered throughout Centro",
+        "diningAccess": "Extremely dense concentration of restaurants, cafes, and street food stands across Centro and Jalatlaco",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Taxi",
+            "time": "20 min",
+            "cost2": "$20 OW"
+          },
+          {
+            "to": "Monte Albán Ruins",
+            "mode": "Colectivo/Taxi",
+            "time": "25 min",
+            "cost2": "$15 RT"
+          },
+          {
+            "to": "Jalatlaco Neighborhood",
+            "mode": "Walk",
+            "time": "15 min",
+            "cost2": "$0"
+          },
+          {
+            "to": "Mercado Central",
+            "mode": "Walk",
+            "time": "10 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Official airport taxi to downtown hotel",
+            "cost": 20
+          },
+          "depart": {
+            "route": "Taxi from downtown hotel back to airport",
+            "cost": 20
+          },
+          "walk": {
+            "route": "Exploring pedestrian-friendly Centro Histórico",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Occasional local taxi rides across town",
+            "cost": 10
+          },
+          "daytrip": {
+            "route": "Colectivo or guided tour to Monte Albán",
+            "cost": 20
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "ruins|history",
+          "label": "Monte Albán Archaeological Zone (~$10/pp)",
+          "cost": 20
+        },
+        {
+          "kw": "garden|botanical",
+          "label": "Ethnobotanical Garden Tour (~$8/pp)",
+          "cost": 16
+        },
+        {
+          "kw": "market|crafts",
+          "label": "Mercado 20 de Noviembre Food Tour (~$15/pp)",
+          "cost": 30
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Hotel Los Amantes (Centro Histórico)",
+          "rating": "4.8★ (520)",
+          "cost": 720,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Stunning rooftop terrace overlooking the Santo Domingo church.",
+          "url": "https://www.google.com/travel/hotels?q=Hotel%20Los%20Amantes%20%28Centro%20Hist%C3%B3rico%29%20Oaxaca",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Boho Chic Apartment with Inner Courtyard (Jalatlaco)",
+          "rating": "4.9★ (140)",
+          "cost": 610,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Located in Oaxaca's most picturesque and quiet artisan neighborhood.",
+          "url": "https://www.airbnb.com/s/Oaxaca%2C%20Mexico/homes",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Quinta Real Oaxaca (Centro)",
+          "rating": "4.9★ (750)",
+          "cost": 1250,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Converted historic 16th-century convent with breathtaking colonial architecture.",
+          "url": "https://www.google.com/travel/hotels?q=Quinta%20Real%20Oaxaca%20%28Centro%29%20Oaxaca",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Courtyard Relax",
+            "Check into your hotel and unwind in the lush central courtyard.",
+            "Savor a casual dinner of tlayudas and local hot chocolate."
+          ],
+          [
+            "Café Culture & Zócalo",
+            "Stroll around the vibrant Zócalo and sip Oaxacan pour-over coffee.",
+            "Enjoy a leisurely dinner at a courtyard restaurant."
+          ],
+          [
+            "Jalatlaco Wandering",
+            "Explore the colorful, mural-filled streets of Jalatlaco.",
+            "Relax with artisanal mezcal cocktails at a cozy neighborhood bar."
+          ],
+          [
+            "Spa & Bathhouse",
+            "Indulge in a traditional temazcal herbal steam bath and massage.",
+            "Dine quietly on modern Oaxacan cuisine."
+          ],
+          [
+            "Artisan Neighborhood Xochimilco",
+            "Walk along aqueduct ruins and browse local textile shops.",
+            "Watch the sunset from a rooftop lounge."
+          ],
+          [
+            "Botanical Garden Morning",
+            "Take a guided morning tour of the stunning Ethnobotanical Garden.",
+            "Enjoy a relaxed afternoon reading in a shaded plaza."
+          ],
+          [
+            "Departure Day",
+            "Pick up last-minute mole pastes and souvenirs from Mercado de Abastos.",
+            "Head to the airport for your return flight."
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Zócalo",
+            "Arrive in Oaxaca and take an evening stroll through the illuminated Zócalo.",
+            "Try local street corn and empanadas de amarillo."
+          ],
+          [
+            "Monte Albán Ruins",
+            "Take a morning trip to explore the ancient mountaintop ruins of Monte Albán.",
+            "Return to Centro for lunch and museum hopping."
+          ],
+          [
+            "Market Food Tour",
+            "Sample local delicacies and hot chocolate at Mercado 20 de Noviembre.",
+            "Visit the Santo Domingo Church and cultural museum in the afternoon."
+          ],
+          [
+            "Tlacolula Market & Tule Tree",
+            "Day trip to see the ancient Tule Tree and vibrant regional market.",
+            "Enjoy dinner back in the city center."
+          ],
+          [
+            "Mezcal Tasting Experience",
+            "Take a half-day excursion to a nearby mezcal distillery in Matatlán.",
+            "Dine at a top-rated tasting menu restaurant in Centro."
+          ],
+          [
+            "Craft Workshops",
+            "Visit artisan workshops in nearby villages making black pottery and alebrijes.",
+            "Stroll pedestrian Calle Alcalá at night."
+          ],
+          [
+            "Final Souvenir Hunt",
+            "Browse textiles at Mercado de Artesanías.",
+            "Depart for the airport."
+          ]
+        ],
+        "attractions": [
+          [
+            "Arrival & Orientation",
+            "Settle in and walk the lively pedestrian walkway Calle Alcalá.",
+            "Dinner at a traditional fonda."
+          ],
+          [
+            "Monte Albán & Museum",
+            "Spend the morning exploring Monte Albán ruins.",
+            "Visit the Rufino Tamayo Pre-Hispanic Art Museum in the afternoon."
+          ],
+          [
+            "Santo Domingo & Ethnobotanical Garden",
+            "Tour the majestic Santo Domingo de Guzmán complex and adjoining botanical garden.",
+            "Catch evening live music near the Zócalo."
+          ],
+          [
+            "Hierve el Agua & Mitla",
+            "Full-day excursion to the petrified waterfalls of Hierve el Agua and Mitla ruins.",
+            "Late dinner in Oaxaca Centro."
+          ],
+          [
+            "Food & Market Immersion",
+            "Immersive street food and market crawl across multiple downtown markets.",
+            "Mezcal cocktail tasting at night."
+          ],
+          [
+            "Artisanal Villages Tour",
+            "Explore local rug-weaving and pottery villages in the Central Valleys.",
+            "Farewell dinner featuring mole negro."
+          ],
+          [
+            "Departure",
+            "Quick morning bakery stop for pan de yema.",
+            "Transfer to Oaxaca airport."
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-14",
+      "img": "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
