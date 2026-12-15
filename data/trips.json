@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-14",
+    "lastUpdated": "2026-12-15",
     "airports": [
       "ORD",
       "DFW",
@@ -2026,7 +2026,7 @@
       "region": "Europe",
       "nights": 6,
       "temp": "62°F crisp sun",
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-15",
       "nonstopFrom": [
         "JFK",
         "ORD",
@@ -2034,14 +2034,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 510,
-        "DFW": 545,
-        "JFK": 440,
-        "LAX": 585,
-        "ATL": 515,
-        "MIA": 530,
-        "DEN": 565,
-        "SEA": 595
+        "ORD": 850,
+        "DFW": 920,
+        "JFK": 720,
+        "LAX": 950,
+        "ATL": 880,
+        "MIA": 890,
+        "DEN": 980,
+        "SEA": 990
       },
       "img": "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=80",
       "foodCost": 470,
@@ -2148,6 +2148,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "The Dolli at Acropolis (Plaka)",
+          "rating": "4.9★ (410)",
+          "cost": 3200,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Boutique luxury offering unmatched rooftop pool views of the Acropolis right in the historic heart of Plaka.",
+          "url": "https://www.google.com/travel/hotels?q=The%20Dolli%20at%20Acropolis%20%28Plaka%29%20Athens",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "airbnb",
           "name": "Bright & Chic Acropolis-View Loft",
@@ -4435,6 +4445,281 @@
       },
       "lastUpdated": "2026-12-14",
       "img": "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "bridgetownbarbados",
+      "name": "Bridgetown, Barbados",
+      "short": "Bridgetown",
+      "region": "Caribbean",
+      "nights": 7,
+      "temp": "82°F sunny",
+      "nonstopFrom": [
+        "MIA",
+        "JFK",
+        "ATL"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 460,
+        "DFW": 480,
+        "JFK": 380,
+        "LAX": 510,
+        "ATL": 370,
+        "MIA": 320,
+        "DEN": 530,
+        "SEA": 550
+      },
+      "foodCost": 420,
+      "transportCost": 140,
+      "transportMode": "Yellow government reggae buses and private ZR vans for $1.50 per ride, plus affordable taxis.",
+      "foodNote": "Enjoy fresh flying fish, street-side cou-cou, and lively rum shops alongside upscale beachfront dining.",
+      "summary": "Travelers love Barbados for its vibrant blend of British-Caribbean heritage, dramatic surf on the east coast, and crystal-clear turquoise waters on the west. It offers a sophisticated yet laid-back island getaway with world-class beaches and rich cultural traditions.",
+      "coords": [
+        13.1073,
+        -59.612
+      ],
+      "tags": {
+        "warmWater": true,
+        "mountain": false,
+        "europe": false,
+        "cheap": false,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": true
+      },
+      "transitIntel": {
+        "score": 8.0,
+        "label": "8.0/10 · Direct Airport Access",
+        "risk": "low",
+        "airportToStay": "Grantley Adams Int. Airport (BGI) → Bridgetown/South Coast by taxi, $20–$25, 20 mins",
+        "frequency": "Buses and ZR vans run frequently from early morning to late evening.",
+        "localMoving": "Hop on local ZR vans or government buses for flat-fare island-wide transit, or rent a car for ultimate flexibility.",
+        "missWarning": "Always agree on the taxi fare before getting into unmetered cabs at the airport."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit Grantley Adams International Airport arrivals hall.",
+          "Take an official airport taxi or pre-arranged shuttle to your accommodation."
+        ],
+        "groceries": "Popular local supermarkets like Massy Stores are located within Bridgetown and along the south coast.",
+        "diningAccess": "Excellent walkability along the South Coast boardwalk, Hastings, and Bridgetown historic center.",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Taxi",
+            "time": "20 min",
+            "cost2": "$25 OW"
+          },
+          {
+            "to": "Oistins Fish Fry",
+            "mode": "ZR Van",
+            "time": "15 min",
+            "cost2": "$3 RT"
+          },
+          {
+            "to": "Carlisle Bay",
+            "mode": "Bus/Walk",
+            "time": "10 min",
+            "cost2": "$3 RT"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk",
+            "time": "8 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport taxi to hotel",
+            "cost": 25
+          },
+          "depart": {
+            "route": "Hotel taxi back to airport",
+            "cost": 25
+          },
+          "walk": {
+            "route": "Exploring historic Bridgetown on foot",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Local ZR vans and buses",
+            "cost": 10
+          },
+          "daytrip": {
+            "route": "Bus trip to East Coast or Animal Flower Cave",
+            "cost": 12
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "beach|snorkeling",
+          "label": "Carlisle Bay Catamaran & Turtle Tour (~$45/pp)",
+          "cost": 90
+        },
+        {
+          "kw": "history|rum",
+          "label": "Mount Gay Rum Distillery Tour (~$25/pp)",
+          "cost": 50
+        },
+        {
+          "kw": "nature|cave",
+          "label": "Harrison's Cave Eco-Adventure (~$35/pp)",
+          "cost": 70
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Savannah Beach Hotel (Hastings)",
+          "rating": "4.3★ (850)",
+          "cost": 1120,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Historic charm right across from the boardwalk and south coast beaches.",
+          "url": "https://www.google.com/travel/hotels?q=Savannah%20Beach%20Hotel%20%28Hastings%29%20Bridgetown",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Ocean View Studio Apartment (Worthing)",
+          "rating": "4.8★ (150)",
+          "cost": 890,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Private balcony with stunning Caribbean Sea views and beach access steps away.",
+          "url": "https://www.airbnb.com/s/Bridgetown%2C%20Barbados/homes",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Sugar Bay Barbados - All Inclusive (Hastings)",
+          "rating": "4.6★ (1200)",
+          "cost": 2100,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Stress-free all-inclusive resort with multiple dining options and calm lagoon beach.",
+          "url": "https://www.google.com/travel/hotels?q=Sugar%20Bay%20Barbados%20-%20All%20Inclusive%20%28Hastings%29%20Bridgetown",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Sunset",
+            "Settle into your accommodation and unwind",
+            "Relaxing dinner at a seaside restaurant near Hastings"
+          ],
+          [
+            "Carlisle Bay Chill",
+            "Lounge on the white sands and swim in calm turquoise waters",
+            "Casual beachside cocktails and local fish cutter"
+          ],
+          [
+            "Boho South Coast",
+            "Stroll along the boardwalk and browse local boutiques",
+            "Dinner at a cozy bistro with ocean breezes"
+          ],
+          [
+            "Horton Bay Day",
+            "Gentle morning stroll along a secluded stretch of sand",
+            "Sunset rum punch overlooking the sea"
+          ],
+          [
+            "Historic Bridgetown",
+            "Explore UNESCO-listed Parliament buildings and historic garrison",
+            "Dinner featuring fresh Bajan flying fish"
+          ],
+          [
+            "Resort Spa Day",
+            "Indulge in a massage or beach cabana lounging",
+            "Fine dining experience featuring Caribbean fusion cuisine"
+          ],
+          [
+            "Departure Morning",
+            "Final morning coffee and souvenir shopping",
+            "Transfer to BGI airport for flight home"
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Orientation",
+            "Check into your stay and get acquainted with the neighborhood",
+            "Dinner at a lively local rum shop"
+          ],
+          [
+            "Turtle & Shipwreck Tour",
+            "Morning catamaran cruise snorkeling with sea turtles",
+            "Afternoon exploring Bridgetown's historic center"
+          ],
+          [
+            "Rum & Heritage",
+            "Tour the legendary Mount Gay Rum Distillery",
+            "Dinner and drinks in the St. Lawrence Gap nightlife district"
+          ],
+          [
+            "Cave Exploration",
+            "Venture underground on a tram tour through Harrison's Cave",
+            "Relaxing evening back at the beach"
+          ],
+          [
+            "East Coast Ruggedness",
+            "Day trip to Bathsheba to watch dramatic Atlantic waves",
+            "Seafood dinner on the south coast"
+          ],
+          [
+            "Oistins Friday Night",
+            "Explore local craft markets and beaches",
+            "Vibrant Oistins Fish Fry dinner with grilled fish and local music"
+          ],
+          [
+            "Final Souvenirs",
+            "Pick up local rum, spices, and crafts",
+            "Head to the airport for departure"
+          ]
+        ],
+        "attractions": [
+          [
+            "Welcome to Barbados",
+            "Check-in and evening walk along the south coast",
+            "Welcome dinner near the boardwalk"
+          ],
+          [
+            "Carlisle Bay Adventure",
+            "Full morning of snorkeling over historic shipwrecks",
+            "Afternoon visit to the Barbados Museum"
+          ],
+          [
+            "Mount Gay & Garrison",
+            "Guided tour at Mount Gay and Historic Garrison tour",
+            "Dinner in Bridgetown"
+          ],
+          [
+            "Subterranean Wonders",
+            "Explore Harrison's Cave and Welchman Hall Gully",
+            "Dinner at a cliffside restaurant"
+          ],
+          [
+            "Animal Flower Cave",
+            "Head north to explore coastal sea caves and blowholes",
+            "Casual dinner on the way back south"
+          ],
+          [
+            "Island Coast-to-Coast",
+            "Visit Andromeda Botanic Gardens and Bathsheba surf spot",
+            "Lively farewell dinner at St. Lawrence Gap"
+          ],
+          [
+            "Departure Day",
+            "Last-minute beach walk and packing",
+            "Transfer to Grantley Adams International Airport"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-15",
+      "img": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
