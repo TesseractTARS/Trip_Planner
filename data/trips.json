@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-15",
+    "lastUpdated": "2026-12-16",
     "airports": [
       "ORD",
       "DFW",
@@ -2309,14 +2309,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 380,
-        "DFW": 410,
-        "JFK": 340,
-        "LAX": 450,
-        "ATL": 320,
-        "MIA": 280,
-        "DEN": 460,
-        "SEA": 490
+        "ORD": 450,
+        "DFW": 430,
+        "JFK": 390,
+        "LAX": 510,
+        "ATL": 380,
+        "MIA": 310,
+        "DEN": 480,
+        "SEA": 530
       },
       "foodCost": 350,
       "transportCost": 140,
@@ -2423,6 +2423,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "resort",
+          "name": "Hyatt Zilara Cap Cana (Cap Cana)",
+          "rating": "4.8★ (1250)",
+          "cost": 3150,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Guests rave about the adults-only luxury, stunning oceanfront infinity pools, and exceptional gourmet dining options.",
+          "url": "https://www.expedia.com/Hotel-Search?destination=Hyatt%20Zilara%20Cap%20Cana%20%28Cap%20Cana%29%20Punta%20Cana",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Lopesan Costa Bávaro Resort (Bavaro Beach)",
@@ -2567,7 +2577,7 @@
           ]
         ]
       },
-      "lastUpdated": "2026-12-07",
+      "lastUpdated": "2026-12-16",
       "img": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80"
     },
     {
@@ -4720,6 +4730,265 @@
       },
       "lastUpdated": "2026-12-15",
       "img": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "krakowpoland",
+      "name": "Kraków, Poland",
+      "short": "Kraków",
+      "region": "Europe",
+      "nights": 6,
+      "temp": "65°F mild",
+      "nonstopFrom": [
+        "ORD",
+        "JFK"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 590,
+        "DFW": 640,
+        "JFK": 520,
+        "LAX": 680,
+        "ATL": 610,
+        "MIA": 630,
+        "DEN": 660,
+        "SEA": 690
+      },
+      "foodCost": 280,
+      "transportCost": 60,
+      "transportMode": "Airport train/bus to city center, highly walkable old town and affordable trams",
+      "foodNote": "Hearty Polish cuisine, pierogies, and craft beer are exceptionally affordable at local milk bars and traditional restaurants.",
+      "summary": "Step into a fairytale medieval metropolis boasting Europe's largest market square, stunning Gothic architecture, and vibrant cafe culture. Travelers adore its incredible historical depth paired with modern Eastern European value.",
+      "coords": [
+        50.0647,
+        19.945
+      ],
+      "tags": {
+        "warmWater": false,
+        "mountain": false,
+        "europe": true,
+        "cheap": true,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 9.0,
+        "label": "9.0/10 · Excellent Walkability & Rail",
+        "risk": "low",
+        "airportToStay": "Direct train from KRK airport to Kraków Główny station, takes 17 min, ~$3.50",
+        "frequency": "Trains run every 30 minutes daily",
+        "localMoving": "Old Town is entirely pedestrianized; extensive tram network covers the rest",
+        "missWarning": "Always validate tram tickets immediately upon boarding to avoid strict spot fines."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Board the airport train at Kraków Airport station",
+          "Arrive at Kraków Główny central station and walk 10 mins to Old Town"
+        ],
+        "groceries": "Biedronka & Carrefour Express markets located every few blocks in the center",
+        "diningAccess": "Enormous concentration of cafes and bistros surrounding Main Market Square and Kazimierz",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Train",
+            "time": "17 min",
+            "cost2": "$7 RT"
+          },
+          {
+            "to": "Wieliczka Salt Mine",
+            "mode": "Train",
+            "time": "25 min",
+            "cost2": "$5 RT"
+          },
+          {
+            "to": "Planty Park",
+            "mode": "Walk",
+            "time": "5 min",
+            "cost2": "$0"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk",
+            "time": "3 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport train to central station",
+            "cost": 7
+          },
+          "depart": {
+            "route": "Central station train back to airport",
+            "cost": 7
+          },
+          "walk": {
+            "route": "Exploring historic center on foot",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Tram tickets for cross-city travel",
+            "cost": 10
+          },
+          "daytrip": {
+            "route": "Suburban rail to salt mine",
+            "cost": 5
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "Wawel Castle|Cathedral",
+          "label": "Wawel Royal Castle Complex (~$12/pp)",
+          "cost": 24
+        },
+        {
+          "kw": "Rynek Underground|Cloth Hall",
+          "label": "Rynek Underground Museum (~$8/pp)",
+          "cost": 16
+        },
+        {
+          "kw": "Kazimierz|Jewish Quarter",
+          "label": "Historic Kazimierz Walking Tour (~$15/pp)",
+          "cost": 30
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Hotel Polski Pod Orlem (Old Town)",
+          "rating": "4.7★ (850)",
+          "cost": 540,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Historic 19th-century charm right next to the Florian Gate",
+          "url": "https://www.google.com/travel/hotels?q=Hotel%20Polski%20Pod%20Orlem%20%28Old%20Town%29%20Krak%C3%B3w",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Stylish Market Square Apartment (Stare Miasto)",
+          "rating": "4.9★ (210)",
+          "cost": 480,
+          "priceType": "Est. 6-night total (all fees incl.)",
+          "highlight": "Direct views of historic rooftops and fully equipped kitchen",
+          "url": "https://www.airbnb.com/s/Krak%C3%B3w%2C%20Poland/homes",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "PURO Kraków Stare Miasto (Near Station)",
+          "rating": "4.8★ (1200)",
+          "cost": 720,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Sleek contemporary design, free bikes, and iPad-controlled rooms",
+          "url": "https://www.google.com/travel/hotels?q=PURO%20Krak%C3%B3w%20Stare%20Miasto%20%28Near%20Station%29%20Krak%C3%B3w",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Planty Park Stroll",
+            "Check into your hotel and unpack",
+            "Leisurely walk through the green belt surrounding Old Town and dinner at a traditional milk bar"
+          ],
+          [
+            "Main Market Square Morning",
+            "Coffee at a historic cafe overlooking Cloth Hall",
+            "Wander side streets and relax in park benches"
+          ],
+          [
+            "Kazimierz Quarter Afternoon",
+            "Explore the historic Jewish quarter's art galleries",
+            "Sip local craft beer at a cozy neighborhood pub"
+          ],
+          [
+            "Vistula River Walk",
+            "Stroll along the riverbanks near Wawel Hill",
+            "Watch the sunset over the bridges and dine by the water"
+          ],
+          [
+            "Spa & Bathhouse Day",
+            "Enjoy a relaxing massage or wellness session",
+            "Quiet dinner in a candlelit cellar restaurant"
+          ],
+          [
+            "Souvenir Shopping & Departure",
+            "Pick up local amber jewelry and Polish ceramics",
+            "Final pierogi lunch before departure"
+          ]
+        ],
+        "mixed": [
+          [
+            "Welcome to Kraków",
+            "Airport transfer and hotel check-in",
+            "Orientation walk around the illuminated Main Market Square"
+          ],
+          [
+            "Wawel Royal Castle",
+            "Tour the lavish staterooms and Cathedral",
+            "Afternoon stroll through Podgórze district"
+          ],
+          [
+            "Underground Museum",
+            "Explore medieval ruins beneath the market square",
+            "Evening food tour tasting Polish sausages and vodka"
+          ],
+          [
+            "Day Trip: Salt Mine",
+            "Morning excursion to Wieliczka Underground Salt Cathedral",
+            "Return to Kraków for dinner in Kazimierz"
+          ],
+          [
+            "Schindler's Factory Museum",
+            "Deep dive into WWII history at Oskar Schindler's factory",
+            "Reflective evening in the Jewish Quarter"
+          ],
+          [
+            "Final Highlights",
+            "Climb St. Mary's Basilica tower for panoramic views",
+            "Farewell dinner featuring modern Polish cuisine"
+          ]
+        ],
+        "attractions": [
+          [
+            "Historic Core Exploration",
+            "Walk the Royal Route from Florian Gate to Wawel",
+            "Tour St. Mary's Basilica and the Cloth Hall"
+          ],
+          [
+            "Museum Highlights",
+            "Visit the National Museum and Czartoryski Museum",
+            "Evening classical piano Chopin concert in Old Town"
+          ],
+          [
+            "Wawel & Riverside",
+            "Detailed tour of Wawel Castle exhibitions",
+            "Visit the famous Wawel Dragon fire sculpture"
+          ],
+          [
+            "Auschwitz-Birkenau Day Trip",
+            "Guided historical tour of the memorial and museum",
+            "Quiet evening reflecting in the city center"
+          ],
+          [
+            "Kazimierz & Synagogues",
+            "Tour historic synagogues and Galicia Jewish Museum",
+            "Traditional Jewish music dinner experience"
+          ],
+          [
+            "Mound & Parks",
+            "Visit Krakus Mound for panoramic views",
+            "Final shopping and departure prep"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-16",
+      "img": "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
