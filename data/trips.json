@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-16",
+    "lastUpdated": "2026-12-17",
     "airports": [
       "ORD",
       "DFW",
@@ -21,7 +21,7 @@
       "region": "Americas",
       "nights": 7,
       "temp": "80°F sunny",
-      "lastUpdated": "2026-12-08",
+      "lastUpdated": "2026-12-17",
       "nonstopFrom": [
         "ORD",
         "DFW",
@@ -32,14 +32,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 430,
-        "DFW": 360,
-        "JFK": 460,
-        "LAX": 310,
-        "ATL": 420,
-        "MIA": 390,
-        "DEN": 380,
-        "SEA": 440
+        "ORD": 450,
+        "DFW": 380,
+        "JFK": 490,
+        "LAX": 320,
+        "ATL": 440,
+        "MIA": 410,
+        "DEN": 420,
+        "SEA": 460
       },
       "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80",
       "foodCost": 420,
@@ -148,6 +148,16 @@
       ],
       "stays": [
         {
+          "type": "resort",
+          "name": "Garza Blanca Preserve Resort & Spa (South Zone)",
+          "rating": "4.7★ (1,250)",
+          "cost": 2450,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Guests rave about the breathtaking ocean views from spacious luxury suites nestled in the lush jungle coastline.",
+          "url": "https://www.expedia.com/Hotel-Search?destination=Garza%20Blanca%20Preserve%20Resort%20%26%20Spa%20%28South%20Zone%29%20Puerto%20Vallarta",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
           "type": "hotel",
           "name": "Hotel Mousai (South Zone)",
           "rating": "4.8★ (1,250)",
@@ -176,16 +186,6 @@
           "highlight": "Direct Playa Los Muertos beachfront, free beach cabanas & pool",
           "url": "https://www.google.com/travel/hotels?q=Hotel+Tropicana+Puerto+Vallarta",
           "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "type": "airbnb",
-          "name": "Romantic Zone Studio (Rooftop Pool & Jacuzzi)",
-          "rating": "5.0★ (Superhost)",
-          "cost": 992,
-          "priceType": "Est. 7-night total (all fees incl.)",
-          "highlight": "Rooftop jacuzzi 2 blocks from Los Muertos Beach in walkable Zona Romántica",
-          "url": "https://www.airbnb.com/s/Zona-Romantica--Puerto-Vallarta/homes",
-          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
         }
       ],
       "itineraries": {
@@ -4989,6 +4989,272 @@
       },
       "lastUpdated": "2026-12-16",
       "img": "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "sanjosecostarica",
+      "name": "San José, Costa Rica",
+      "short": "San José",
+      "region": "Americas",
+      "nights": 7,
+      "temp": "78°F sunny",
+      "nonstopFrom": [
+        "MIA",
+        "DFW",
+        "ATL",
+        "JFK"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 420,
+        "DFW": 360,
+        "JFK": 380,
+        "LAX": 410,
+        "ATL": 340,
+        "MIA": 290,
+        "DEN": 440,
+        "SEA": 470
+      },
+      "foodCost": 350,
+      "transportCost": 110,
+      "transportMode": "Official airport taxis or Uber for city travel, with local buses for budget day trips.",
+      "foodNote": "Enjoy affordable local 'sodas' serving hearty casado plates, alongside world-class specialty coffee and upscale farm-to-table dining.",
+      "summary": "Costa Rica's vibrant capital serves as the ultimate gateway to lush cloud forests, active volcanoes, and rich cultural museums. Travelers love its Pura Vida lifestyle paired with incredible biodiversity just a short trip away.",
+      "coords": [
+        9.9281,
+        -84.0907
+      ],
+      "tags": {
+        "warmWater": false,
+        "mountain": true,
+        "europe": false,
+        "cheap": true,
+        "privacy": true,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 8.0,
+        "label": "8.0/10 · Convenient Central Hub",
+        "risk": "low",
+        "airportToStay": "SJO Airport → Downtown, official taxi or Uber (~$25, 25 mins)",
+        "frequency": "Rideshares and taxis available 24/7 at terminal exits.",
+        "localMoving": "Walk downtown central avenues or take cheap Uber rides for cross-neighborhood trips.",
+        "missWarning": "Always use authorized orange airport taxis or reliable ride-hailing apps like Uber rather than unlicensed street cabs."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit customs into the main arrivals hall at SJO",
+          "Board an authorized official taxi or request an Uber from the designated zone"
+        ],
+        "groceries": "Automercado supermarkets located throughout central neighborhoods (~5 min walk)",
+        "diningAccess": "Highly walkable around Escalante and Central Avenue pedestrian zones",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Uber",
+            "time": "25 min",
+            "cost2": "$25 OW"
+          },
+          {
+            "to": "Irazú Volcano Day Trip",
+            "mode": "Bus/Tour",
+            "time": "90 min",
+            "cost2": "$35 RT"
+          },
+          {
+            "to": "La Sabana Metropolitan Park",
+            "mode": "Walk",
+            "time": "15 min",
+            "cost2": "$0"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk",
+            "time": "5 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport transfer via Uber or official taxi",
+            "cost": 25
+          },
+          "depart": {
+            "route": "Return transfer to SJO Airport",
+            "cost": 25
+          },
+          "walk": {
+            "route": "Exploring downtown museums and parks on foot",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Local Uber rides across central districts",
+            "cost": 15
+          },
+          "daytrip": {
+            "route": "Guided shuttle or bus to nearby volcano/coffee farm",
+            "cost": 40
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "museum|gold",
+          "label": "Pre-Columbian Gold Museum (~$15/pp)",
+          "cost": 30
+        },
+        {
+          "kw": "theater|historic",
+          "label": "Teatro Nacional Costa Rica (~$20/pp)",
+          "cost": 40
+        },
+        {
+          "kw": "market|crafts",
+          "label": "Mercado Central Food & Crafts (~$10/pp)",
+          "cost": 20
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Hotel Presidente (Downtown San José)",
+          "rating": "4.6★ (720)",
+          "cost": 710,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Central location with complimentary breakfast and rooftop terrace",
+          "url": "https://www.google.com/travel/hotels?q=Hotel%20Presidente%20%28Downtown%20San%20Jos%C3%A9%29%20San%20Jos%C3%A9",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Modern Loft in Trendy Barrio Escalante",
+          "rating": "4.9★ (140)",
+          "cost": 650,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Steps away from San José's best gastropubs and coffee shops",
+          "url": "https://www.airbnb.com/s/San%20Jos%C3%A9%2C%20Costa%20Rica/homes",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Grano de Oro Hotel (Barrio Don Bosco)",
+          "rating": "4.8★ (510)",
+          "cost": 1250,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Exquisite Victorian mansion charm with world-class courtyard dining",
+          "url": "https://www.google.com/travel/hotels?q=Grano%20de%20Oro%20Hotel%20%28Barrio%20Don%20Bosco%29%20San%20Jos%C3%A9",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Relaxation",
+            "Check into your central hotel and unwind from travel",
+            "Quiet dinner at a local traditional soda"
+          ],
+          [
+            "Park Stroll",
+            "Morning walk through La Sabana Metropolitan Park",
+            "Relaxing coffee tasting at a local specialty café"
+          ],
+          [
+            "Botanical Gardens",
+            "Visit Lankester Botanical Garden outside the city",
+            "Leisurely dinner in Barrio Escalante"
+          ],
+          [
+            "Spa & Leisure",
+            "Book a morning massage or wellness treatment",
+            "Stroll through Parque Central and enjoy people-watching"
+          ],
+          [
+            "Coffee Culture",
+            "Private tour of a historic valley coffee plantation",
+            "Dinner at a fine farm-to-table restaurant"
+          ],
+          [
+            "Art & Architecture",
+            "Morning visit to the Jade Museum",
+            "Quiet evening enjoying city skyline views"
+          ],
+          [
+            "Departure",
+            "Final souvenir shopping at Mercado Central",
+            "Transfer to SJO Airport for flight home"
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Exploration",
+            "Check in and walk down Avenida Central pedestrian boulevard",
+            "Dinner at a vibrant neighborhood restaurant"
+          ],
+          [
+            "Museum Day",
+            "Explore the Pre-Columbian Gold and National Museums",
+            "Evening cocktail at a rooftop lounge"
+          ],
+          [
+            "Volcano Day Trip",
+            "Full-day excursion to Poás Volcano and Doka Coffee Estate",
+            "Casual dinner back in the city center"
+          ],
+          [
+            "Historic Tour",
+            "Guided tour of the magnificent National Theatre",
+            "Try local street food specialties in the afternoon"
+          ],
+          [
+            "Nature Escape",
+            "Day trip to Braulio Carrillo National Park rainforest",
+            "Dinner in Barrio Escalante"
+          ],
+          [
+            "Crafts & Markets",
+            "Shop for authentic Costa Rican crafts at Mercado Central",
+            "Farewell dinner celebrating local cuisine"
+          ]
+        ],
+        "attractions": [
+          [
+            "Arrival",
+            "Arrive in San José, check in and settle",
+            "Dinner near the central district"
+          ],
+          [
+            "National Monuments",
+            "Morning visit to the National Museum of Costa Rica",
+            "Afternoon stroll through Morazán Park"
+          ],
+          [
+            "Volcanic Wonder",
+            "Day tour to Irazú Volcano National Park",
+            "Dinner in Cartago before returning to San José"
+          ],
+          [
+            "Cultural Heritage",
+            "Tour Teatro Nacional and surrounding historic plazas",
+            "Live music venue visit in the evening"
+          ],
+          [
+            "Rainforest Adventure",
+            "Ziplining and hiking day trip in the nearby mountains",
+            "Relaxing dinner at a downtown bistro"
+          ],
+          [
+            "Art & History",
+            "Visit the Jade Museum and contemporary art galleries",
+            "Celebratory farewell dinner"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-17",
+      "img": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
