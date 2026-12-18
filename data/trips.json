@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-17",
+    "lastUpdated": "2026-12-18",
     "airports": [
       "ORD",
       "DFW",
@@ -2592,14 +2592,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 580,
-        "DFW": 640,
-        "JFK": 490,
-        "LAX": 660,
-        "ATL": 610,
-        "MIA": 620,
-        "DEN": 680,
-        "SEA": 690
+        "ORD": 850,
+        "DFW": 920,
+        "JFK": 720,
+        "LAX": 980,
+        "ATL": 890,
+        "MIA": 910,
+        "DEN": 960,
+        "SEA": 990
       },
       "foodCost": 320,
       "transportCost": 75,
@@ -2706,6 +2706,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Matild Palace, a Luxury Collection Hotel (District V)",
+          "rating": "4.7★ (450)",
+          "cost": 2100,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Travelers love the breathtaking historic architecture, exceptional rooftop dining, and prime location right at the gateway of Elizabeth Bridge.",
+          "url": "https://www.google.com/travel/hotels?q=Matild%20Palace%2C%20a%20Luxury%20Collection%20Hotel%20%28District%20V%29%20Budapest",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Casati Budapest Hotel (District VI)",
@@ -2835,7 +2845,7 @@
           ]
         ]
       },
-      "lastUpdated": "2026-12-08",
+      "lastUpdated": "2026-12-18",
       "img": "https://images.unsplash.com/photo-1555993539-1732b0258235?auto=format&fit=crop&w=900&q=80"
     },
     {
@@ -5255,6 +5265,283 @@
       },
       "lastUpdated": "2026-12-17",
       "img": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "grandcaymancaymanislands",
+      "name": "Grand Cayman, Cayman Islands",
+      "short": "Grand Cayman",
+      "region": "Caribbean",
+      "nights": 7,
+      "temp": "82°F sunny",
+      "nonstopFrom": [
+        "MIA",
+        "ATL",
+        "ORD",
+        "JFK",
+        "DFW"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 450,
+        "DFW": 440,
+        "JFK": 410,
+        "LAX": 490,
+        "ATL": 380,
+        "MIA": 290,
+        "DEN": 510,
+        "SEA": 530
+      },
+      "foodCost": 520,
+      "transportCost": 180,
+      "transportMode": "Public buses (colorful local vans) and optional rental car or taxis for getting around.",
+      "foodNote": "Dine on fresh conch fritters and Caribbean seafood at local beach shacks, supplemented by mid-range island restaurants.",
+      "summary": "Famous for world-class powdery white sand and crystal-clear turquoise waters, Grand Cayman offers exceptional coral reef snorkeling and laid-back island luxury. Visitors love the vibrant marine life at Stingray City and the stunning sunsets along famous Seven Mile Beach.",
+      "coords": [
+        19.3133,
+        -81.2546
+      ],
+      "tags": {
+        "warmWater": true,
+        "mountain": false,
+        "europe": false,
+        "cheap": false,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": false,
+        "city": false,
+        "noPassport": false,
+        "winter": true
+      },
+      "transitIntel": {
+        "score": 8.0,
+        "label": "8.0/10 · Easy Airport Proximity",
+        "risk": "low",
+        "airportToStay": "Owen Roberts International Airport to Seven Mile Beach: Taxi or rental car, 10 min, ~$30",
+        "frequency": "Frequent taxis at airport; local buses run constantly along main corridors during the day.",
+        "localMoving": "Hail local orange-plated public minibuses or rent a car for total island flexibility.",
+        "missWarning": "Taxis are unmetered, so always confirm the fare in Cayman Dollars or USD before departing."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit Owen Roberts International Airport arrivals hall",
+          "Take a licensed taxi or pick up your pre-booked rental car to your Seven Mile Beach accommodation"
+        ],
+        "groceries": "Foster's Supermarket is located centrally on Grand Cayman, about 5-10 minutes from Seven Mile Beach.",
+        "diningAccess": "Extremely walkable along Seven Mile Beach strip with numerous beach bars and upscale restaurants.",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Seven Mile Beach",
+            "mode": "Taxi",
+            "time": "10 min",
+            "cost2": "$30 OW"
+          },
+          {
+            "to": "Stingray City Excursion",
+            "mode": "Boat Tour",
+            "time": "3 hours",
+            "cost2": "$45 RT"
+          },
+          {
+            "to": "Camana Bay Shops",
+            "mode": "Walk/Bus",
+            "time": "10 min",
+            "cost2": "$4 RT"
+          },
+          {
+            "to": "Main Grocery Store",
+            "mode": "Bus",
+            "time": "10 min",
+            "cost2": "$4 RT"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport taxi straight to Seven Mile Beach resort",
+            "cost": 30
+          },
+          "depart": {
+            "route": "Resort taxi back to Owen Roberts Airport",
+            "cost": 30
+          },
+          "walk": {
+            "route": "Walking along Seven Mile Beach shore",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Riding local public minibuses",
+            "cost": 10
+          },
+          "daytrip": {
+            "route": "Boat excursion to Stingray City and barrier reef",
+            "cost": 45
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "snorkeling|boat",
+          "label": "Stingray City Sandbar Excursion (~$45/pp)",
+          "cost": 90
+        },
+        {
+          "kw": "turtle|conservation",
+          "label": "Cayman Turtle Centre Visit (~$25/pp)",
+          "cost": 50
+        },
+        {
+          "kw": "botanical|gardens",
+          "label": "Queen Elizabeth II Botanic Park (~$20/pp)",
+          "cost": 40
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Grand Cayman Marriott Resort (Seven Mile Beach)",
+          "rating": "4.6★ (720)",
+          "cost": 1650,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Oceanfront pool, direct beach access, and private balconies overlooking turquoise waters.",
+          "url": "https://www.google.com/travel/hotels?q=Grand%20Cayman%20Marriott%20Resort%20%28Seven%20Mile%20Beach%29%20Grand%20Cayman",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Cozy Beachfront Condo Suite (Seven Mile Beach)",
+          "rating": "4.9★ (140)",
+          "cost": 1400,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Steps from the sand with a full kitchen and private sunset-view patio.",
+          "url": "https://www.airbnb.com/s/Grand%20Cayman%2C%20Cayman%20Islands/homes",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Kimpton Seafire Resort + Spa (Seven Mile Beach)",
+          "rating": "4.8★ (950)",
+          "cost": 2400,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Luxury beachfront design, stunning infinity pool, and multiple acclaimed restaurants.",
+          "url": "https://www.google.com/travel/hotels?q=Kimpton%20Seafire%20Resort%20%2B%20Spa%20%28Seven%20Mile%20Beach%29%20Grand%20Cayman",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Beach Sunset",
+            "Check into your Seven Mile Beach stay and unpack",
+            "Stroll the shoreline and enjoy a relaxed dinner overlooking the Caribbean Sea"
+          ],
+          [
+            "Seven Mile Beach Lounging",
+            "Spend the day relaxing on powdery white sand under a palm umbrella",
+            "Sip tropical cocktails while watching the vibrant sunset"
+          ],
+          [
+            "Camana Bay Stroll",
+            "Browse upscale boutiques and shady courtyards at Camana Bay",
+            "Enjoy a quiet dinner at an outdoor waterfront bistro"
+          ],
+          [
+            "Governor's Beach Day",
+            "Unwind in the soft sand at Governor's Beach with a good book",
+            "Dine on fresh locally caught fish at a beachside restaurant"
+          ],
+          [
+            "Spa & Wellness Day",
+            "Indulge in a Caribbean-inspired massage or spa treatment",
+            "Savor a peaceful dinner under the stars"
+          ],
+          [
+            "Cemetery Beach Snorkeling",
+            "Swim with colorful reef fish just a few feet off the shore",
+            "Watch the final golden-hour colors fade over the horizon"
+          ],
+          [
+            "Departure Morning",
+            "Take a final morning walk along the gentle surf",
+            "Head to the airport for your return flight home"
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Chill",
+            "Check in and settle into your tropical island accommodation",
+            "Casual dinner near the beach corridor"
+          ],
+          [
+            "Stingray City Morning",
+            "Take a morning boat tour out to the famous Stingray City sandbar",
+            "Spend the afternoon exploring local beach cafes"
+          ],
+          [
+            "Camana Bay & Observation Tower",
+            "Walk through Camana Bay and climb the tower for panoramic views",
+            "Dinner at a vibrant town center restaurant"
+          ],
+          [
+            "Cayman Turtle Centre",
+            "Explore the conservation park and view sea turtles up close",
+            "Relax on Seven Mile Beach for the afternoon"
+          ],
+          [
+            "Snorkel Barrier Reef",
+            "Rent gear and explore vibrant coral formations off the coast",
+            "Enjoy Caribbean barbecue for dinner"
+          ],
+          [
+            "Botanic Park Day Trip",
+            "Visit the Queen Elizabeth II Botanic Park and see blue iguanas",
+            "Quiet evening walk along the shore"
+          ],
+          [
+            "Final Souvenirs & Departure",
+            "Pick up local rum cake and artisan crafts",
+            "Transfer to Owen Roberts Airport for departure"
+          ]
+        ],
+        "attractions": [
+          [
+            "Arrival & Orientation",
+            "Arrive and check in to your Seven Mile Beach resort",
+            "Dinner at a lively local seafood eatery"
+          ],
+          [
+            "Stingray City & Coral Gardens",
+            "Morning excursion interacting with stingrays and snorkeling reefs",
+            "Explore local shops along the main strip"
+          ],
+          [
+            "Cayman Turtle Centre & Farm",
+            "Immersive visit to the sea turtle conservation facility",
+            "Dinner at a popular beach grill"
+          ],
+          [
+            "Queen Elizabeth II Botanic Park",
+            "Morning nature walk through native flora and blue iguana habitats",
+            "Afternoon relax time at the beach"
+          ],
+          [
+            "Wreck of the Ten Sail & East End",
+            "Drive out to explore historic East End landmarks and blowholes",
+            "Dinner in the historic district"
+          ],
+          [
+            "Submarine or Glass-Bottom Tour",
+            "Take an underwater tour to view deep reefs without getting wet",
+            "Farewell seafood dinner celebration"
+          ],
+          [
+            "Departure",
+            "Final morning photos by the turquoise water",
+            "Transfer to airport for flight home"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-18",
+      "img": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
