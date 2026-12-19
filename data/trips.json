@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-18",
+    "lastUpdated": "2026-12-19",
     "airports": [
       "ORD",
       "DFW",
@@ -309,7 +309,7 @@
       "region": "Americas",
       "nights": 7,
       "temp": "75°F sunny",
-      "lastUpdated": "2026-12-09",
+      "lastUpdated": "2026-12-19",
       "nonstopFrom": [
         "ORD",
         "DFW",
@@ -327,7 +327,7 @@
         "LAX": 380,
         "ATL": 390,
         "MIA": 320,
-        "DEN": 440,
+        "DEN": 430,
         "SEA": 480
       },
       "img": "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80",
@@ -448,6 +448,16 @@
       "stays": [
         {
           "type": "hotel",
+          "name": "Las Alcuarias, a Luxury Collection Hotel (Polanco)",
+          "rating": "4.8★ (412)",
+          "cost": 2100,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Travelers love the sophisticated design, exceptional service, and prime location right in the upscale Polanco district.",
+          "url": "https://www.google.com/travel/hotels?q=Las%20Alcuarias%2C%20a%20Luxury%20Collection%20Hotel%20%28Polanco%29%20Mexico%20City",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
           "name": "Ignacia Guest House (Roma Norte)",
           "rating": "4.9★ (245)",
           "cost": 2100,
@@ -475,16 +485,6 @@
           "highlight": "Refined 1907 landmark hotel 4 blocks from Roma Norte",
           "url": "https://www.google.com/travel/hotels?q=Hotel+Geneve+Mexico+City",
           "img": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "type": "airbnb",
-          "name": "Sunny Roma Norte Balcony Loft",
-          "rating": "4.92★ (190)",
-          "cost": 720,
-          "priceType": "Est. 7-night total (all fees incl.)",
-          "highlight": "Tree-lined street steps from cafes & Parque México",
-          "url": "https://www.airbnb.com/s/Roma-Norte--Mexico-City/homes",
-          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
         }
       ],
       "itineraries": {
