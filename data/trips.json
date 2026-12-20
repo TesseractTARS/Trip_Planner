@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-19",
+    "lastUpdated": "2026-12-20",
     "airports": [
       "ORD",
       "DFW",
@@ -2864,14 +2864,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 410,
-        "DFW": 395,
-        "JFK": 340,
-        "LAX": 450,
-        "ATL": 310,
-        "MIA": 250,
-        "DEN": 460,
-        "SEA": 490
+        "ORD": 450,
+        "DFW": 480,
+        "JFK": 380,
+        "LAX": 520,
+        "ATL": 350,
+        "MIA": 290,
+        "DEN": 510,
+        "SEA": 550
       },
       "foodCost": 420,
       "transportCost": 150,
@@ -2978,6 +2978,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "resort",
+          "name": "The Ocean Club, A Four Seasons Resort, Bahamas (Paradise Island)",
+          "rating": "4.8★ (450)",
+          "cost": 6500,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Travelers rave about the legendary Versailles-inspired gardens, pristine beach access, and unmatched luxury service.",
+          "url": "https://www.expedia.com/Hotel-Search?destination=The%20Ocean%20Club%2C%20A%20Four%20Seasons%20Resort%2C%20Bahamas%20%28Paradise%20Island%29%20Nassau",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "British Colonial Nassau (Downtown)",
@@ -3122,7 +3132,7 @@
           ]
         ]
       },
-      "lastUpdated": "2026-12-09",
+      "lastUpdated": "2026-12-20",
       "img": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80"
     },
     {
