@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-20",
+    "lastUpdated": "2026-12-21",
     "airports": [
       "ORD",
       "DFW",
@@ -608,7 +608,7 @@
       "region": "Americas",
       "nights": 7,
       "temp": "74°F sunny",
-      "lastUpdated": "2026-12-10",
+      "lastUpdated": "2026-12-21",
       "nonstopFrom": [
         "DFW",
         "MIA",
@@ -619,12 +619,12 @@
       "flightsPerPerson": {
         "ORD": 450,
         "DFW": 410,
-        "JFK": 430,
+        "JFK": 470,
         "LAX": 480,
         "ATL": 390,
         "MIA": 320,
-        "DEN": 460,
-        "SEA": 510
+        "DEN": 490,
+        "SEA": 530
       },
       "img": "https://images.unsplash.com/photo-1551882547-ff40c63fe5fa?auto=format&fit=crop&w=900&q=80",
       "foodCost": 280,
@@ -739,6 +739,16 @@
       "stays": [
         {
           "type": "hotel",
+          "name": "Casa Palopó (Zaragoza)",
+          "rating": "4.9★ (410)",
+          "cost": 3150,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Breathtaking cliffside views, luxurious boutique amenities, and unparalleled personalized service make this Relais & Châteaux property a magical retreat.",
+          "url": "https://www.google.com/travel/hotels?q=Casa%20Palop%C3%B3%20%28Zaragoza%29%20Lake%20Atitl%C3%A1n",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
           "name": "Lakul Atitlan (Santa Cruz La Laguna)",
           "rating": "4.9★ (145)",
           "cost": 1250,
@@ -766,16 +776,6 @@
           "highlight": "Direct lakefront, volcano views, private garden & fire pit",
           "url": "https://www.airbnb.com/s/Santa-Cruz-La-Laguna--Guatemala/homes",
           "img": "https://images.unsplash.com/photo-1510798831971-661eb04b3739?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "type": "hotel",
-          "name": "Reserva Natural Atitlán Eco-Lodging",
-          "rating": "4.6★ (2,301)",
-          "cost": 1090,
-          "priceType": "Est. 7-night total w/ tax",
-          "highlight": "Private beach, suspension bridges, waterfalls & volcano views",
-          "url": "https://www.google.com/travel/hotels?q=Reserva+Natural+Atitlan",
-          "img": "https://images.unsplash.com/photo-1501785888041-af3ef285b470?auto=format&fit=crop&w=900&q=80"
         }
       ],
       "itineraries": {
