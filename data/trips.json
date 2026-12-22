@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-21",
+    "lastUpdated": "2026-12-22",
     "airports": [
       "ORD",
       "DFW",
@@ -3147,14 +3147,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 520,
-        "DFW": 550,
-        "JFK": 460,
-        "LAX": 580,
-        "ATL": 530,
-        "MIA": 490,
-        "DEN": 590,
-        "SEA": 610
+        "ORD": 820,
+        "DFW": 890,
+        "JFK": 710,
+        "LAX": 940,
+        "ATL": 850,
+        "MIA": 780,
+        "DEN": 920,
+        "SEA": 960
       },
       "foodCost": 380,
       "transportCost": 90,
@@ -3261,6 +3261,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Palacio Vallier (Ciutat Vella)",
+          "rating": "4.8★ (410)",
+          "cost": 1650,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Travelers love the stunning 19th-century architecture, immaculate service, and prime location overlooking Plaza de la Reina.",
+          "url": "https://www.google.com/travel/hotels?q=Palacio%20Vallier%20%28Ciutat%20Vella%29%20Valencia",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Vincci Palace (Ciutat Vella)",
@@ -3390,7 +3400,7 @@
           ]
         ]
       },
-      "lastUpdated": "2026-12-10",
+      "lastUpdated": "2026-12-22",
       "img": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80"
     },
     {
