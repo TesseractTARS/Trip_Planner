@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-22",
+    "lastUpdated": "2026-12-23",
     "airports": [
       "ORD",
       "DFW",
@@ -899,7 +899,7 @@
       "region": "Americas",
       "nights": 7,
       "temp": "75°F spring",
-      "lastUpdated": "2026-12-11",
+      "lastUpdated": "2026-12-23",
       "nonstopFrom": [
         "MIA",
         "JFK",
@@ -908,12 +908,12 @@
       "noPassport": false,
       "flightsPerPerson": {
         "ORD": 450,
-        "DFW": 410,
-        "JFK": 430,
+        "DFW": 420,
+        "JFK": 390,
         "LAX": 480,
-        "ATL": 390,
-        "MIA": 320,
-        "DEN": 490,
+        "ATL": 360,
+        "MIA": 310,
+        "DEN": 460,
         "SEA": 520
       },
       "img": "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=900&q=80",
@@ -1026,6 +1026,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Marquee Hotel (El Poblado)",
+          "rating": "4.9★ (410)",
+          "cost": 1260,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Travelers love the stunning rooftop infinity pool and prime location steps away from Medellín's best restaurants and nightlife.",
+          "url": "https://www.google.com/travel/hotels?q=Marquee%20Hotel%20%28El%20Poblado%29%20Medell%C3%ADn",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Click Clack Hotel Medellín (El Poblado)",
