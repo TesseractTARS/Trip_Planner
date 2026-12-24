@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-23",
+    "lastUpdated": "2026-12-24",
     "airports": [
       "ORD",
       "DFW",
@@ -3427,14 +3427,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 420,
-        "DFW": 395,
-        "JFK": 340,
-        "LAX": 450,
-        "ATL": 320,
-        "MIA": 260,
-        "DEN": 460,
-        "SEA": 490
+        "ORD": 450,
+        "DFW": 420,
+        "JFK": 390,
+        "LAX": 480,
+        "ATL": 360,
+        "MIA": 280,
+        "DEN": 490,
+        "SEA": 520
       },
       "foodCost": 350,
       "transportCost": 90,
@@ -3541,6 +3541,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Sofitel Legend Santa Clara Cartagena (San Diego)",
+          "rating": "4.8★ (950)",
+          "cost": 3200,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Travelers love the seamless blend of historic 17th-century monastery charm, world-class butler service, and a stunning outdoor pool in the heart of San Diego.",
+          "url": "https://www.google.com/travel/hotels?q=Sofitel%20Legend%20Santa%20Clara%20Cartagena%20%28San%20Diego%29%20Cartagena",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Hotel Capellán de San Fernando (Getsemaní)",
@@ -3685,7 +3695,7 @@
           ]
         ]
       },
-      "lastUpdated": "2026-12-11",
+      "lastUpdated": "2026-12-24",
       "img": "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80"
     },
     {
@@ -5572,6 +5582,264 @@
       },
       "lastUpdated": "2026-12-18",
       "img": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "valenciaspainspring",
+      "name": "Valencia, Spain",
+      "short": "Valencia",
+      "region": "Europe",
+      "nights": 6,
+      "temp": "70°F sunny",
+      "nonstopFrom": [
+        "JFK"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 620,
+        "DFW": 680,
+        "JFK": 540,
+        "LAX": 710,
+        "ATL": 640,
+        "MIA": 590,
+        "DEN": 720,
+        "SEA": 750
+      },
+      "foodCost": 420,
+      "transportCost": 90,
+      "transportMode": "Efficient metro, tram, and extensive bike-sharing network across flat terrain",
+      "foodNote": "Enjoy world-famous authentic paella, fresh Mediterranean seafood, and local wines at very affordable neighborhood taverns.",
+      "summary": "Travelers love Valencia for its seamless blend of futuristic architecture, historic medieval quarters, and miles of golden sandy Mediterranean beaches. It offers all the charm of Barcelona or Madrid with a much more relaxed pace and better budget value.",
+      "coords": [
+        39.4699,
+        -0.3763
+      ],
+      "tags": {
+        "warmWater": false,
+        "mountain": false,
+        "europe": true,
+        "cheap": true,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 9.0,
+        "label": "9.0/10 · Exceptional Walking & Metro Transit",
+        "risk": "low",
+        "airportToStay": "Metro Lines 3 or 5 from Airport to Xàtiva or Alameda (~$5 OW, 20 min)",
+        "frequency": "Trains every 10-15 minutes from early morning until late night",
+        "localMoving": "Highly walkable historic center, extensive municipal bike lanes (Valenbisi), and cheap integrated bus/metro network.",
+        "missWarning": "Validate your metro ticket upon entry and watch for pickpockets in crowded tourist zones around the Central Market."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Board Metro Line 3 or 5 directly from Valencia Airport arrivals level",
+          "Exit at Xàtiva or Colón station to reach the historic center or your accommodation"
+        ],
+        "groceries": "Mercadona supermarkets located throughout every neighborhood within a 5-minute walk",
+        "diningAccess": "Plaza de la Virgen, El Carmen, and Ruzafa neighborhoods offer endless tapas bars and dining strips",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Metro Line 3",
+            "time": "20 min",
+            "cost2": "$10 RT"
+          },
+          {
+            "to": "Albufera Natural Park",
+            "mode": "Bus Line 25",
+            "time": "40 min",
+            "cost2": "$4 RT"
+          },
+          {
+            "to": "Malvarrosa Beach",
+            "mode": "Tram Line 4",
+            "time": "20 min",
+            "cost2": "$4 RT"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk",
+            "time": "4 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Metro from Airport to City Center",
+            "cost": 10
+          },
+          "depart": {
+            "route": "Metro from City Center to Airport",
+            "cost": 10
+          },
+          "walk": {
+            "route": "Exploring Ciutat Vella and Turia Gardens on foot",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Multi-trip metro card for beach and suburban hops",
+            "cost": 15
+          },
+          "daytrip": {
+            "route": "Roundtrip bus or regional train to Albufera or Sagunto",
+            "cost": 10
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "City of Arts and Sciences|Hemisfèric",
+          "label": "City of Arts & Sciences Complex (~$25/pp)",
+          "cost": 50
+        },
+        {
+          "kw": "Lonja de la Seda|Central Market",
+          "label": "Silk Exchange & Central Market Tour (~$10/pp)",
+          "cost": 20
+        },
+        {
+          "kw": "Valencia Cathedral|Holy Grail",
+          "label": "Valencia Cathedral & Miguelete Tower (~$12/pp)",
+          "cost": 24
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Catalonia Mercat de Valencia (Ciutat Vella)",
+          "rating": "4.7★ (480)",
+          "cost": 720,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Steps from the Central Market with rooftop plunge pool and modern design",
+          "url": "https://www.google.com/travel/hotels?q=Catalonia%20Mercat%20de%20Valencia%20%28Ciutat%20Vella%29%20Valencia",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Sunny Ruzafa Designer Loft with Balcony (Ruzafa)",
+          "rating": "4.9★ (150)",
+          "cost": 650,
+          "priceType": "Est. 6-night total (all fees incl.)",
+          "highlight": "Located in Valencia's trendiest foodie and nightlife district",
+          "url": "https://www.airbnb.com/s/Valencia%2C%20Spain/homes",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Vincci Palace (Historic Center)",
+          "rating": "4.8★ (710)",
+          "cost": 890,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Classic elegance in a prime central location near Calle de la Paz",
+          "url": "https://www.google.com/travel/hotels?q=Vincci%20Palace%20%28Historic%20Center%29%20Valencia",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Old Town Stroll",
+            "Check into your hotel and enjoy a leisurely walk through Plaza del Ayuntamiento.",
+            "Sip local horchata and artisanal pastries at a historic café in El Carmen."
+          ],
+          [
+            "Turia Gardens Leisure Day",
+            "Stroll or rent bikes through the lush Turia Gardens, a sunken park built in an old riverbed.",
+            "Dine on traditional tapas at an outdoor terrace in the historic quarter."
+          ],
+          [
+            "Malvarrosa Beach Day",
+            "Take a scenic tram ride to Malvarrosa Beach for a relaxing stroll along the Mediterranean promenade.",
+            "Savor an authentic authentic seafood paella right by the beach at sunset."
+          ],
+          [
+            "Albufera Natural Park Escape",
+            "Take a morning bus to Albufera Lake for a peaceful boat ride through the wetlands.",
+            "Enjoy a quiet dinner in El Palmar, the birthplace of traditional paella."
+          ],
+          [
+            "Botanical Gardens & Shopping",
+            "Explore the tranquil University of Valencia Botanical Gardens and boutique shops.",
+            "Unwind with wine and cheese at a cozy neighborhood tapería in Ruzafa."
+          ],
+          [
+            "Final Sunset & Departure",
+            "Enjoy a final morning coffee and pick up souvenirs at the vibrant Central Market.",
+            "Take the direct metro back to the airport for your evening flight home."
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Plaza de la Virgen",
+            "Arrive in Valencia, check in, and wander the historic alleys around Plaza de la Virgen.",
+            "Try local tapas and artisan cider at a lively tavern in El Carmen."
+          ],
+          [
+            "City of Arts & Sciences",
+            "Spend the morning marveling at Santiago Calatrava's futuristic architecture and oceanographic park.",
+            "Walk back through the Turia Gardens and enjoy dinner in the elegant Canovas district."
+          ],
+          [
+            "Markets & Silk Exchange",
+            "Explore the stunning architecture of La Lonja de la Seda and vibrant Central Market stalls.",
+            "Experience the vibrant nightlife and craft cocktail bars of the hip Ruzafa neighborhood."
+          ],
+          [
+            "Cathedral & Tower Climb",
+            "Visit Valencia Cathedral to see the purported Holy Grail and climb the Miguelete Tower for panoramic views.",
+            "Enjoy a gourmet modern Spanish dinner in the historic center."
+          ],
+          [
+            "Beach & Marina Walk",
+            "Spend the morning relaxing at Las Arenas beach and walking the modern marina.",
+            "Indulge in a waterfront dinner featuring fresh Mediterranean catch of the day."
+          ],
+          [
+            "Historic Towers & Farewell",
+            "Climb the medieval Serranos Towers for final views over the city rooftops.",
+            "Grab last-minute tapas before taking the metro to the airport."
+          ]
+        ],
+        "attractions": [
+          [
+            "Historic Center Highlights",
+            "Tour the Valencia Cathedral, Silk Exchange, and historic plazas in Ciutat Vella.",
+            "Dine on local specialties in the bustling El Carmen district."
+          ],
+          [
+            "Architectural Wonders",
+            "Explore the futuristic Hemisfèric, Science Museum, and Oceanogràfic complex.",
+            "Enjoy dinner overlooking the illuminated pools of the Arts & Sciences complex."
+          ],
+          [
+            "Museums & Culture",
+            "Visit the Museum of Fine Arts and the National Museum of Ceramics.",
+            "Take a guided tapas and wine tasting tour through central Valencia."
+          ],
+          [
+            "Day Trip to Sagunto",
+            "Take a 30-minute train to Sagunto to explore the ancient Roman theater and hilltop castle.",
+            "Return to Valencia for a relaxed dinner in the Ruzafa district."
+          ],
+          [
+            "Coast & Maritime District",
+            "Visit the historic Silk Market and take the tram to the maritime quarter and port.",
+            "Savor authentic paella at a renowned restaurant near Malvarrosa Beach."
+          ],
+          [
+            "Central Market & Departure",
+            "Stock up on gourmet Spanish treats and local wine at the Central Market.",
+            "Depart via metro to Valencia Airport for your return flight."
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-24",
+      "img": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
