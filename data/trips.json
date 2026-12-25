@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-24",
+    "lastUpdated": "2026-12-25",
     "airports": [
       "ORD",
       "DFW",
@@ -1188,7 +1188,7 @@
       "region": "Caribbean",
       "nights": 7,
       "temp": "82°F sunny",
-      "lastUpdated": "2026-12-12",
+      "lastUpdated": "2026-12-25",
       "nonstopFrom": [
         "ORD",
         "DFW",
@@ -1198,14 +1198,14 @@
       ],
       "noPassport": true,
       "flightsPerPerson": {
-        "ORD": 430,
+        "ORD": 420,
         "DFW": 450,
-        "JFK": 360,
-        "LAX": 510,
-        "ATL": 390,
-        "MIA": 280,
-        "DEN": 480,
-        "SEA": 530
+        "JFK": 350,
+        "LAX": 480,
+        "ATL": 380,
+        "MIA": 290,
+        "DEN": 460,
+        "SEA": 510
       },
       "img": "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80",
       "foodCost": 480,
@@ -1322,6 +1322,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Condado Vanderbilt Hotel (Condado)",
+          "rating": "4.6★ (1,850)",
+          "cost": 2800,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Guests love the luxurious oceanfront setting, world-class spa, and exceptional fine dining options right in the heart of Condado.",
+          "url": "https://www.google.com/travel/hotels?q=Condado%20Vanderbilt%20Hotel%20%28Condado%29%20San%20Juan",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "O:LV Fifty Five Hotel (Condado)",
@@ -5840,6 +5850,280 @@
       },
       "lastUpdated": "2026-12-24",
       "img": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "sanjosedelcabo",
+      "name": "San José del Cabo, Mexico",
+      "short": "San José del Cabo",
+      "region": "Americas",
+      "nights": 7,
+      "temp": "78°F sunny",
+      "nonstopFrom": [
+        "DFW",
+        "LAX"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 420,
+        "DFW": 340,
+        "JFK": 450,
+        "LAX": 290,
+        "ATL": 390,
+        "MIA": 410,
+        "DEN": 360,
+        "SEA": 380
+      },
+      "foodCost": 420,
+      "transportCost": 150,
+      "transportMode": "Airport shuttle or official taxi to hotel zone; local buses and walking within historic downtown.",
+      "foodNote": "Savor authentic Baja farm-to-table cuisine, fresh Pacific seafood, and incredible street tacos ranging from budget bites to upscale dining.",
+      "summary": "San José del Cabo offers a relaxed, artistic contrast to neighboring Cabo San Lucas with its historic Spanish colonial downtown and tranquil estuary beaches. Travelers love its vibrant Thursday Art Walk, authentic Mexican culinary scene, and laid-back boutique luxury.",
+      "coords": [
+        23.0625,
+        -109.6994
+      ],
+      "tags": {
+        "warmWater": true,
+        "mountain": true,
+        "europe": false,
+        "cheap": true,
+        "privacy": true,
+        "easyTransit": false,
+        "foodie": true,
+        "nightlife": false,
+        "city": false,
+        "noPassport": false,
+        "winter": true
+      },
+      "transitIntel": {
+        "score": 7.5,
+        "label": "7.5/10 · Manageable Shuttle Transit",
+        "risk": "low",
+        "airportToStay": "SJD Airport to Hotel Zone → Shared shuttle or official taxi ($35-$50, 20-30 min)",
+        "frequency": "Shuttles run continuously; pre-booking recommended.",
+        "localMoving": "Walkable historic center; local 'pesero' buses connect to the beach zone cheaply, while Uber operates in the municipality.",
+        "missWarning": "Avoid unlicensed solicitors inside the SJD arrival terminal ('the shark tank') when booking airport transportation."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit customs into SJD arrivals hall and bypass timeshare hawkers",
+          "Meet your pre-booked shared shuttle or head directly to the official taxi kiosk"
+        ],
+        "groceries": "La Comer and Chedraui supermarkets are located right along the main highway corridor near downtown.",
+        "diningAccess": "Extremely walkable historic Art District packed with open-air garden restaurants and taquerias.",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Hotel Zone",
+            "mode": "Shuttle",
+            "time": "25 min",
+            "cost2": "$40 RT"
+          },
+          {
+            "to": "Cabo San Lucas Marina",
+            "mode": "Bus",
+            "time": "35 min",
+            "cost2": "$5 RT"
+          },
+          {
+            "to": "Estuary & Palm Beach",
+            "mode": "Walk",
+            "time": "15 min",
+            "cost2": "$0"
+          },
+          {
+            "to": "Main Grocery Store",
+            "mode": "Uber",
+            "time": "10 min",
+            "cost2": "$8 RT"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport shared shuttle to hotel",
+            "cost": 40
+          },
+          "depart": {
+            "route": "Hotel shuttle back to SJD airport",
+            "cost": 40
+          },
+          "walk": {
+            "route": "Exploring historic Art District on foot",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Local bus rides to beach and nearby areas",
+            "cost": 10
+          },
+          "daytrip": {
+            "route": "Bus trip down to Cabo San Lucas marina",
+            "cost": 15
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "art|gallery",
+          "label": "San José del Cabo Art Walk (~$0/pp)",
+          "cost": 0
+        },
+        {
+          "kw": "estuary|nature",
+          "label": "San José Estuary Bird Watching (~$5/pp)",
+          "cost": 10
+        },
+        {
+          "kw": "beach|snorkeling",
+          "label": "Costa Azul Surf & Beach Day (~$20/pp)",
+          "cost": 40
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Hotel Posada Real Baja California (Hotel Zone)",
+          "rating": "4.3★ (850)",
+          "cost": 720,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Beachfront access and lush tropical gardens just minutes from town.",
+          "url": "https://www.google.com/travel/hotels?q=Hotel%20Posada%20Real%20Baja%20California%20%28Hotel%20Zone%29%20San%20Jos%C3%A9%20del%20Cabo",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Art District Colonial Loft with Private Patio (Downtown)",
+          "rating": "4.9★ (150)",
+          "cost": 680,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Steps away from the best galleries, cafes, and Thursday night markets.",
+          "url": "https://www.airbnb.com/s/San%20Jos%C3%A9%20del%20Cabo%2C%20Mexico/homes",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Hotel El Ganzo (Puerto Los Cabos)",
+          "rating": "4.7★ (400)",
+          "cost": 1350,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Artists' retreat featuring rooftop pool, marina views, and unique design.",
+          "url": "https://www.google.com/travel/hotels?q=Hotel%20El%20Ganzo%20%28Puerto%20Los%20Cabos%29%20San%20Jos%C3%A9%20del%20Cabo",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Resort Unwind",
+            "Check into your San José del Cabo retreat and settle in.",
+            "Stroll the nearby beach at sunset and enjoy a relaxed dinner."
+          ],
+          [
+            "Playa Hotelera Lounge Day",
+            "Spend the day relaxing on the wide golden sands of Playa Hotelera.",
+            "Savor fresh ceviche and margaritas by the pool."
+          ],
+          [
+            "Estuary Nature Morning",
+            "Walk the tranquil trails of the San José Estuary nature reserve.",
+            "Dine at a quiet garden restaurant in the historic district."
+          ],
+          [
+            "Spa & Pool Day",
+            "Indulge in a Baja-inspired spa treatment or poolside reading.",
+            "Enjoy a candlelit dinner at a farm-to-table venue."
+          ],
+          [
+            "Costa Azul Beach Day",
+            "Watch surfers ride the waves at Zippers beach break.",
+            "Have a casual dinner overlooking the Sea of Cortez."
+          ],
+          [
+            "Art District Stroll",
+            "Browse local artisan boutiques and quiet shaded plazas.",
+            "Enjoy a leisurely final dinner under string lights in the historic center."
+          ],
+          [
+            "Departure Morning",
+            "Take a final morning walk and coffee in downtown.",
+            "Shuttle back to SJD airport for your flight home."
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Centro Check-In",
+            "Arrive and transfer to your hotel, then explore the town plaza.",
+            "Enjoy traditional tacos al pastor at a local neighborhood spot."
+          ],
+          [
+            "Historic Downtown & Mission",
+            "Visit the historic San José church and colonial architecture.",
+            "Wander through the rotating exhibits of the Art District."
+          ],
+          [
+            "Estuary & Beach Combo",
+            "Morning hike through the coastal estuary bird sanctuary.",
+            "Afternoon relaxation on the hotel zone beaches."
+          ],
+          [
+            "Day Trip to Cabo San Lucas",
+            "Take a local bus down to the marina for boat tours to El Arco.",
+            "Return to San José for a peaceful dinner away from the crowds."
+          ],
+          [
+            "Farm-to-Table Culinary Tour",
+            "Visit organic farms in nearby palm orchards for a daytime tour.",
+            "Dine at an acclaimed open-air farm restaurant like Flora Farms or Acre."
+          ],
+          [
+            "Surf & Sand Day",
+            "Try surfing or paddleboarding at Costa Azul beach.",
+            "Experience the vibrant energy of the Thursday evening Art Walk."
+          ],
+          [
+            "Final Souvenir Hunt",
+            "Pick up local handicrafts and Mexican pottery.",
+            "Departure transfer to SJD airport."
+          ]
+        ],
+        "attractions": [
+          [
+            "Arrival & Orientation",
+            "Settle into your accommodation and walk the downtown blocks.",
+            "Dinner at a popular local seafood grill."
+          ],
+          [
+            "Historic Churches & Plazas",
+            "Explore Plaza Mijares and historical municipal buildings.",
+            "Evening dinner near the main square."
+          ],
+          [
+            "Art District Deep Dive",
+            "Visit top-rated galleries showcasing Mexican and international artists.",
+            "Try authentic regional cuisine at a traditional cantina."
+          ],
+          [
+            "Marina & Estuary Exploration",
+            "Morning bird watching at the San José Estuary.",
+            "Afternoon trip to Puerto Los Cabos marina."
+          ],
+          [
+            "Cabo San Lucas Excursion",
+            "Head south to see Land's End, Lover's Beach, and El Arco.",
+            "Seafood dinner overlooking the Cabo marina."
+          ],
+          [
+            "Organic Farm Valley Tour",
+            "Explore the agricultural valley and organic farm sanctuaries.",
+            "Farm-to-table dinner experience."
+          ],
+          [
+            "Departure Day",
+            "Final photos in the historic center and airport transfer.",
+            "Fly home."
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-25",
+      "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
