@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-25",
+    "lastUpdated": "2026-12-26",
     "airports": [
       "ORD",
       "DFW",
@@ -3724,14 +3724,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 420,
-        "DFW": 410,
-        "JFK": 380,
-        "LAX": 490,
-        "ATL": 340,
-        "MIA": 290,
-        "DEN": 460,
-        "SEA": 510
+        "ORD": 450,
+        "DFW": 420,
+        "JFK": 390,
+        "LAX": 510,
+        "ATL": 350,
+        "MIA": 310,
+        "DEN": 480,
+        "SEA": 530
       },
       "foodCost": 390,
       "transportCost": 150,
@@ -3838,6 +3838,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "resort",
+          "name": "Half Moon (Rose Hall)",
+          "rating": "4.8★ (1420)",
+          "cost": 3850,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Travelers love the sprawling luxury beachfront property, world-class golf course, and exceptional personalized service.",
+          "url": "https://www.expedia.com/Hotel-Search?destination=Half%20Moon%20%28Rose%20Hall%29%20Montego%20Bay",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Deja Resort (Hip Strip)",
@@ -3982,7 +3992,7 @@
           ]
         ]
       },
-      "lastUpdated": "2026-12-12",
+      "lastUpdated": "2026-12-26",
       "img": "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80"
     },
     {
@@ -6124,6 +6134,284 @@
       },
       "lastUpdated": "2026-12-25",
       "img": "https://images.unsplash.com/photo-1519046904884-53103b34b206?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "arubacaribbean",
+      "name": "Oranjestad, Aruba",
+      "short": "Aruba",
+      "region": "Caribbean",
+      "nights": 7,
+      "temp": "82°F sunny",
+      "nonstopFrom": [
+        "DFW",
+        "MIA",
+        "ATL",
+        "JFK",
+        "ORD",
+        "DEN"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 470,
+        "DFW": 440,
+        "JFK": 410,
+        "LAX": 510,
+        "ATL": 395,
+        "MIA": 330,
+        "DEN": 490,
+        "SEA": 540
+      },
+      "foodCost": 520,
+      "transportCost": 150,
+      "transportMode": "Aruban public buses (Arubus) connect downtown and resorts efficiently; rental cars or taxis are ideal for remote beaches.",
+      "foodNote": "Fresh seafood and local Caribbean-Dutch fusion dishes are widely available, with casual spots offering great value away from the main strips.",
+      "summary": "Sun-drenched white-sand beaches, crystal-clear turquoise waters, and constant cooling trade winds make Aruba an iconic island escape. Travelers love its reliable weather, vibrant culture, and world-class snorkeling.",
+      "coords": [
+        12.5186,
+        -70.0358
+      ],
+      "tags": {
+        "warmWater": true,
+        "mountain": false,
+        "europe": false,
+        "cheap": false,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": false,
+        "noPassport": false,
+        "winter": true
+      },
+      "transitIntel": {
+        "score": 8.8,
+        "label": "8.8/10 · Seamless Airport Access",
+        "risk": "low",
+        "airportToStay": "Queen Beatrix Intl Airport (AUA) → Resort zone: $25 fixed taxi fare (15 min)",
+        "frequency": "Taxis readily available; buses run every 15-30 minutes during daytime",
+        "localMoving": "Arubus for beach-hopping or a rental car for ultimate flexibility around the island",
+        "missWarning": "Always confirm the fixed taxi rate with the driver before departing the airport terminal."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit Queen Beatrix International Airport arrivals hall",
+          "Proceed to the official taxi stand for a regulated flat-rate cab to your stay"
+        ],
+        "groceries": "Ling & Sons IGA Supercenter located centrally in Oranjestad (5 min drive from most downtown spots)",
+        "diningAccess": "Highly walkable strip along Eagle Beach and Oranjestad marina with dozens of waterfront restaurants",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Resort Zone",
+            "mode": "Taxi",
+            "time": "15 min",
+            "cost2": "$25 OW"
+          },
+          {
+            "to": "Arikok National Park",
+            "mode": "Rental Car",
+            "time": "30 min",
+            "cost2": "$50 RT"
+          },
+          {
+            "to": "Eagle Beach",
+            "mode": "Bus",
+            "time": "10 min",
+            "cost2": "$5 RT"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Taxi/Walk",
+            "time": "10 min",
+            "cost2": "$12 RT"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport taxi to hotel resort area",
+            "cost": 25
+          },
+          "depart": {
+            "route": "Hotel taxi back to airport",
+            "cost": 25
+          },
+          "walk": {
+            "route": "Exploring Oranjestad downtown shops and marina",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Arubus day pass for beach hopping",
+            "cost": 10
+          },
+          "daytrip": {
+            "route": "Jeep rental or excursion to Arikok National Park",
+            "cost": 90
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "beach|snorkeling",
+          "label": "Eagle Beach & Palm Beach Relaxation (~$0/pp)",
+          "cost": 0
+        },
+        {
+          "kw": "park|caves",
+          "label": "Arikok National Park & Natural Pool (~$25/pp)",
+          "cost": 50
+        },
+        {
+          "kw": "historic|lighthouse",
+          "label": "California Lighthouse & Sunset Tour (~$15/pp)",
+          "cost": 30
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Talk of the Town Beach Hotel (Oranjestad)",
+          "rating": "4.6★ (380)",
+          "cost": 920,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Boutique seaside vibe with direct beach access near downtown Oranjestad.",
+          "url": "https://www.google.com/travel/hotels?q=Talk%20of%20the%20Town%20Beach%20Hotel%20%28Oranjestad%29%20Aruba",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Modern Caribbean Condo with Pool (Eagle Beach)",
+          "rating": "4.9★ (140)",
+          "cost": 1100,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Steps from pristine white sands with a shared tropical pool and private balcony.",
+          "url": "https://www.airbnb.com/s/Oranjestad%2C%20Aruba/homes",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Aruba Marriott Resort & Stellaris Casino (Palm Beach)",
+          "rating": "4.7★ (920)",
+          "cost": 2100,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Luxury beachfront resort featuring upscale dining, casino, and spa amenities.",
+          "url": "https://www.google.com/travel/hotels?q=Aruba%20Marriott%20Resort%20%26%20Stellaris%20Casino%20%28Palm%20Beach%29%20Aruba",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Sunset",
+            "Check in and unpack at your resort",
+            "Stroll along Eagle Beach for sunset views"
+          ],
+          [
+            "Palm Beach Chill",
+            "Lounge under a palapa on Palm Beach",
+            "Seafood dinner overlooking the Caribbean Sea"
+          ],
+          [
+            "Catamaran Cruise",
+            "Morning sail with snorkeling and open bar",
+            "Quiet evening dinner in downtown Oranjestad"
+          ],
+          [
+            "Spa & Pool Day",
+            "Indulge in a resort spa treatment",
+            "Relax by the pool with a tropical cocktail"
+          ],
+          [
+            "Baby Beach",
+            "Unwind in the calm, shallow waters of Baby Beach",
+            "Casual beachside dinner under the stars"
+          ],
+          [
+            "Stargazing Night",
+            "Sleep in and enjoy a slow morning",
+            "Private beach walk and stargazing"
+          ],
+          [
+            "Departure",
+            "Final beach photos and souvenir shopping",
+            "Head to AUA airport for your return flight"
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Exploration",
+            "Settle into your accommodation",
+            "Explore Oranjestad Dutch colonial architecture"
+          ],
+          [
+            "Eagle Beach & Town",
+            "Morning swim at award-winning Eagle Beach",
+            "Explore local shops and try fresh pastechi for lunch"
+          ],
+          [
+            "Arikok Adventure",
+            "Explore Arikok National Park desert landscapes",
+            "Dine at a vibrant local eatery in San Nicolas"
+          ],
+          [
+            "Snorkel Excursion",
+            "Boat trip to Antilla Shipwreck snorkel site",
+            "Sunset dinner at a beachfront restaurant"
+          ],
+          [
+            "California Lighthouse",
+            "Visit the historic lighthouse and northern coast",
+            "Evening stroll along the lively Palm Beach strip"
+          ],
+          [
+            "Island Culture",
+            "Visit local art galleries and museums",
+            "Enjoy traditional Aruban cuisine downtown"
+          ],
+          [
+            "Departure",
+            "Last-minute relaxation and packing",
+            "Transfer to the airport for departure"
+          ]
+        ],
+        "attractions": [
+          [
+            "Arrival & Orientation",
+            "Arrive and check in to your hotel",
+            "Get oriented with a walk around downtown Oranjestad"
+          ],
+          [
+            "Natural Pool Tour",
+            "Off-road Jeep excursion to Conchi (Natural Pool)",
+            "Relaxing evening at the hotel pool"
+          ],
+          [
+            "National Park Deep Dive",
+            "Hike through Arikok National Park caves and trails",
+            "Dinner in the capital city"
+          ],
+          [
+            "Shipwreck & Reefs",
+            "Catamaran snorkel sail to historic shipwrecks",
+            "Vibrant nightlife experience in Palm Beach"
+          ],
+          [
+            "California Lighthouse & Dunes",
+            "Morning tour of the northern tip and sand dunes",
+            "Dinner at a cliffside restaurant"
+          ],
+          [
+            "South Coast Discovery",
+            "Explore San Nicolas street art and Baby Beach",
+            "Farewell seafood dinner on the waterfront"
+          ],
+          [
+            "Departure",
+            "Final souvenirs purchase",
+            "Airport transfer and flight home"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-26",
+      "img": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
