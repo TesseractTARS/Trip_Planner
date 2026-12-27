@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-26",
+    "lastUpdated": "2026-12-27",
     "airports": [
       "ORD",
       "DFW",
@@ -1484,7 +1484,7 @@
       "region": "Caribbean",
       "nights": 7,
       "temp": "83°F dry sun",
-      "lastUpdated": "2026-12-13",
+      "lastUpdated": "2026-12-27",
       "nonstopFrom": [
         "MIA",
         "JFK",
@@ -1492,14 +1492,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 460,
-        "DFW": 440,
+        "ORD": 475,
+        "DFW": 450,
         "JFK": 410,
-        "LAX": 520,
-        "ATL": 390,
-        "MIA": 310,
+        "LAX": 530,
+        "ATL": 395,
+        "MIA": 320,
         "DEN": 490,
-        "SEA": 550
+        "SEA": 560
       },
       "img": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80",
       "foodCost": 420,
@@ -1606,6 +1606,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Boca Gentil Luxury Villas & Apartments (Jan Thiel)",
+          "rating": "4.7★ (410)",
+          "cost": 2100,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Travelers love the stunning ocean views, direct beach access, and peaceful upscale neighborhood.",
+          "url": "https://www.google.com/travel/hotels?q=Boca%20Gentil%20Luxury%20Villas%20%26%20Apartments%20%28Jan%20Thiel%29%20Cura%C3%A7ao",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Renaissance Wind Creek Curaçao Resort (Willemstad)",
@@ -6412,6 +6422,264 @@
       },
       "lastUpdated": "2026-12-26",
       "img": "https://images.unsplash.com/photo-1540541338287-41700207dee6?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "portoportugal",
+      "name": "Porto, Portugal",
+      "short": "Porto",
+      "region": "Europe",
+      "nights": 6,
+      "temp": "64°F mild",
+      "nonstopFrom": [
+        "JFK"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 520,
+        "DFW": 560,
+        "JFK": 420,
+        "LAX": 580,
+        "ATL": 510,
+        "MIA": 490,
+        "DEN": 610,
+        "SEA": 630
+      },
+      "foodCost": 330,
+      "transportCost": 90,
+      "transportMode": "Metro from Francisco Sá Carneiro Airport to the center, then highly walkable with trams and cheap funiculars.",
+      "foodNote": "Indulge in world-class seafood, savory francesinhas, and iconic Port wine without breaking the bank.",
+      "summary": "Porto captivates travelers with its dramatic river gorges, historic wine cellars, and vibrant tiled facades. This stunning coastal city blends old-world charm with incredible culinary value.",
+      "coords": [
+        41.1579,
+        -8.6291
+      ],
+      "tags": {
+        "warmWater": false,
+        "mountain": false,
+        "europe": true,
+        "cheap": true,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 9.0,
+        "label": "9.0/10 · Direct Metro Connection",
+        "risk": "low",
+        "airportToStay": "Airport Metro Line E to Trindade station (~$2.50 OW, 30 mins)",
+        "frequency": "Trains run every 10-15 minutes from early morning until late night.",
+        "localMoving": "Extremely walkable historic core supplemented by a reliable metro, vintage trams, and affordable rideshares.",
+        "missWarning": "Validate your Andante card properly before every trip to avoid steep on-the-spot fines."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Follow signs from arrivals to the Porto Metro station directly outside the terminal",
+          "Purchase an Andante card, load Line E to Trindade, and transfer or walk to your stay"
+        ],
+        "groceries": "Pingo Doce and Continente supermarkets located throughout the downtown core within 5-10 minutes.",
+        "diningAccess": "Exceptional walkability along Ribeira waterfront, Rua das Flores, and Galerias de Paris.",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Metro Line E",
+            "time": "30 min",
+            "cost2": "$5 RT"
+          },
+          {
+            "to": "Top Day Trip",
+            "mode": "Train to Braga",
+            "time": "55 min",
+            "cost2": "$16 RT"
+          },
+          {
+            "to": "Main Beach",
+            "mode": "Bus 500",
+            "time": "25 min",
+            "cost2": "$4 RT"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk",
+            "time": "5 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport metro direct to center",
+            "cost": 5
+          },
+          "depart": {
+            "route": "Center metro back to airport",
+            "cost": 5
+          },
+          "walk": {
+            "route": "Exploring Ribeira and Baixa on foot",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Local tram and metro trips",
+            "cost": 15
+          },
+          "daytrip": {
+            "route": "Douro Valley or Braga train round-trip",
+            "cost": 25
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "wine|tasting",
+          "label": "Vila Nova de Gaia Port Cellar Tours (~$20/pp)",
+          "cost": 40
+        },
+        {
+          "kw": "bookstore|library",
+          "label": "Lello Bookstore Entry & Historic Sites (~$15/pp)",
+          "cost": 30
+        },
+        {
+          "kw": "cruise|river",
+          "label": "Six Bridges Douro River Cruise (~$18/pp)",
+          "cost": 36
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Moov Hotel Porto Centro (Baixa)",
+          "rating": "4.5★ (1200)",
+          "cost": 580,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Clean, modern, and unbeatable central location near Aliados.",
+          "url": "https://www.google.com/travel/hotels?q=Moov%20Hotel%20Porto%20Centro%20%28Baixa%29%20Porto",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Historic Ribeira Riverview Loft (Ribeira)",
+          "rating": "4.8★ (340)",
+          "cost": 750,
+          "priceType": "Est. 6-night total (all fees incl.)",
+          "highlight": "Charming stone walls with direct views of the Douro River and bridge.",
+          "url": "https://www.airbnb.com/s/Porto%2C%20Portugal/homes",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "The Yeatman Hotel (Gaia)",
+          "rating": "4.9★ (850)",
+          "cost": 1450,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Luxury wine hotel featuring panoramic skyline views and infinity pool.",
+          "url": "https://www.google.com/travel/hotels?q=The%20Yeatman%20Hotel%20%28Gaia%29%20Porto",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Riverside Stroll",
+            "Check into your stay and wander along the Douro River waterfront in Ribeira.",
+            "Enjoy a relaxed outdoor dinner featuring fresh grilled fish and local vinho verde."
+          ],
+          [
+            "Café Culture & Gardens",
+            "Sip coffee at the historic Majestic Café and stroll through the lush Crystal Palace Gardens.",
+            "Watch a stunning sunset from the grounds of the Clérigos Tower."
+          ],
+          [
+            "Gaia Cellar Afternoon",
+            "Cross the iconic Dom Luís I Bridge to Vila Nova de Gaia for a gentle riverside walk.",
+            "Savor a leisurely tasting flight of aged Port wine overlooking the Porto skyline."
+          ],
+          [
+            "Foz Coastal Morning",
+            "Take vintage tram 500 out to Foz do Douro where the river meets the Atlantic Ocean.",
+            "Dine on seaside seafood as the sun sets over the crashing waves."
+          ],
+          [
+            "Art & Architecture Day",
+            "Explore contemporary art galleries and quiet neighborhood plazas in Cedofeita.",
+            "Enjoy a cozy dinner at a family-run tasca tucked away in the backstreets."
+          ],
+          [
+            "Final Souvenir Hunt",
+            "Browse artisan shops on Rua das Flores for cork goods and local sweets.",
+            "Toast your final night in Europe at a rooftop wine lounge in Baixa."
+          ]
+        ],
+        "mixed": [
+          [
+            "Historic Core Exploration",
+            "Discover São Bento Railway Station's famous blue tile panels and Aliados Avenue.",
+            "Walk across the upper deck of Dom Luís I Bridge for breathtaking night illuminations."
+          ],
+          [
+            "Bookstore & Churches",
+            "Visit the ornate Livraria Lello and admire the baroque architecture of Igreja do Carmo.",
+            "Experience the buzzing nightlife scene around Galerias de Paris."
+          ],
+          [
+            "Port Wine Tasting Day",
+            "Tour historic cellars in Gaia like Taylor's or Sandeman to learn the winemaking craft.",
+            "Dine in the vibrant Mercado Beira-Rio food hall."
+          ],
+          [
+            "Day Trip to Braga",
+            "Take a short morning train to Braga to visit the monumental Bom Jesus do Monte sanctuary.",
+            "Return to Porto for an evening stroll through the illuminated historic center."
+          ],
+          [
+            "Douro River Cruise",
+            "Board a traditional rabelo boat for the classic Six Bridges cruise along the river.",
+            "Try Porto's signature meat-and-cheese sandwich, the francesinha, for dinner."
+          ],
+          [
+            "Neighborhood Wander",
+            "Explore the bohemian arts district of Miguel Bombarda and local street art.",
+            "Enjoy a farewell dinner of traditional Portuguese petiscos (tapas)."
+          ]
+        ],
+        "attractions": [
+          [
+            "Iconic Landmarks",
+            "Tour Porto Cathedral (Sé) and climb the Clérigos Tower for sweeping city panoramas.",
+            "Wander through the labyrinthine medieval alleys of the Barredo district."
+          ],
+          [
+            "Culture & Architecture",
+            "Visit the magnificent São Bento Station and Palacio da Bolsa (Stock Exchange Palace).",
+            "Catch a classical concert or show at the striking Casa da Música."
+          ],
+          [
+            "Gaia Cellars & Views",
+            "Explore multiple Port wine lodges across the river and ride the Gaia Cable Car.",
+            "Dine at a riverfront terrace in Ribeira with illuminated bridge views."
+          ],
+          [
+            "Full Day Douro Valley",
+            "Take a scenic day tour up into the terraced wine estates of the Douro River Valley.",
+            "Return to Porto for a late-night casual supper."
+          ],
+          [
+            "Museums & Parks",
+            "Visit the Serralves Museum of Contemporary Art and its stunning surrounding park.",
+            "Explore the historic Bolhão Market for local culinary treats."
+          ],
+          [
+            "Final Highlights",
+            "Revisit your favorite viewpoints and pick up artisanal cork souvenirs.",
+            "Celebrate your final evening with a high-end Portuguese tasting menu."
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-27",
+      "img": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
