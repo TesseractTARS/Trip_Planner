@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-27",
+    "lastUpdated": "2026-12-28",
     "airports": [
       "ORD",
       "DFW",
@@ -4017,14 +4017,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 540,
-        "DFW": 570,
-        "JFK": 460,
-        "LAX": 610,
-        "ATL": 520,
-        "MIA": 490,
-        "DEN": 620,
-        "SEA": 640
+        "ORD": 850,
+        "DFW": 910,
+        "JFK": 720,
+        "LAX": 950,
+        "ATL": 880,
+        "MIA": 790,
+        "DEN": 960,
+        "SEA": 990
       },
       "foodCost": 390,
       "transportCost": 90,
@@ -4131,6 +4131,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Barceló Sevilla Renacimiento (Isla de la Cartuja)",
+          "rating": "4.6★ (1240)",
+          "cost": 840,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Travelers love the striking modern architecture, spacious rooms, and the relaxing outdoor pool area.",
+          "url": "https://www.google.com/travel/hotels?q=Barcel%C3%B3%20Sevilla%20Renacimiento%20%28Isla%20de%20la%20Cartuja%29%20Seville",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Hotel Casa 1800 Sevilla (Santa Cruz)",
@@ -4260,7 +4270,7 @@
           ]
         ]
       },
-      "lastUpdated": "2026-12-13",
+      "lastUpdated": "2026-12-28",
       "img": "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=900&q=80"
     },
     {
@@ -6680,6 +6690,280 @@
       },
       "lastUpdated": "2026-12-27",
       "img": "https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "buenosairesargentina",
+      "name": "Buenos Aires, Argentina",
+      "short": "Buenos Aires",
+      "region": "Americas",
+      "nights": 7,
+      "temp": "78°F sunny",
+      "nonstopFrom": [
+        "MIA",
+        "JFK"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 920,
+        "DFW": 910,
+        "JFK": 850,
+        "LAX": 940,
+        "ATL": 880,
+        "MIA": 790,
+        "DEN": 960,
+        "SEA": 990
+      },
+      "foodCost": 420,
+      "transportCost": 90,
+      "transportMode": "Subte (subway), buses (colectivos), and very affordable Uber/Cabify rides",
+      "foodNote": "World-class steaks, malbec wine, and European-style cafes offer incredible value for your money.",
+      "summary": "Experience the vibrant culture, stunning European architecture, and passionate tango of South America's Paris. Enjoy exceptional culinary scenes and rich neighborhoods at a fraction of typical Western costs.",
+      "coords": [
+        -34.6037,
+        -58.3816
+      ],
+      "tags": {
+        "warmWater": false,
+        "mountain": false,
+        "europe": false,
+        "cheap": true,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 9.0,
+        "label": "9.0/10 · Excellent Walkability & Metro",
+        "risk": "low",
+        "airportToStay": "Ezeiza (EZE) to Center via Tienda León bus or Uber ($25-35, 45 min)",
+        "frequency": "Subte runs every 3-5 mins; Ubers arrive within 3 mins",
+        "localMoving": "Walk historic neighborhoods like Palermo and San Telmo; take Subte or Uber for longer hops",
+        "missWarning": "Always use registered taxis or ride-share apps rather than hailing unmarked street cabs."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Clear customs at Ministro Pistarini International Airport (EZE)",
+          "Take an official remise or book an Uber directly to your neighborhood hotel"
+        ],
+        "groceries": "Coto and Carrefour supermarkets are located in every neighborhood within a 5-minute walk",
+        "diningAccess": "Endless parrillas (steakhouses) and trendy cafes lining Palermo Soho and San Telmo streets",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Uber",
+            "time": "45 min",
+            "cost2": "$30 OW"
+          },
+          {
+            "to": "Tigre Delta Day Trip",
+            "mode": "Train",
+            "time": "50 min",
+            "cost2": "$4 RT"
+          },
+          {
+            "to": "Recoleta Cemetery",
+            "mode": "Walk/Subte",
+            "time": "20 min",
+            "cost2": "$2 RT"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk",
+            "time": "4 min",
+            "cost2": "$0"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "EZE Airport to Palermo via Uber",
+            "cost": 30
+          },
+          "depart": {
+            "route": "Palermo to EZE Airport via Uber",
+            "cost": 30
+          },
+          "walk": {
+            "route": "Exploring Palermo Soho boutiques",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Subte rides across central districts",
+            "cost": 6
+          },
+          "daytrip": {
+            "router": "Tren Mitre to Tigre Delta and back",
+            "cost": 8
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "Recoleta|Cemetery",
+          "label": "Recoleta Cemetery & Historic Basilica (~$10/pp)",
+          "cost": 20
+        },
+        {
+          "kw": "Teatro|Colon",
+          "label": "Teatro Colón Guided Tour (~$25/pp)",
+          "cost": 50
+        },
+        {
+          "kw": "MALBA|Museum",
+          "label": "MALBA Latin American Art Museum (~$8/pp)",
+          "cost": 16
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Mine Hotel Boutique (Palermo Soho)",
+          "rating": "4.7★ (520)",
+          "cost": 840,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Chic design hotel with outdoor pool in the heart of Palermo Soho",
+          "url": "https://www.google.com/travel/hotels?q=Mine%20Hotel%20Boutique%20%28Palermo%20Soho%29%20Buenos%20Aires",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Sunny Loft with Rooftop Pool & Balcony (Palermo Hollywood)",
+          "rating": "4.9★ (180)",
+          "cost": 690,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Private balcony, fast Wi-Fi, and rooftop pool near top restaurants",
+          "url": "https://www.airbnb.com/s/Buenos%20Aires%2C%20Argentina/homes",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Legado Mitico Buenos Aires (Palermo Viejo)",
+          "rating": "4.8★ (340)",
+          "cost": 1250,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Luxury boutique hotel celebrating Argentine literary and cultural heritage",
+          "url": "https://www.google.com/travel/hotels?q=Legado%20Mitico%20Buenos%20Aires%20%28Palermo%20Viejo%29%20Buenos%20Aires",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Palermo Stroll",
+            "Check into your hotel and enjoy a leisurely coffee in Palermo Soho",
+            "Dine on authentic empanadas at a local neighborhood cafe"
+          ],
+          [
+            "Bosques de Palermo",
+            "Stroll through the Rosedale Rose Garden and Japanese Gardens",
+            "Enjoy a sunset glass of Malbec at an outdoor terrace"
+          ],
+          [
+            "San Telmo Market",
+            "Browse antiques and artisan crafts at the historic indoor market",
+            "Listen to live acoustic music at a cozy café"
+          ],
+          [
+            "Recoleta Relaxation",
+            "Visit Plaza Francia and relax on the lush lawns of Recoleta",
+            "Savor high-end pastries at a historic French-style salon"
+          ],
+          [
+            "Puerto Madero Walk",
+            "Walk across the Puente de la Mujer bridge and along the docks",
+            "Indulge in a waterfront multi-course Argentine steak dinner"
+          ],
+          [
+            "Cafe Culture Day",
+            "Spend the morning reading at the stunning Ateneo Grand Splendid bookstore",
+            "Enjoy a long, relaxed dinner in trendy Palermo Hollywood"
+          ],
+          [
+            "Departure Day",
+            "Pick up artisan leather souvenirs or wine bottles",
+            "Transfer to EZE airport for your return flight home"
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Orientation",
+            "Settle into Palermo and walk the vibrant tree-lined avenues",
+            "Experience your first traditional parrilla dinner with chimichurri"
+          ],
+          [
+            "Plaza de Mayo & Centro",
+            "Tour the historic Pink House, Cabildo, and Metropolitan Cathedral",
+            "Explore the grand halls and exhibits of the nearby cultural centers"
+          ],
+          [
+            "San Telmo & Tango",
+            "Wander cobblestone streets and watch impromptu street tango",
+            "Attend an intimate dinner tango show in an authentic venue"
+          ],
+          [
+            "Recoleta Cemetery & Art",
+            "Tour the elaborate above-ground tombs of historical icons",
+            "Explore contemporary masterworks at the National Museum of Fine Arts"
+          ],
+          [
+            "MALBA & Palermo Parks",
+            "Discover iconic Latin American modern art pieces at MALBA",
+            "Rent a bike to tour the extensive Palermo lakes and parks"
+          ],
+          [
+            "Day Trip to Tigre Delta",
+            "Take the commuter train north to explore the lush river delta by boat",
+            "Sample regional river fish or empanadas by the waterfront"
+          ],
+          [
+            "Final Shopping & Farewell",
+            "Shop for boutique designer goods and local leather crafts",
+            "Toast your trip with a final rooftop dinner overlooking the city skyline"
+          ]
+        ],
+        "attractions": [
+          [
+            "Arrival & City Intro",
+            "Arrive, check-in, and take an orientation walk through Palermo",
+            "Dine at a renowned local steakhouse in Palermo Soho"
+          ],
+          [
+            "Architectural Landmarks",
+            "Tour the majestic Teatro Colón opera house interior",
+            "Walk through Congress Plaza and view the imposing Palace of the Argentine National Congress"
+          ],
+          [
+            "Historic Core & Museum",
+            "Visit the Cabildo museum and historical monuments around Plaza de Mayo",
+            "Explore the bohemian art galleries of San Telmo"
+          ],
+          [
+            "Recoleta & Palermo Highlights",
+            "Guided historical tour of Recoleta Cemetery and Eva Perón's crypt",
+            "Afternoon visit to the Museo de Arte Latinoamericano de Buenos Aires (MALBA)"
+          ],
+          [
+            "El Ateneo & Palermo Parks",
+            "Marvel at the world-famous bookstore housed in an old theater",
+            "Explore the science and planetarium exhibits in Palermo"
+          ],
+          [
+            "Tigre Delta Excursion",
+            "Full morning exploring Tigre's waterways and artisan market by catamaran",
+            "Return to the city for a lively evening in Palermo Hollywood's nightlife district"
+          ],
+          [
+            "Departure",
+            "Pack your bags filled with souvenirs and Argentine wine",
+            "Transfer to Ezeiza Airport for departure"
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-28",
+      "img": "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
