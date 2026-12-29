@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-28",
+    "lastUpdated": "2026-12-29",
     "airports": [
       "ORD",
       "DFW",
@@ -1768,21 +1768,21 @@
       "region": "Europe",
       "nights": 6,
       "temp": "65°F sunny",
-      "lastUpdated": "2026-12-14",
+      "lastUpdated": "2026-12-29",
       "nonstopFrom": [
         "JFK",
         "MIA"
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 720,
-        "DFW": 790,
-        "JFK": 580,
-        "LAX": 750,
-        "ATL": 710,
-        "MIA": 650,
-        "DEN": 810,
-        "SEA": 830
+        "ORD": 680,
+        "DFW": 740,
+        "JFK": 550,
+        "LAX": 710,
+        "ATL": 660,
+        "MIA": 620,
+        "DEN": 750,
+        "SEA": 790
       },
       "img": "https://images.unsplash.com/photo-1555881400-74d7acaacd8b?auto=format&fit=crop&w=900&q=80",
       "foodCost": 425,
@@ -1896,6 +1896,16 @@
       "stays": [
         {
           "type": "hotel",
+          "name": "One Shot Avenida Westin (Avenida da Liberdade)",
+          "rating": "4.6★ (410)",
+          "cost": 1140,
+          "priceType": "Est. 6-night total w/ tax",
+          "highlight": "Travelers love the stylish modern design, exceptionally helpful staff, and prime central location just steps from Avenida da Liberdade.",
+          "url": "https://www.google.com/travel/hotels?q=One%20Shot%20Avenida%20Westin%20%28Avenida%20da%20Liberdade%29%20Lisbon",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
           "name": "Valverde Hotel - Relais & Châteaux (Avenida da Liberdade)",
           "rating": "4.8★ (412)",
           "cost": 2450,
@@ -1923,16 +1933,6 @@
           "highlight": "Historic tile boutique steps from Rossio Square & Sintra train",
           "url": "https://www.google.com/travel/hotels?q=Hotel+Portugal+Boutique+Lisbon",
           "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "type": "hotel",
-          "name": "Lisboa Pessoa Hotel (Rooftop Views & Pool)",
-          "rating": "4.7★ (1,576)",
-          "cost": 1380,
-          "priceType": "Est. 6-night total w/ tax",
-          "highlight": "Rooftop terrace overlooking Lisbon, indoor spa pool & Chiado walkability",
-          "url": "https://www.google.com/travel/hotels?q=Lisboa+Pessoa+Hotel",
-          "img": "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=900&q=80"
         }
       ],
       "itineraries": {
@@ -6964,6 +6964,282 @@
       },
       "lastUpdated": "2026-12-28",
       "img": "https://images.unsplash.com/photo-1518659526054-190340b32735?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "santodomingodominicanrep",
+      "name": "Santo Domingo, Dominican Republic",
+      "short": "Santo Domingo",
+      "region": "Caribbean",
+      "nights": 7,
+      "temp": "82°F sunny",
+      "nonstopFrom": [
+        "MIA",
+        "JFK",
+        "ATL",
+        "ORD"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 420,
+        "DFW": 440,
+        "JFK": 370,
+        "LAX": 490,
+        "ATL": 360,
+        "MIA": 290,
+        "DEN": 480,
+        "SEA": 520
+      },
+      "foodCost": 350,
+      "transportCost": 110,
+      "transportMode": "Taxis, Uber, and walking within the historic colonial zone",
+      "foodNote": "Enjoy hearty Caribbean dishes, fresh seafood, and local Dominican combo plates at affordable neighborhood spots.",
+      "summary": "Step back in time through the historic cobblestone streets of the New World's oldest European city, paired with vibrant Caribbean culture and ocean breezes. Travelers love Santo Domingo for its rich colonial architecture, bustling arts scene, and incredible value compared to resort-only islands.",
+      "coords": [
+        18.4861,
+        -69.9312
+      ],
+      "tags": {
+        "warmWater": true,
+        "mountain": false,
+        "europe": false,
+        "cheap": true,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": true
+      },
+      "transitIntel": {
+        "score": 8.0,
+        "label": "8.0/10 · Convenient Airport Access & Walkable Zone",
+        "risk": "low",
+        "airportToStay": "SDQ Airport → Colonial Zone via taxi/Uber, ~$30, 25 mins",
+        "frequency": "Taxis and rideshares available 24/7 at the airport",
+        "localMoving": "Walkable Zona Colonial; Uber is reliable and cheap for traveling outside the center",
+        "missWarning": "Agree on taxi fares before entering unmetered cabs outside official airport stands."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit Las Américas International Airport arrivals hall and head to the authorized taxi stand or request an Uber.",
+          "Arrive at your hotel in the Zona Colonial within 25 to 30 minutes."
+        ],
+        "groceries": "Supermercados Nacional is located just outside the Zona Colonial, roughly 10 minutes away by walk or short taxi.",
+        "diningAccess": "The entire Zona Colonial is packed with open-air cafes, traditional Dominican comedors, and upscale fusion restaurants.",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Taxi/Uber",
+            "time": "25 min",
+            "cost2": "$30 OW"
+          },
+          {
+            "to": "Los Tres Ojos National Park",
+            "mode": "Uber",
+            "time": "15 min",
+            "cost2": "$12 RT"
+          },
+          {
+            "to": "Malecon Waterfront",
+            "mode": "Walk",
+            "time": "15 min",
+            "cost2": "$0"
+          },
+          {
+            "to": "Main Grocery",
+            "mode": "Walk/Uber",
+            "time": "10 min",
+            "cost2": "$4 RT"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Direct airport taxi or rideshare to Zona Colonial",
+            "cost": 30
+          },
+          "depart": {
+            "route": "Return rideshare or taxi to SDQ airport",
+            "cost": 30
+          },
+          "walk": {
+            "route": "Walking tour of historic colonial plazas and museums",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Local Uber rides across city neighborhoods",
+            "cost": 15
+          },
+          "daytrip": {
+            "route": "Transport to nearby caves or beach spots",
+            "cost": 40
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "Alcázar de Colón|Colonial Zone",
+          "label": "Alcázar de Colón & Museum (~$5/pp)",
+          "cost": 10
+        },
+        {
+          "kw": "Los Tres Ojos|Caves",
+          "label": "Los Tres Ojos National Park (~$8/pp)",
+          "cost": 16
+        },
+        {
+          "kw": "Faro a Colón|Museum",
+          "label": "Columbus Lighthouse Monument (~$5/pp)",
+          "cost": 10
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Billini Hotel (Zona Colonial)",
+          "rating": "4.7★ (510)",
+          "cost": 920,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Historic 16th-century building with modern rooftop pool overlooking the cathedral.",
+          "url": "https://www.google.com/travel/hotels?q=Billini%20Hotel%20%28Zona%20Colonial%29%20Santo%20Domingo",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Colonial Courtyard Loft (Zona Colonial)",
+          "rating": "4.9★ (140)",
+          "cost": 680,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Private interior courtyard and full kitchen right next to Calle El Conde.",
+          "url": "https://www.airbnb.com/s/Santo%20Domingo%2C%20Dominican%20Republic/homes",
+          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Hodelpa Nicolás de Ovando (Zona Colonial)",
+          "rating": "4.8★ (720)",
+          "cost": 1280,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Luxury heritage hotel blending UNESCO architecture with a tranquil tropical courtyard.",
+          "url": "https://www.google.com/travel/hotels?q=Hodelpa%20Nicol%C3%A1s%20de%20Ovando%20%28Zona%20Colonial%29%20Santo%20Domingo",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Colonial Stroll",
+            "Check into your hotel and take a leisurely walk around Plaza España.",
+            "Dine at an open-air cafe overlooking the illuminated colonial square."
+          ],
+          [
+            "Coffee & Park Morning",
+            "Savor local Dominican coffee and explore Parque Colón at your own pace.",
+            "Enjoy a quiet dinner of fresh grilled fish at a boutique courtyard restaurant."
+          ],
+          [
+            "Malecon Ocean Breeze",
+            "Stroll along the Caribbean coastline on the Malecón promenade.",
+            "Watch the sunset over the water with a tropical cocktail in hand."
+          ],
+          [
+            "Botanical Gardens Day",
+            "Take a peaceful morning tram ride through the National Botanical Garden.",
+            "Relax with dinner near the quiet residential sector of Piantini."
+          ],
+          [
+            "Museum & Art Morning",
+            "Browse local Dominican art galleries and artisan craft shops in Zona Colonial.",
+            "Unwind with a spa treatment or a quiet evening at your hotel pool."
+          ],
+          [
+            "Boca Chica Beach Excursion",
+            "Take a short day trip to the calm, shallow waters of Boca Chica beach.",
+            "Return to the city for a cozy dinner of traditional sancocho stew."
+          ],
+          [
+            "Farewell Morning",
+            "Enjoy a slow breakfast of mangú (mashed plantains) with eggs and cheese.",
+            "Pick up last-minute artisan souvenirs before your departure transfer."
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Orientation",
+            "Arrive in Santo Domingo and settle into the heart of the Zona Colonial.",
+            "Walk down pedestrian-only Calle El Conde to soak in the evening atmosphere."
+          ],
+          [
+            "Historic Monuments",
+            "Tour the impressive Alcázar de Colón and Cathedral of Santa María la Menor.",
+            "Experience lively local music and dinner near Parque Independencia."
+          ],
+          [
+            "Caves & City Parks",
+            "Explore the stunning underground limestone lagoons at Los Tres Ojos.",
+            "Head to a modern district restaurant for upscale Dominican fusion."
+          ],
+          [
+            "Monuments & Market",
+            "Visit the imposing Faro a Colón monument and explore Mercado Modelo.",
+            "Sample local street food and craft beers in a bohemian lounge."
+          ],
+          [
+            "Day Trip to Boca Chica",
+            "Spend the day swimming and relaxing at nearby Boca Chica beach.",
+            "Return to the city for a vibrant dinner and live bachata music."
+          ],
+          [
+            "Culture & Shopping",
+            "Discover amber and larimar jewelry workshops and historic museums.",
+            "Enjoy a farewell gourmet dinner in the historic colonial district."
+          ],
+          [
+            "Departure Morning",
+            "Take one final morning photo walk along the ancient stone walls.",
+            "Head to SDQ airport for your return flight home."
+          ]
+        ],
+        "attractions": [
+          [
+            "Colonial Zone Immersion",
+            "Begin with a comprehensive walking tour of the Zona Colonial's top sights.",
+            "Dine at a historic plaza restaurant with live traditional music."
+          ],
+          [
+            "Museum Hopping",
+            "Visit the Museum of the Royal Houses and the Fortaleza Ozama fortress.",
+            "Try local street treats and relax in an atmospheric courtyard bar."
+          ],
+          [
+            "Natural Wonders",
+            "Take a morning trip to explore the subterranean caves of Los Tres Ojos.",
+            "Enjoy dinner in the lively Naco neighborhood."
+          ],
+          [
+            "Lighthouse & Cultural Sites",
+            "Tour the massive Columbus Lighthouse and nearby historical parks.",
+            "Sample authentic Dominican specialties at a popular local comedor."
+          ],
+          [
+            "Coastal Adventure",
+            "Take an excursion to the coastal cliffs and beach areas east of the city.",
+            "Dine on fresh seafood right on the water."
+          ],
+          [
+            "Artisans & Nightlife",
+            "Shop for local cigars, rum, and art at Mercado Modelo and boutiques.",
+            "Experience Santo Domingo's famous nightlife scene with salsa and bachata."
+          ],
+          [
+            "Final Sights & Departure",
+            "Visit any remaining historic ruins or cafes before check-out.",
+            "Transfer to the airport for your journey home."
+          ]
+        ]
+      },
+      "lastUpdated": "2026-12-29",
+      "img": "https://images.unsplash.com/photo-1580237541049-2d715a09486e?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
