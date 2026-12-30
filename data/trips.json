@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2026-12-29",
+    "lastUpdated": "2026-12-30",
     "airports": [
       "ORD",
       "DFW",
@@ -4285,14 +4285,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 420,
-        "DFW": 360,
-        "JFK": 410,
-        "LAX": 380,
-        "ATL": 390,
-        "MIA": 340,
+        "ORD": 430,
+        "DFW": 395,
+        "JFK": 450,
+        "LAX": 360,
+        "ATL": 410,
+        "MIA": 330,
         "DEN": 440,
-        "SEA": 470
+        "SEA": 480
       },
       "foodCost": 280,
       "transportCost": 90,
@@ -4399,6 +4399,16 @@
         }
       ],
       "stays": [
+        {
+          "type": "hotel",
+          "name": "Quinta Las Flores (Barrio de Xochimilco)",
+          "rating": "4.7★ (412)",
+          "cost": 1050,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Charming boutique hotel surrounded by lush gardens offering a tranquil retreat just a short walk from the historic aqueduct.",
+          "url": "https://www.google.com/travel/hotels?q=Quinta%20Las%20Flores%20%28Barrio%20de%20Xochimilco%29%20Oaxaca",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
         {
           "type": "hotel",
           "name": "Hotel Los Amantes (Centro Histórico)",
@@ -4543,7 +4553,7 @@
           ]
         ]
       },
-      "lastUpdated": "2026-12-14",
+      "lastUpdated": "2026-12-30",
       "img": "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=900&q=80"
     },
     {
