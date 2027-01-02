@@ -1,6 +1,6 @@
 {
   "meta": {
-    "lastUpdated": "2027-01-01",
+    "lastUpdated": "2027-01-02",
     "airports": [
       "ORD",
       "DFW",
@@ -2349,14 +2349,14 @@
       ],
       "noPassport": false,
       "flightsPerPerson": {
-        "ORD": 450,
-        "DFW": 430,
-        "JFK": 390,
-        "LAX": 510,
-        "ATL": 380,
-        "MIA": 310,
-        "DEN": 480,
-        "SEA": 530
+        "ORD": 435,
+        "DFW": 410,
+        "JFK": 385,
+        "LAX": 490,
+        "ATL": 350,
+        "MIA": 295,
+        "DEN": 460,
+        "SEA": 520
       },
       "foodCost": 350,
       "transportCost": 140,
@@ -2465,6 +2465,16 @@
       "stays": [
         {
           "type": "resort",
+          "name": "Tortuga Bay Hotel (Punta Cana Resort & Club)",
+          "rating": "4.8★ (410)",
+          "cost": 3850,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Travelers love the secluded Oscar de la Renta-designed beachfront villas and VIP airport service.",
+          "url": "https://www.expedia.com/Hotel-Search?destination=Tortuga%20Bay%20Hotel%20%28Punta%20Cana%20Resort%20%26%20Club%29%20Punta%20Cana",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "resort",
           "name": "Hyatt Zilara Cap Cana (Cap Cana)",
           "rating": "4.8★ (1250)",
           "cost": 3150,
@@ -2492,16 +2502,6 @@
           "highlight": "Steps from Bavaro Beach and vibrant local beach bars",
           "url": "https://www.airbnb.com/s/Punta%20Cana%2C%20Dominican%20Republic/homes",
           "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
-        },
-        {
-          "type": "hotel",
-          "name": "Grand Palladium Punta Cana Resort (Macao)",
-          "rating": "4.5★ (950)",
-          "cost": 980,
-          "priceType": "Est. 7-night total w/ tax",
-          "highlight": "Tropical gardens, direct beach access, and great value spa services",
-          "url": "https://www.google.com/travel/hotels?q=Grand%20Palladium%20Punta%20Cana%20Resort%20%28Macao%29%20Punta%20Cana",
-          "img": "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=900&q=80"
         }
       ],
       "itineraries": {
@@ -2617,7 +2617,7 @@
           ]
         ]
       },
-      "lastUpdated": "2026-12-16",
+      "lastUpdated": "2027-01-02",
       "img": "https://images.unsplash.com/photo-1589394815804-964ed0be2eb5?auto=format&fit=crop&w=900&q=80"
     },
     {
@@ -7519,6 +7519,281 @@
       },
       "lastUpdated": "2027-01-01",
       "img": "https://images.unsplash.com/photo-1523906834658-6e24ef2386f9?auto=format&fit=crop&w=900&q=80"
+    },
+    {
+      "id": "sansalvadorelsalvador",
+      "name": "San Salvador, El Salvador",
+      "short": "San Salvador",
+      "region": "Americas",
+      "nights": 7,
+      "temp": "85°F sunny",
+      "nonstopFrom": [
+        "MIA",
+        "DFW",
+        "LAX"
+      ],
+      "noPassport": false,
+      "flightsPerPerson": {
+        "ORD": 380,
+        "DFW": 340,
+        "JFK": 395,
+        "LAX": 350,
+        "ATL": 330,
+        "MIA": 290,
+        "DEN": 410,
+        "SEA": 440
+      },
+      "foodCost": 280,
+      "transportCost": 90,
+      "transportMode": "Uber is reliable, cheap, and widely used for city transit and airport rides",
+      "foodNote": "Indulge in incredible, budget-friendly pupusas and fresh local coffee for just a few dollars a meal.",
+      "summary": "Nestled beneath dramatic volcanic peaks, San Salvador offers a vibrant culture, incredible coffee routes, and easy access to both pristine surf beaches and lush cloud forests. Travelers love its warmth, dramatic landscapes, and exceptional value for money.",
+      "coords": [
+        13.6929,
+        -89.2182
+      ],
+      "tags": {
+        "warmWater": false,
+        "mountain": true,
+        "europe": false,
+        "cheap": true,
+        "privacy": false,
+        "easyTransit": true,
+        "foodie": true,
+        "nightlife": true,
+        "city": true,
+        "noPassport": false,
+        "winter": false
+      },
+      "transitIntel": {
+        "score": 8.0,
+        "label": "8.0/10 · Smooth Uber & Shuttle Access",
+        "risk": "low",
+        "airportToStay": "Comalapa Airport to City Center via Uber or Airport Shuttle, ~45 min, ~$30",
+        "frequency": "Rideshare available 24/7 within minutes",
+        "localMoving": "Get around primarily via Uber for safety and convenience, plus local tuk-tuks in towns",
+        "missWarning": "Always confirm the AC is working in your Uber if traveling during the warmer afternoon hours."
+      },
+      "doorToDoor": {
+        "arrivalSteps": [
+          "Exit customs at San Salvador (SAL) International Airport",
+          "Request an Uber or board the authorized airport shuttle directly outside the arrivals terminal"
+        ],
+        "groceries": "Super Selectos supermarkets are located throughout the city, typically within a 5-10 minute drive",
+        "diningAccess": "Plaza Futura and the Zona Rosa district offer dense, walkable clusters of top-tier dining",
+        "quickHops": [
+          {
+            "to": "Airport ↔ Center",
+            "mode": "Uber",
+            "time": "45 min",
+            "cost2": "$30 OW"
+          },
+          {
+            "to": "Boquerón National Park",
+            "mode": "Uber",
+            "time": "30 min",
+            "cost2": "$15 RT"
+          },
+          {
+            "to": "El Tunco Beach",
+            "mode": "Shuttle/Bus",
+            "time": "50 min",
+            "cost2": "$10 RT"
+          },
+          {
+            "to": "Local Supermarket",
+            "mode": "Walk/Uber",
+            "time": "5 min",
+            "cost2": "$3 RT"
+          }
+        ],
+        "dayLegs": {
+          "arrive": {
+            "route": "Airport to hotel via Uber",
+            "cost": 30
+          },
+          "depart": {
+            "route": "Hotel to airport via Uber",
+            "cost": 30
+          },
+          "walk": {
+            "route": "Exploring Zona Rosa on foot",
+            "cost": 0
+          },
+          "metro": {
+            "route": "Local Uber rides across town",
+            "cost": 15
+          },
+          "daytrip": {
+            "route": "Day trip to volcano or beach",
+            "cost": 25
+          }
+        }
+      },
+      "attractions": [
+        {
+          "kw": "volcano|hiking",
+          "label": "El Boquerón National Park (~$10/pp)",
+          "cost": 20
+        },
+        {
+          "kw": "history|plaza",
+          "label": "Historic Center & National Palace (~$5/pp)",
+          "cost": 10
+        },
+        {
+          "kw": "coffee|tour",
+          "label": "Apaneca Coffee Plantation Tour (~$25/pp)",
+          "cost": 50
+        }
+      ],
+      "stays": [
+        {
+          "type": "hotel",
+          "name": "Hyatt Centric San Salvador (Zona Rosa)",
+          "rating": "4.7★ (520)",
+          "cost": 890,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Trendy rooftop pool and unbeatable walkability to top restaurants",
+          "url": "https://www.google.com/travel/hotels?q=Hyatt%20Centric%20San%20Salvador%20%28Zona%20Rosa%29%20San%20Salvador",
+          "img": "https://images.unsplash.com/photo-1571896349842-33c89424de2d?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "airbnb",
+          "name": "Modern Skyline View Loft (Escalón)",
+          "rating": "4.9★ (140)",
+          "cost": 630,
+          "priceType": "Est. 7-night total (all fees incl.)",
+          "highlight": "Stunning volcano views from a private balcony in a safe, upscale neighborhood",
+          "url": "https://www.airbnb.com/s/San%20Salvador%2C%20El%20Salvador/homes",
+          "img": "https://images.unsplash.com/photo-1582719508461-905c673771fd?auto=format&fit=crop&w=900&q=80"
+        },
+        {
+          "type": "hotel",
+          "name": "Hotel Villa Florencia (Zona Rosa)",
+          "rating": "4.8★ (380)",
+          "cost": 560,
+          "priceType": "Est. 7-night total w/ tax",
+          "highlight": "Charming boutique vibe with lush garden courtyard and included breakfast",
+          "url": "https://www.google.com/travel/hotels?q=Hotel%20Villa%20Florencia%20%28Zona%20Rosa%29%20San%20Salvador",
+          "img": "https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80"
+        }
+      ],
+      "itineraries": {
+        "relaxing": [
+          [
+            "Arrival & Relaxation",
+            "Check into your hotel and settle in",
+            "Enjoy a quiet dinner at a Zona Rosa garden cafe"
+          ],
+          [
+            "Botanical Gardens",
+            "Stroll through the shade of Parque Botánico",
+            "Savor local artisan coffee and pastries"
+          ],
+          [
+            "Spa & Leisure Day",
+            "Indulge in a massage at a boutique day spa",
+            "Watch the sunset from a rooftop lounge"
+          ],
+          [
+            "Coffee Plantation Morning",
+            "Take a gentle tour of a nearby shaded coffee farm",
+            "Relax by the pool in the afternoon"
+          ],
+          [
+            "Plaza & Museum Day",
+            "Explore the MARTE art museum exhibits",
+            "Dine on upscale Salvadoran cuisine"
+          ],
+          [
+            "Lake Coatepeque Day Trip",
+            "Take a scenic drive to the volcanic crater lake",
+            "Enjoy lakeside dining with a view"
+          ],
+          [
+            "Departure Morning",
+            "Final pupusa breakfast and souvenir shopping",
+            "Head to airport for return flight"
+          ]
+        ],
+        "mixed": [
+          [
+            "Arrival & Exploration",
+            "Arrive and check into your accommodation",
+            "Walk the lively Zona Rosa strip for dinner"
+          ],
+          [
+            "Volcano Hike",
+            "Morning trip up to El Boquerón crater rim",
+            "Afternoon cafe hopping in Escalón"
+          ],
+          [
+            "Historic Center",
+            "Tour the National Palace and Metropolitan Cathedral",
+            "Sample street food snacks around Plaza Barrios"
+          ],
+          [
+            "Beach Escape",
+            "Head down to El Tunco or Sunzal for sea breeze",
+            "Watch world-class surfers at sunset"
+          ],
+          [
+            "Coffee Route",
+            "Drive the Ruta de las Flores mountain towns",
+            "Explore colorful murals and artisan markets"
+          ],
+          [
+            "Museum & Park",
+            "Visit the National Anthropology Museum",
+            "Stroll through Cuscatlán Park"
+          ],
+          [
+            "Departure",
+            "Last-minute local market visit",
+            "Transfer to airport"
+          ]
+        ],
+        "attractions": [
+          [
+            "Arrival & Orientation",
+            "Airport transfer and hotel check-in",
+            "Dinner near the lively financial district"
+          ],
+          [
+            "Volcano Adventure",
+            "El Boquerón National Park hike and viewpoints",
+            "Dinner at a cliffside panoramic restaurant"
+          ],
+          [
+            "Historic City Tour",
+            "Guided walking tour of the Historic Center",
+            "Visit the National Theater and subterranean crypts"
+          ],
+          [
+            "Surf Town Day Trip",
+            "Full day excursion to La Libertad coastal beaches",
+            "Fresh seafood dinner by the Pacific shore"
+          ],
+          [
+            "Ruta de las Flores",
+            "Full day tour of mountain villages and waterfalls",
+            "Traditional dinner in picturesque Concepción de Ataco"
+          ],
+          [
+            "Mayan Ruins",
+            "Day trip to Joya de Cerén UNESCO archaeological site",
+            "Visit San Andrés ruins in the afternoon"
+          ],
+          [
+            "Final Sights & Departure",
+            "Souvenir shopping at Mercado Nacional de Artesanías",
+            "Airport transfer"
+          ]
+        ]
+      },
+      "lastUpdated": "2027-01-02",
+      "img": "https://images.unsplash.com/photo-1599420186946-7b6fb4e297f0?auto=format&fit=crop&w=900&q=80"
     }
   ]
 }
